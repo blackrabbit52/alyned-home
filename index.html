@@ -85,6 +85,32 @@
     .cta:focus-visible, .nav-link:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
     .small-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
 
+    .peek-note { margin-top: 10px; color: var(--muted); font-size: 15px; }
+    .peek { position: relative; }
+    .peek-track {
+      display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      padding: 8px 4px 22px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .peek-track::-webkit-scrollbar { display: none; }
+    .peek-track:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; border-radius: 12px; }
+    .peek-slide { flex: 0 0 236px; scroll-snap-align: center; margin: 0; text-align: center; }
+    .phone {
+      border-radius: 34px; padding: 8px; background: var(--plum);
+      box-shadow: 0 18px 40px rgba(94, 50, 64, .18); transition: transform .25s ease;
+    }
+    .phone img { display: block; width: 100%; height: auto; border-radius: 27px; background: var(--paper); }
+    .peek-slide:hover .phone { transform: translateY(-4px); }
+    .peek-slide figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); line-height: 1.45; }
+    .peek-slide figcaption strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--plum); }
+    .peek-arrow {
+      position: absolute; top: 40%; z-index: 2; width: 46px; height: 46px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--paper); color: var(--plum); font-size: 26px; line-height: 1;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(94, 50, 64, .12);
+    }
+    .peek-arrow:hover { background: var(--blush); }
+    .peek-arrow:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+    .peek-prev { left: -8px; }
+    .peek-next { right: -8px; }
     section { padding: 70px 0; }
     .section-head { text-align: center; margin-bottom: 40px; }
     .section-head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 6vw, 52px); color: var(--plum); line-height: 1.1; margin-top: 8px; }
@@ -188,6 +214,8 @@
       .brand { font-size: 24px; }
       .say { font-size: 13px; }
       .say-like { display: none; }
+      .peek-arrow { display: none; }
+      .peek-slide { flex-basis: 70%; }
       .hero-actions a { width: 100%; max-width: 320px; }
       .nav { gap: 4px; }
       .nav-quiet { padding: 8px 6px; font-size: 11px; letter-spacing: .12em; }
@@ -200,6 +228,8 @@
     @media (prefers-reduced-motion: reduce) {
       .star { animation: none; left: auto; }
       .cta { transition: none; }
+      .peek-track { scroll-behavior: auto; }
+      .phone { transition: none; }
       html { scroll-behavior: auto; }
     }
   </style>
@@ -282,6 +312,56 @@
         </div>
       </section>
 
+      <section aria-labelledby="peek-title">
+        <div class="section-head">
+          <p class="eyebrow"><span class="num">(02)</span>Peek inside</p>
+          <h2 id="peek-title">Have a little look around</h2>
+          <p class="peek-note">Real screens from the app, filled with example people. Swipe sideways to look around.</p>
+        </div>
+        <div class="peek">
+          <button class="peek-arrow peek-prev" type="button" aria-label="Previous screen">‹</button>
+          <div class="peek-track" id="peek-track" tabindex="0" aria-label="App screenshots, scroll sideways">
+            <figure class="peek-slide">
+              <div class="phone"><img src="peek/01-today.webp" alt="Today screen in the Alyned app: Your day at a glance: mood, journal and goals." width="540" height="1169" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Today</strong>Your day at a glance: mood, journal and goals.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="peek/02-journal.webp" alt="Journal screen in the Alyned app: Daily entries, your own journals, and ones written together." width="540" height="1169" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Journal</strong>Daily entries, your own journals, and ones written together.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="peek/03-notebook.webp" alt="Notebook pages screen in the Alyned app: Pick a page: gratitude, to-do, gym week, Bible study and more." width="540" height="1169" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Notebook pages</strong>Pick a page: gratitude, to-do, gym week, Bible study and more.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="peek/04-goals.webp" alt="Goals screen in the Alyned app: Shared goals and vision boards, grouped by life area." width="540" height="1169" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Goals</strong>Shared goals and vision boards, grouped by life area.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="peek/05-club.webp" alt="Clubs screen in the Alyned app: Small private clubs with goals everyone checks in to." width="540" height="1169" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Clubs</strong>Small private clubs with goals everyone checks in to.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="peek/06-todo.webp" alt="To-do list screen in the Alyned app: Tick things off, add as many as you need." width="540" height="1169" loading="lazy" decoding="async"></div>
+              <figcaption><strong>To-do list</strong>Tick things off, add as many as you need.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="peek/07-gym.webp" alt="Gym week screen in the Alyned app: Plan each day's workout and tick it off." width="540" height="1169" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Gym week</strong>Plan each day's workout and tick it off.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="peek/08-wrapped.webp" alt="Wrapped screen in the Alyned app: Your week, wrapped: words, moods, goals and your aura." width="540" height="1169" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Wrapped</strong>Your week, wrapped: words, moods, goals and your aura.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="peek/09-me.webp" alt="Me screen in the Alyned app: Your mood stickers for the month, streaks and themes." width="540" height="1169" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Me</strong>Your mood stickers for the month, streaks and themes.</figcaption>
+            </figure>
+          </div>
+          <button class="peek-arrow peek-next" type="button" aria-label="Next screen">›</button>
+        </div>
+      </section>
+
       <section aria-labelledby="family-title">
         <div class="family">
           <p class="eyebrow">Made for your people</p>
@@ -344,7 +424,7 @@
 
       <section aria-labelledby="how-title">
         <div class="section-head">
-          <p class="eyebrow"><span class="num">(02)</span>Getting started</p>
+          <p class="eyebrow"><span class="num">(03)</span>Getting started</p>
           <h2 id="how-title">Three little steps</h2>
         </div>
         <div class="steps">
@@ -371,7 +451,7 @@
 
 <section aria-labelledby="guide-title">
 <div class="section-head">
-<p class="eyebrow"><span class="num">(03)</span>How to use Alyned</p>
+<p class="eyebrow"><span class="num">(04)</span>How to use Alyned</p>
 <h2 id="guide-title">A little tour</h2>
 </div>
 <div class="guide">
@@ -474,6 +554,23 @@
       try { saved = localStorage.getItem("alyned-home-theme"); } catch (e) {}
       apply(saved && themes[saved] ? saved : "blush");
     })();
-  </script>
+  
+    // Peek inside: the arrows scroll one screen at a time.
+    (function () {
+      var track = document.getElementById('peek-track');
+      if (!track) return;
+      function step(direction) {
+        var slide = track.querySelector('.peek-slide');
+        var amount = slide ? slide.getBoundingClientRect().width + 22 : 260;
+        track.scrollBy({ left: direction * amount, behavior: 'smooth' });
+      }
+      document.querySelector('.peek-prev').addEventListener('click', function () { step(-1); });
+      document.querySelector('.peek-next').addEventListener('click', function () { step(1); });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      });
+    })();
+</script>
 </body>
 </html>
