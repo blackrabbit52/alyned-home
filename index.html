@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alyned · grow together, on purpose</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Alyned">
   <meta name="description" content="Alyned is a calm little space for friends and family to journal, set goals and cheer each other on.">
   <meta name="theme-color" content="#F8F1EC">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -138,6 +143,53 @@
     footer { text-align: center; padding: 30px 0 46px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
     footer a { text-decoration: none; color: var(--rose-deep); }
 
+
+    .nav { display: flex; align-items: center; gap: 10px; }
+    .nav a, .nav button { white-space: nowrap; }
+    .show-small { display: none; }
+    .nav-quiet {
+      font-weight: 500; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none;
+      color: var(--plum); padding: 10px 8px; background: none; border: 0; cursor: pointer; font-family: var(--sans);
+    }
+    .nav-quiet:hover { color: var(--rose-deep); }
+    .nav-solid { background: var(--plum); color: var(--paper); border-color: var(--plum); }
+    .nav-solid:hover { background: var(--rose-deep); border-color: var(--rose-deep); }
+    .nav-quiet:focus-visible, .theme-swatch:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 8px; }
+    .themes { position: relative; }
+    .theme-pop {
+      position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 280px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 16px;
+      box-shadow: 0 18px 40px rgba(61, 42, 47, .14);
+    }
+    .theme-pop[hidden] { display: none; }
+    .theme-pop p { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
+    .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .theme-swatch {
+      background: none; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-family: var(--sans); font-size: 11px; color: var(--ink);
+    }
+    .theme-swatch .dot {
+      width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line);
+      background: conic-gradient(var(--sw-a) 0 50%, var(--sw-b) 50% 75%, var(--sw-c) 75% 100%);
+    }
+    .theme-swatch[aria-pressed="true"] .dot { border-color: var(--plum); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--plum); }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center; }
+    .cta-quiet {
+      font-weight: 500; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--plum);
+      text-decoration: none; padding: 16px 22px; border-radius: 999px; border: 1px solid var(--blush-deep);
+    }
+    .cta-quiet:hover { background: var(--blush); }
+    body, .card, header { transition: background-color .4s ease, color .4s ease; }
+    @media (max-width: 560px) {
+      .brand { font-size: 24px; }
+      .nav { gap: 4px; }
+      .nav-quiet { padding: 8px 6px; font-size: 11px; letter-spacing: .12em; }
+      .nav-link { padding: 9px 12px; font-size: 11px; letter-spacing: .12em; }
+      .hide-small { display: none; }
+      .show-small { display: inline; }
+      .theme-pop { position: fixed; left: 16px; right: 16px; top: 76px; width: auto; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .star { animation: none; left: auto; }
       .cta { transition: none; }
@@ -151,7 +203,17 @@
   <div class="wrap">
     <header>
       <a class="brand" href="/">Alyned</a>
-      <a class="nav-link" href="https://journal.alynedclub.com">Open the app</a>
+      <nav class="nav" aria-label="Account">
+        <div class="themes">
+          <button class="nav-quiet" id="theme-button" type="button" aria-expanded="false" aria-controls="theme-pop">Themes</button>
+          <div class="theme-pop" id="theme-pop" hidden>
+            <p>Try the colours you can pick in the app. Tap one to see this page in it.</p>
+            <div class="swatches" id="swatches"></div>
+          </div>
+        </div>
+        <a class="nav-quiet" href="https://journal.alynedclub.com/sign-in">Sign in</a>
+        <a class="nav-link nav-solid" href="https://journal.alynedclub.com/sign-in?mode=sign-up"><span class="hide-small">Create an account</span><span class="show-small">Join</span></a>
+      </nav>
     </header>
 
     <main>
@@ -164,14 +226,17 @@
           A calm little space for the people you love: write down your days, set goals that matter,
           and cheer each other on, one check-in at a time.
         </p>
-        <a class="cta" href="https://journal.alynedclub.com">Open the app ✦</a>
+        <div class="hero-actions">
+          <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create an account ✦</a>
+          <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
+        </div>
         <p class="small-note">Free for friends &amp; family · works on any phone or computer</p>
       </section>
 
       <section aria-labelledby="what-title">
         <div class="section-head">
           <p class="eyebrow"><span class="num">(01)</span>What's inside</p>
-          <h2 id="what-title">Everything in one soft place</h2>
+          <h2 id="what-title">Everything in one place</h2>
         </div>
         <div class="cards">
           <article class="card">
@@ -313,7 +378,10 @@
       <section class="closing" aria-labelledby="closing-title">
         <div class="rule">✦</div>
         <h2 id="closing-title">Your little space is waiting.</h2>
-        <a class="cta" href="https://journal.alynedclub.com">Open the app ✦</a>
+        <div class="hero-actions">
+          <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create an account ✦</a>
+          <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
+        </div>
         <div class="idea">
 <h2>Have a feature you want to see?</h2>
 <p>Alyned is built by one person, for the people she loves. Every message gets read, and your idea might be in the next update.</p>
@@ -349,6 +417,52 @@
         }
         field.appendChild(s);
       }
+    })();
+  </script>
+
+  <script>
+    // Theme preview: repaints this page in each of the app's colour themes.
+    (function () {
+      var themes = {"blush": {"name": "Blush", "dark": false, "background": "#F8F1EC", "paper": "#FFFBF8", "blush": "#F1DADB", "blushDeep": "#E5C0C4", "rose": "#C27E8C", "roseDeep": "#9E5A69", "plum": "#5E3240", "ink": "#3D2A2F", "muted": "#9B7B83", "line": "#EAD8D8"}, "sage": {"name": "Sage", "dark": false, "background": "#F1F3EC", "paper": "#FBFCF8", "blush": "#DFE7D6", "blushDeep": "#C5D2B8", "rose": "#7A9669", "roseDeep": "#5A774B", "plum": "#2F402E", "ink": "#283027", "muted": "#7D8A77", "line": "#DDE3D4"}, "ocean": {"name": "Ocean", "dark": false, "background": "#EEF3F6", "paper": "#FAFCFD", "blush": "#D7E5EE", "blushDeep": "#B8CFDD", "rose": "#5887A6", "roseDeep": "#3D6B8A", "plum": "#1E394C", "ink": "#21303A", "muted": "#738D9E", "line": "#D8E3EA"}, "lavender": {"name": "Lavender", "dark": false, "background": "#F3F0F7", "paper": "#FCFBFE", "blush": "#E4DDF1", "blushDeep": "#CDC1E4", "rose": "#8C74B6", "roseDeep": "#6C5498", "plum": "#3B2C58", "ink": "#2F293A", "muted": "#887E9E", "line": "#E2DCEC"}, "sand": {"name": "Sand", "dark": false, "background": "#F5F1EA", "paper": "#FDFBF7", "blush": "#EAE2D4", "blushDeep": "#D7CAB4", "rose": "#A38762", "roseDeep": "#806646", "plum": "#3D3225", "ink": "#33291F", "muted": "#8A7E6D", "line": "#E6DDCF"}, "slate": {"name": "Slate", "dark": false, "background": "#F1F3F5", "paper": "#FFFFFF", "blush": "#E1E6EB", "blushDeep": "#C9D1D9", "rose": "#5B6B7B", "roseDeep": "#3F4E5D", "plum": "#1F2A35", "ink": "#1F2A35", "muted": "#6B7785", "line": "#DCE2E8"}, "forest": {"name": "Forest", "dark": false, "background": "#EEF1EC", "paper": "#FAFBF9", "blush": "#DCE4D7", "blushDeep": "#B9C8B0", "rose": "#3F6B4A", "roseDeep": "#2C5236", "plum": "#1B2E20", "ink": "#1E2620", "muted": "#6E7D70", "line": "#D6DED2"}, "mono": {"name": "Mono (calm)", "dark": false, "background": "#FAFAFA", "paper": "#FFFFFF", "blush": "#EFEFEF", "blushDeep": "#DADADA", "rose": "#555555", "roseDeep": "#333333", "plum": "#111111", "ink": "#222222", "muted": "#777777", "line": "#E4E4E4"}, "charcoal": {"name": "Charcoal (dark)", "dark": true, "background": "#141618", "paper": "#1E2124", "blush": "#2A2E33", "blushDeep": "#3A3F45", "rose": "#8FB3D9", "roseDeep": "#B5CDE6", "plum": "#EEF2F6", "ink": "#E2E6EA", "muted": "#9AA3AD", "line": "#2E3338"}, "pride": {"name": "Pride", "dark": false, "background": "#FBF8F3", "paper": "#FFFFFF", "blush": "#F3EAF7", "blushDeep": "#E0CDEB", "rose": "#C2410C", "roseDeep": "#7C3AED", "plum": "#3B2063", "ink": "#2E2438", "muted": "#857A90", "line": "#ECE4F0"}, "midnight": {"name": "Midnight", "dark": true, "background": "#15131B", "paper": "#201D28", "blush": "#2D2937", "blushDeep": "#3D3749", "rose": "#D99BB0", "roseDeep": "#ECB8C9", "plum": "#F4E8EE", "ink": "#E8E2EC", "muted": "#A69CB0", "line": "#322D3C"}};
+      var keys = { background: "--background", paper: "--paper", blush: "--blush", blushDeep: "--blush-deep",
+        rose: "--rose", roseDeep: "--rose-deep", plum: "--plum", ink: "--ink", muted: "--muted", line: "--line" };
+      var button = document.getElementById("theme-button");
+      var pop = document.getElementById("theme-pop");
+      var box = document.getElementById("swatches");
+      var meta = document.querySelector('meta[name="theme-color"]');
+
+      function apply(id) {
+        var t = themes[id] || themes.blush;
+        Object.keys(keys).forEach(function (k) { document.documentElement.style.setProperty(keys[k], t[k]); });
+        if (meta) meta.setAttribute("content", t.background);
+        Array.prototype.forEach.call(box.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.theme === id)); });
+        try { localStorage.setItem("alyned-home-theme", id); } catch (e) {}
+      }
+
+      Object.keys(themes).forEach(function (id) {
+        var t = themes[id];
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "theme-swatch";
+        b.dataset.theme = id;
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML = '<span class="dot" style="--sw-a:' + t.paper + ';--sw-b:' + t.rose + ';--sw-c:' + t.plum + '"></span>' + t.name;
+        b.addEventListener("click", function () { apply(id); });
+        box.appendChild(b);
+      });
+
+      function toggle(open) {
+        pop.hidden = !open;
+        button.setAttribute("aria-expanded", String(open));
+      }
+      button.addEventListener("click", function (e) { e.stopPropagation(); toggle(pop.hidden); });
+      pop.addEventListener("click", function (e) { e.stopPropagation(); });
+      document.addEventListener("click", function () { toggle(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") { toggle(false); button.focus(); } });
+
+      var saved = null;
+      try { saved = localStorage.getItem("alyned-home-theme"); } catch (e) {}
+      apply(saved && themes[saved] ? saved : "blush");
     })();
   </script>
 </body>
