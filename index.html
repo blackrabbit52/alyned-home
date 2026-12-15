@@ -86,37 +86,68 @@
     .small-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
 
     .peek-note { margin-top: 10px; color: var(--muted); font-size: 15px; }
+    .showcase { position: relative; max-width: 900px; margin: 10px auto 0; padding: 0 70px 40px 0; }
+    .laptop-screen {
+      background: #1d1a1f; border-radius: 18px 18px 6px 6px; padding: 14px 14px 18px;
+      box-shadow: 0 30px 60px rgba(61, 42, 47, .22), 0 2px 0 rgba(255,255,255,.08) inset;
+    }
+    .laptop-screen img { display: block; width: 100%; height: auto; border-radius: 6px; }
+    .laptop-base {
+      height: 16px; margin: 0 -6%; border-radius: 0 0 18px 18px;
+      background: linear-gradient(#d9d2d6, #b8afb4); box-shadow: 0 14px 30px rgba(61, 42, 47, .18);
+      position: relative;
+    }
+    .laptop-base::after { content: ""; position: absolute; left: 42%; right: 42%; top: 0; height: 6px; border-radius: 0 0 8px 8px; background: #a79da3; }
+    .phone {
+      border-radius: 38px; padding: 7px; background: #1d1a1f;
+      box-shadow: 0 22px 44px rgba(61, 42, 47, .22), 0 0 0 1px rgba(255,255,255,.06) inset;
+    }
+    .phone img { display: block; width: 100%; height: auto; border-radius: 31px; background: var(--paper); }
+    .phone-float { position: absolute; right: 0; bottom: 0; width: 190px; transform: rotate(2deg); }
+    .showcase-note { text-align: center; max-width: 560px; margin: 26px auto 46px; color: var(--ink); font-size: 16px; font-weight: 300; }
+    .showcase-note em { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--rose-deep); }
     .peek { position: relative; }
     .peek-track {
-      display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-      padding: 8px 4px 22px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      padding: 10px 6px 26px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
     .peek-track::-webkit-scrollbar { display: none; }
     .peek-track:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; border-radius: 12px; }
-    .peek-slide { flex: 0 0 236px; scroll-snap-align: center; margin: 0; text-align: center; }
-    .phone {
-      border-radius: 34px; padding: 8px; background: var(--plum);
-      box-shadow: 0 18px 40px rgba(94, 50, 64, .18); transition: transform .25s ease;
-    }
-    .phone img { display: block; width: 100%; height: auto; border-radius: 27px; background: var(--paper); }
-    .peek-slide:hover .phone { transform: translateY(-4px); }
-    .peek-slide figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); line-height: 1.45; }
-    .peek-slide figcaption strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--plum); }
+    .peek-slide { flex: 0 0 230px; scroll-snap-align: center; margin: 0; text-align: center; }
+    .peek-slide .phone { transition: transform .3s ease, box-shadow .3s ease; }
+    .peek-slide:hover .phone { transform: translateY(-6px); box-shadow: 0 30px 50px rgba(61, 42, 47, .26); }
+    .peek-slide figcaption { margin-top: 16px; font-size: 14px; color: var(--muted); line-height: 1.5; padding: 0 6px; }
+    .peek-slide figcaption strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 23px; color: var(--plum); margin-bottom: 2px; }
     .peek-arrow {
-      position: absolute; top: 40%; z-index: 2; width: 46px; height: 46px; border-radius: 50%;
+      position: absolute; top: 38%; z-index: 2; width: 48px; height: 48px; border-radius: 50%;
       border: 1px solid var(--line); background: var(--paper); color: var(--plum); font-size: 26px; line-height: 1;
-      cursor: pointer; box-shadow: 0 6px 18px rgba(94, 50, 64, .12);
+      cursor: pointer; box-shadow: 0 8px 22px rgba(61, 42, 47, .14);
     }
     .peek-arrow:hover { background: var(--blush); }
     .peek-arrow:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
-    .peek-prev { left: -8px; }
-    .peek-next { right: -8px; }
+    .peek-prev { left: -10px; }
+    .peek-next { right: -10px; }
+    .peek-swipe { display: none; text-align: center; font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 16px; margin-top: 4px; }
     section { padding: 70px 0; }
     .section-head { text-align: center; margin-bottom: 40px; }
     .section-head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 6vw, 52px); color: var(--plum); line-height: 1.1; margin-top: 8px; }
     .section-head .num { font-family: var(--serif); font-style: italic; color: var(--rose); font-size: 18px; letter-spacing: 0; text-transform: none; margin-right: 6px; }
 
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card-dots { display: none; }
+    @media (max-width: 760px) {
+      .cards {
+        display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; margin: 0 -24px; padding: 6px 24px 18px; scroll-padding: 0 24px;
+      }
+      .cards::-webkit-scrollbar { display: none; }
+      .cards .card { flex: 0 0 82%; scroll-snap-align: start; }
+      .cards:focus-visible { outline: 2px solid var(--rose); outline-offset: -2px; }
+      .card-dots { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+      .card-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--blush-deep); transition: transform .2s, background .2s; }
+      .card-dots span.on { background: var(--plum); transform: scale(1.3); }
+    }
+
     .card {
       background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 28px 24px;
       box-shadow: 0 8px 24px rgba(194, 126, 140, .08);
@@ -215,7 +246,13 @@
       .say { font-size: 13px; }
       .say-like { display: none; }
       .peek-arrow { display: none; }
-      .peek-slide { flex-basis: 70%; }
+      .peek-slide { flex-basis: 72%; }
+      .peek-swipe { display: block; }
+      .showcase { padding: 0 34px 30px 0; }
+      .phone-float { width: 34%; border-radius: 22px; padding: 4px; }
+      .phone-float img { border-radius: 18px; }
+      .laptop-screen { padding: 7px 7px 10px; border-radius: 12px 12px 4px 4px; }
+      .laptop-base { height: 10px; }
       .hero-actions a { width: 100%; max-width: 320px; }
       .nav { gap: 4px; }
       .nav-quiet { padding: 8px 6px; font-size: 11px; letter-spacing: .12em; }
@@ -229,7 +266,7 @@
       .star { animation: none; left: auto; }
       .cta { transition: none; }
       .peek-track { scroll-behavior: auto; }
-      .phone { transition: none; }
+      .peek-slide .phone { transition: none; }
       html { scroll-behavior: auto; }
     }
   </style>
@@ -278,11 +315,16 @@
           <p class="eyebrow"><span class="num">(01)</span>What's inside</p>
           <h2 id="what-title">Everything in one place</h2>
         </div>
-        <div class="cards">
+        <div class="cards" id="cards" tabindex="0" aria-label="What's inside Alyned. On a phone, swipe sideways for more.">
           <article class="card">
             <div class="icon" aria-hidden="true">❦</div>
             <h3>A private journal</h3>
             <p>Write about your day, choose a mood and list three things you're grateful for. Only you can ever read it.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">✺</div>
+            <h3>Your life wheel</h3>
+            <p>Rate each part of life each month, choose one small step for the week, tap off your habits and clear quick tasks.</p>
           </article>
           <article class="card">
             <div class="icon" aria-hidden="true">♡</div>
@@ -300,6 +342,11 @@
             <p>Mood stickers, weekly reflections, streaks and badges that celebrate showing up, not perfection.</p>
             </article>
 <article class="card">
+<div class="icon" aria-hidden="true">✦</div>
+<h3>Your week, wrapped</h3>
+<p>Every week, a little story of your words, moods, goals and your aura. Play it with your club or your friends too.</p>
+</article>
+<article class="card">
 <div class="icon" aria-hidden="true">✧</div>
 <h3>Vision boards</h3>
 <p>Pin pictures of what you're dreaming of. When you make one happen, add your own photo and see the dream and the real thing side by side.</p>
@@ -310,56 +357,84 @@
 <p>A private notebook for you and the people you invite: your best friend, your sister, your bible study group. Photos welcome.</p>
           </article>
         </div>
+        <div class="card-dots" id="card-dots" aria-hidden="true"></div>
       </section>
 
       <section aria-labelledby="peek-title">
         <div class="section-head">
-          <p class="eyebrow"><span class="num">(02)</span>Peek inside</p>
-          <h2 id="peek-title">Have a little look around</h2>
-          <p class="peek-note">Real screens from the app, filled with example people. Swipe sideways to look around.</p>
+          <p class="eyebrow"><span class="num">(02)</span>Inside the app</p>
+          <h2 id="peek-title">Take a peek</h2>
+          <p class="peek-note">Real screens from the app, the way you'd use it with your friends and family.</p>
         </div>
+
+        <div class="showcase">
+          <div class="laptop">
+            <div class="laptop-screen">
+              <img src="screens/laptop-life.webp" alt="The Life page on a laptop: a colourful life wheel with a score of 71, this week's focus on Money, and habit dots for the week" width="2400" height="1500" loading="lazy" decoding="async">
+            </div>
+            <div class="laptop-base" aria-hidden="true"></div>
+          </div>
+          <div class="phone phone-float">
+            <img src="screens/02-life.webp" alt="The same Life page on a phone" width="900" height="1948" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="showcase-note">Your journal, life wheel, goals and clubs, all in one place. <em>On your phone, tablet or laptop.</em></p>
+
         <div class="peek">
           <button class="peek-arrow peek-prev" type="button" aria-label="Previous screen">‹</button>
           <div class="peek-track" id="peek-track" tabindex="0" aria-label="App screenshots, scroll sideways">
             <figure class="peek-slide">
-              <div class="phone"><img src="peek/01-today.webp" alt="Today screen in the Alyned app: Your day at a glance: mood, journal and goals." width="540" height="1169" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/01-today.webp" alt="Today in the Alyned app: Your day at a glance: mood, journal and goals." width="900" height="1948" loading="lazy" decoding="async"></div>
               <figcaption><strong>Today</strong>Your day at a glance: mood, journal and goals.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="peek/02-journal.webp" alt="Journal screen in the Alyned app: Daily entries, your own journals, and ones written together." width="540" height="1169" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/02-life.webp" alt="Life in the Alyned app: Rate each part of life, and pick one small step for the week." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Life</strong>Rate each part of life, and pick one small step for the week.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="screens/03-life-week.webp" alt="Habits & tasks in the Alyned app: Tap a dot for each day, earn medals, swipe tasks away." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Habits & tasks</strong>Tap a dot for each day, earn medals, swipe tasks away.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="screens/04-journal.webp" alt="Journal in the Alyned app: Daily entries, your own journals, and ones written together." width="900" height="1948" loading="lazy" decoding="async"></div>
               <figcaption><strong>Journal</strong>Daily entries, your own journals, and ones written together.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="peek/03-notebook.webp" alt="Notebook pages screen in the Alyned app: Pick a page: gratitude, to-do, gym week, Bible study and more." width="540" height="1169" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Notebook pages</strong>Pick a page: gratitude, to-do, gym week, Bible study and more.</figcaption>
+              <div class="phone"><img src="screens/05-gratitude.webp" alt="Notebook pages in the Alyned app: Gratitude, to-do lists, gym weeks, Bible study and more." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Notebook pages</strong>Gratitude, to-do lists, gym weeks, Bible study and more.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="peek/04-goals.webp" alt="Goals screen in the Alyned app: Shared goals and vision boards, grouped by life area." width="540" height="1169" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Goals</strong>Shared goals and vision boards, grouped by life area.</figcaption>
+              <div class="phone"><img src="screens/06-goals.webp" alt="Goals in the Alyned app: Habits, counts, weekly goals and savings, grouped by life area." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Goals</strong>Habits, counts, weekly goals and savings, grouped by life area.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="peek/05-club.webp" alt="Clubs screen in the Alyned app: Small private clubs with goals everyone checks in to." width="540" height="1169" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Clubs</strong>Small private clubs with goals everyone checks in to.</figcaption>
+              <div class="phone"><img src="screens/07-club.webp" alt="Clubs in the Alyned app: Small private clubs where everyone checks in." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Clubs</strong>Small private clubs where everyone checks in.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="peek/06-todo.webp" alt="To-do list screen in the Alyned app: Tick things off, add as many as you need." width="540" height="1169" loading="lazy" decoding="async"></div>
-              <figcaption><strong>To-do list</strong>Tick things off, add as many as you need.</figcaption>
+              <div class="phone"><img src="screens/08-together.webp" alt="Written together in the Alyned app: A shared journal for you and your person." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Written together</strong>A shared journal for you and your person.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="peek/07-gym.webp" alt="Gym week screen in the Alyned app: Plan each day's workout and tick it off." width="540" height="1169" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/09-gym.webp" alt="Gym week in the Alyned app: Plan each day's workout and tick it off." width="900" height="1948" loading="lazy" decoding="async"></div>
               <figcaption><strong>Gym week</strong>Plan each day's workout and tick it off.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="peek/08-wrapped.webp" alt="Wrapped screen in the Alyned app: Your week, wrapped: words, moods, goals and your aura." width="540" height="1169" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/10-todo.webp" alt="To-do list in the Alyned app: As many as you need, ticked off one by one." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>To-do list</strong>As many as you need, ticked off one by one.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="screens/11-wrapped.webp" alt="Wrapped in the Alyned app: Your week, wrapped: words, moods, goals and your aura." width="900" height="1948" loading="lazy" decoding="async"></div>
               <figcaption><strong>Wrapped</strong>Your week, wrapped: words, moods, goals and your aura.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="peek/09-me.webp" alt="Me screen in the Alyned app: Your mood stickers for the month, streaks and themes." width="540" height="1169" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Me</strong>Your mood stickers for the month, streaks and themes.</figcaption>
+              <div class="phone"><img src="screens/12-me.webp" alt="Me in the Alyned app: Mood stickers for the month, themes and streaks." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Me</strong>Mood stickers for the month, themes and streaks.</figcaption>
             </figure>
           </div>
           <button class="peek-arrow peek-next" type="button" aria-label="Next screen">›</button>
         </div>
+        <p class="peek-swipe" aria-hidden="true">swipe to see more →</p>
       </section>
 
       <section aria-labelledby="family-title">
@@ -401,21 +476,22 @@
           <p class="eyebrow">A note from the creator</p>
           <h2 id="note-title">Hi, I'm Jaynie ✦</h2>
           <p>
-            I'm a software developer, and Alyned started as something small: a little space for me and my friends
-            to share our goals.
+            I'm a software developer, and Alyned started as something small: a space for me and my friends
+            to keep our goals together.
           </p>
           <p>
-            We never really had anywhere to put our joint thoughts. The things we were dreaming about, the hard
-            weeks, the tiny wins that only your closest people would understand. They were scattered everywhere,
-            and I wanted somewhere that was just ours.
+            Most apps we use are built for an audience. You post the highlights and keep the real stuff to
+            yourself: the hard weeks, the prayers, the tiny wins only your closest people would understand.
+            It ends up lost in a group chat, or never said at all.
           </p>
           <p>
-            So I built us one. A place to be honest, to check in on each other, and to say
-            <em>“I see you trying”</em> out loud. Somewhere along the way it turned into this little thing.
+            I wanted the opposite. A quiet place away from social media, with no followers and nothing to
+            perform for, where you can be honest about how you're really doing, and the people who love you
+            can say <em>“I see you.”</em>
           </p>
           <p>
             It isn't perfect, and I'm still building it one evening at a time, but it's made with a lot of love.
-            I hope you and your friends find a home here too.
+            I hope you and your people find a home here too.
           </p>
           <p class="signature">With love, Jaynie</p>
           <p class="signature-role">creator of Alyned</p>
@@ -570,6 +646,29 @@
         if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
         if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
       });
+    })();
+
+    // What's inside: on a phone the cards swipe sideways, with dots that follow along.
+    (function () {
+      var cards = document.getElementById('cards');
+      var dots = document.getElementById('card-dots');
+      if (!cards || !dots) return;
+      var items = cards.querySelectorAll('.card');
+      for (var i = 0; i < items.length; i++) dots.appendChild(document.createElement('span'));
+      function update() {
+        var step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 1;
+        var index = Math.round(cards.scrollLeft / step);
+        var max = cards.scrollWidth - cards.clientWidth;
+        if (cards.scrollLeft >= max - 4) index = items.length - 1;
+        for (var j = 0; j < dots.children.length; j++) dots.children[j].className = j === index ? 'on' : '';
+      }
+      cards.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+      cards.addEventListener('keydown', function (e) {
+        var step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 0;
+        if (e.key === 'ArrowRight') { e.preventDefault(); cards.scrollBy({ left: step, behavior: 'smooth' }); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); cards.scrollBy({ left: -step, behavior: 'smooth' }); }
+      });
+      update();
     })();
 </script>
 </body>
