@@ -197,6 +197,20 @@
 
     footer { text-align: center; padding: 30px 0 46px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
     footer a { text-decoration: none; color: var(--rose-deep); }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .homescreen {
+      max-width: 760px; margin: 34px auto 0; display: flex; gap: 22px; align-items: flex-start;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 26px 28px;
+      box-shadow: 0 8px 24px rgba(194, 126, 140, .08);
+    }
+    .homescreen-icon img { display: block; width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 6px 16px rgba(61, 42, 47, .2); }
+    .homescreen h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; color: var(--plum); line-height: 1.15; }
+    .homescreen > div > p { margin-top: 4px; font-size: 15px; color: var(--muted); }
+    .homescreen-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
+    .homescreen-steps strong { font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--rose-deep); }
+    .homescreen-steps ol { margin: 8px 0 0 18px; font-size: 14px; line-height: 1.6; color: var(--ink); }
+    .homescreen-steps a { color: var(--rose-deep); }
 
 
     .nav { display: flex; align-items: center; gap: 10px; }
@@ -242,6 +256,8 @@
       .brand { font-size: 24px; }
       .say { font-size: 13px; }
       .say-like { display: none; }
+      .homescreen { flex-direction: column; padding: 22px; }
+      .homescreen-steps { grid-template-columns: 1fr; }
       .peek-arrow { display: none; }
       .peek-slide { flex-basis: 72%; }
       .peek-swipe { display: block; }
@@ -517,9 +533,31 @@
             <p>Join their club or shared goal, write your first entry, and check in tomorrow. That's it.</p>
           </div>
         </div>
-        <p class="small-note" style="text-align:center;margin-top:26px">
-          On iPhone: open the app in Safari, tap Share → <strong>Add to Home Screen</strong>.
-          </p>
+        <div class="homescreen">
+          <div class="homescreen-icon" aria-hidden="true"><img src="apple-touch-icon.png" alt="" width="64" height="64"></div>
+          <div>
+            <h3>Keep Alyned on your home screen</h3>
+            <p>It opens full screen like any other app, and on iPhone it's how you get your daily reminders.</p>
+            <div class="homescreen-steps">
+              <div>
+                <strong>iPhone</strong>
+                <ol>
+                  <li>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in Safari</li>
+                  <li>Tap the Share button <span aria-hidden="true">(□↑)</span></li>
+                  <li>Choose <em>Add to Home Screen</em>, then <em>Add</em></li>
+                </ol>
+              </div>
+              <div>
+                <strong>Android</strong>
+                <ol>
+                  <li>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in Chrome</li>
+                  <li>Tap the menu <span aria-hidden="true">(⋮)</span></li>
+                  <li>Choose <em>Add to Home screen</em> or <em>Install app</em></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
 </section>
 
 
@@ -542,6 +580,13 @@
     <footer>
       <p>© <span id="year">2026</span> Alyned · made with love for the people we grow with ·
         <a href="https://journal.alynedclub.com">journal.alynedclub.com</a></p>
+      <p class="footer-links">
+        <a href="https://journal.alynedclub.com/privacy">Privacy</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://journal.alynedclub.com/terms">Terms</a>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:hello@alynedclub.com">Contact</a>
+      </p>
     </footer>
   </div>
 
