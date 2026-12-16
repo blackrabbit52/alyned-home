@@ -104,6 +104,8 @@
     }
     .phone img { display: block; width: 100%; height: auto; border-radius: 31px; background: var(--paper); }
     .phone-float { position: absolute; right: 0; bottom: 0; width: 190px; transform: rotate(2deg); }
+    .ipad { max-width: 640px; margin: 0 auto; background: #2f2a2e; padding: 14px; border-radius: 28px; box-shadow: 0 26px 50px rgba(61, 42, 47, .22); }
+    .ipad img { display: block; width: 100%; height: auto; border-radius: 14px; }
     .showcase-note { text-align: center; max-width: 560px; margin: 26px auto 46px; color: var(--ink); font-size: 16px; font-weight: 300; }
     .showcase-note em { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--rose-deep); }
     .peek { position: relative; }
@@ -320,7 +322,7 @@
           <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create an account ✦</a>
           <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
         </div>
-        <p class="small-note">Works on any phone or computer</p>
+        <p class="small-note">Works on any phone, iPad or computer</p>
       </section>
 
       <section aria-labelledby="new-title">
@@ -416,7 +418,12 @@
             <img src="screens/02-life.webp" alt="The same Life page on a phone" width="900" height="1948" loading="lazy" decoding="async">
           </div>
         </div>
-        <p class="showcase-note">Your journal, life wheel, goals and clubs, all in one place. <em>On your phone, tablet or laptop.</em></p>
+        <p class="showcase-note">Your journal, life wheel, goals and clubs, all in one place. <em>On your phone, iPad or laptop.</em></p>
+
+        <div class="ipad">
+          <img src="screens/ipad-notebook.webp" alt="A maintenance calendar on an iPad, open like a notebook: the month on the left page, products and notes on the right, on grid paper" width="1770" height="1230" loading="lazy" decoding="async">
+        </div>
+        <p class="showcase-note">On an iPad, pages open like a notebook. <em>Lined, dotted, grid or plain paper.</em></p>
 
         <div class="peek">
           <button class="peek-arrow peek-prev" type="button" aria-label="Previous screen">‹</button>
@@ -430,24 +437,16 @@
               <figcaption><strong>Life</strong>Rate each part of life, and pick one small step for the week.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/03-life-week.webp" alt="Habits & tasks in the Alyned app: Tap a dot for each day, earn medals, swipe tasks away." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Habits & tasks</strong>Tap a dot for each day, earn medals, swipe tasks away.</figcaption>
+              <div class="phone"><img src="screens/06-goals.webp" alt="Goals in the Alyned app: Habits, weekly goals and savings, like a house deposit." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Goals</strong>Habits, weekly goals and savings, like a house deposit.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/04-journal.webp" alt="Journal in the Alyned app: Daily entries, your own journals, and ones written together." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Journal</strong>Daily entries, your own journals, and ones written together.</figcaption>
+              <div class="phone"><img src="screens/21-board.webp" alt="Vision board in the Alyned app: Pin your dreams, then mark them real when they happen." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Vision board</strong>Pin your dreams, then mark them real when they happen.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/05-gratitude.webp" alt="Notebook pages in the Alyned app: Gratitude, to-do lists, gym weeks, Bible study and more." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Notebook pages</strong>Gratitude, to-do lists, gym weeks, Bible study and more.</figcaption>
-            </figure>
-            <figure class="peek-slide">
-              <div class="phone"><img src="screens/06-goals.webp" alt="Goals in the Alyned app: Habits, counts, weekly goals and savings, grouped by life area." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Goals</strong>Habits, counts, weekly goals and savings, grouped by life area.</figcaption>
-            </figure>
-            <figure class="peek-slide">
-              <div class="phone"><img src="screens/07-club.webp" alt="Clubs in the Alyned app: Small private clubs where everyone checks in." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Clubs</strong>Small private clubs where everyone checks in.</figcaption>
+              <div class="phone"><img src="screens/08-together.webp" alt="Written together in the Alyned app: A shared journal for you and your person." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Written together</strong>A shared journal for you and your person.</figcaption>
             </figure>
             <figure class="peek-slide">
               <div class="phone"><img src="screens/18-club-trip.webp" alt="Planning a trip in the Alyned app: Flights, a place to stay and a savings goal, all in one club." width="900" height="1948" loading="lazy" decoding="async"></div>
@@ -458,28 +457,12 @@
               <figcaption><strong>Gym buddies</strong>Check in, cheer each other on, and keep the streak going.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/20-club-hair.webp" alt="Hair & glow in the Alyned app: Ask the girls. Someone always has the answer." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Hair & glow</strong>Ask the girls. Someone always has the answer.</figcaption>
-            </figure>
-            <figure class="peek-slide">
-              <div class="phone"><img src="screens/08-together.webp" alt="Written together in the Alyned app: A shared journal for you and your person." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Written together</strong>A shared journal for you and your person.</figcaption>
-            </figure>
-            <figure class="peek-slide">
-              <div class="phone"><img src="screens/09-gym.webp" alt="Gym week in the Alyned app: Plan each day's workout and tick it off." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Gym week</strong>Plan each day's workout and tick it off.</figcaption>
-            </figure>
-            <figure class="peek-slide">
-              <div class="phone"><img src="screens/10-todo.webp" alt="To-do list in the Alyned app: As many as you need, ticked off one by one." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>To-do list</strong>As many as you need, ticked off one by one.</figcaption>
+              <div class="phone"><img src="screens/20-club-hair.webp" alt="Hair &amp; glow in the Alyned app: Ask the girls. Someone always has the answer." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Hair &amp; glow</strong>Ask the girls. Someone always has the answer.</figcaption>
             </figure>
             <figure class="peek-slide">
               <div class="phone"><img src="screens/13-maintenance.webp" alt="Maintenance calendar in the Alyned app: Hair, lashes, nails and toes on one calendar, with reminders." width="900" height="1948" loading="lazy" decoding="async"></div>
               <figcaption><strong>Maintenance calendar</strong>Hair, lashes, nails and toes on one calendar, with reminders.</figcaption>
-            </figure>
-            <figure class="peek-slide">
-              <div class="phone"><img src="screens/14-hair-buys.webp" alt="Hair purchases in the Alyned app: Products, tools and appointments, against a budget." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Hair purchases</strong>Products, tools and appointments, against a budget.</figcaption>
             </figure>
             <figure class="peek-slide">
               <div class="phone"><img src="screens/15-budget.webp" alt="Monthly budget in the Alyned app: Money in, money out, and what's left." width="900" height="1948" loading="lazy" decoding="async"></div>
@@ -490,16 +473,8 @@
               <figcaption><strong>Inventory planner</strong>Track your stock: what to order, how many, and what's arrived.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/17-templates.webp" alt="Templates in the Alyned app: Pick a planner, or make your own." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Templates</strong>Pick a planner, or make your own.</figcaption>
-            </figure>
-            <figure class="peek-slide">
               <div class="phone"><img src="screens/11-wrapped.webp" alt="Wrapped in the Alyned app: Your week, wrapped: words, moods, goals and your aura." width="900" height="1948" loading="lazy" decoding="async"></div>
               <figcaption><strong>Wrapped</strong>Your week, wrapped: words, moods, goals and your aura.</figcaption>
-            </figure>
-            <figure class="peek-slide">
-              <div class="phone"><img src="screens/12-me.webp" alt="Me in the Alyned app: Mood stickers for the month, themes and streaks." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Me</strong>Mood stickers for the month, themes and streaks.</figcaption>
             </figure>
           </div>
           <button class="peek-arrow peek-next" type="button" aria-label="Next screen">›</button>
