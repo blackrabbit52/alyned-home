@@ -605,6 +605,24 @@
     .day.today { color: var(--plum); font-weight: 500; }
     @keyframes pop-in { 0% { transform: scale(.8); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
     @media (max-width: 560px) { .week { gap: 4px; } .day button, .day span.dot { width: 38px; height: 38px; font-size: 16px; } }
+
+    .feature-wrapped { background: #2B1630; border-color: #2B1630; }
+    .feature-wrapped .feature-icon { color: #D7F75B; }
+    .feature-wrapped h3 { color: #FFF4EA; }
+    .feature-wrapped p { color: #F4E3EC; }
+    .feature-wrapped .chips li { background: rgba(255, 255, 255, .08); border-color: rgba(255, 95, 162, .5); color: #FF9CC6; }
+    .crews { padding-top: 20px; }
+    .crew-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .crew { margin: 0; text-align: center; }
+    .crew .phone { transition: transform .3s ease; }
+    .crew:hover .phone { transform: translateY(-6px) rotate(-1deg); }
+    .crew figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .crew figcaption strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--plum); }
+    @media (max-width: 860px) {
+      .crew-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 6px 24px 18px; scrollbar-width: none; }
+      .crew-track::-webkit-scrollbar { display: none; }
+      .crew { flex: 0 0 62%; scroll-snap-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -706,6 +724,12 @@
             <p>Read 12 books, save for Lisbon, gym three times a week. Set it together, check in each day, and watch everyone's ring fill up. One tap says “I did it”.</p>
             <ul class="chips"><li>habits &amp; streaks</li><li>savings goals</li><li>“remind us”</li><li>celebrate when it's done</li></ul>
           </article>
+          <article class="feature feature-wrapped">
+            <div class="feature-icon" aria-hidden="true">✦</div>
+            <h3>Your week, wrapped</h3>
+            <p>Every week, a little story of your words, moods, check-ins and your aura, like your favourite music app's Wrapped. Play it with your club and see who showed up most.</p>
+            <ul class="chips"><li>weekly &amp; monthly</li><li>club Wrapped</li><li>share as a picture</li></ul>
+          </article>
         </div>
         <div class="cards" id="cards" tabindex="0" aria-label="More of what's inside Alyned. On a phone, swipe sideways for more.">
           <article class="card">
@@ -733,13 +757,34 @@
             <h3>Vision boards</h3>
             <p>Pin what you're dreaming of. When it happens, add your own photo beside the dream.</p>
           </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">✦</div>
-            <h3>Your week, wrapped</h3>
-            <p>A little story of your words, moods and goals each week. Play it with your club too.</p>
-          </article>
         </div>
         <div class="card-dots" id="card-dots" aria-hidden="true"></div>
+      </section>
+
+      <section class="crews" aria-labelledby="crews-title">
+        <div class="section-head">
+          <p class="eyebrow">Clubs</p>
+          <h2 id="crews-title">A club for every crew</h2>
+          <p class="peek-note">Each club has its own colours, goals, group chat and reminders that reach everyone.</p>
+        </div>
+        <div class="crew-track" tabindex="0" aria-label="Example clubs, scroll sideways on a phone">
+          <figure class="crew">
+            <div class="phone"><img src="screens/v2/lads-gym.webp" alt="A green Lads gym club: 4 sessions a week, who's showing up this week, and a check-in button" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Lads gym 💪🏾</strong>4 sessions a week, PBs and no skipping leg day.</figcaption>
+          </figure>
+          <figure class="crew">
+            <div class="phone"><img src="screens/v2/trip-chat.webp" alt="The Lisbon girls' trip club chat: booking flights and sending shares to the savings pot" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Girls' trip ✈️</strong>Plan it in the chat, save for it in one pot.</figcaption>
+          </figure>
+          <figure class="crew">
+            <div class="phone"><img src="screens/v2/bible-study.webp" alt="The Thursday Bible study club: prayer requests and replies" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Bible study 🕊️</strong>Prayer requests, and “Time to pray 🙏” reminders for everyone.</figcaption>
+          </figure>
+          <figure class="crew">
+            <div class="phone"><img src="screens/v2/library-reminder.webp" alt="Sam reminds the Dissertation crew: library at 10am, 3rd floor quiet zone" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Dissertation crew 🎓</strong>“Library 10am 📚” and 500 words a day.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="try" aria-labelledby="try-title">
@@ -785,9 +830,9 @@
             <div class="pick" data-pick="goal" id="goal-picks" role="radiogroup" aria-label="Pick a little goal"></div>
             <p class="remind-label">Who's doing it with you?</p>
             <div class="pick" data-pick="buddy" role="radiogroup" aria-label="Who's doing it with you">
-              <button type="button" role="radio" aria-checked="true" data-value="Amara">👩🏾 Amara</button>
-              <button type="button" role="radio" aria-checked="false" data-value="Sis">👭 Sis</button>
-              <button type="button" role="radio" aria-checked="false" data-value="Jo">🧑🏽 Jo</button>
+              <button type="button" role="radio" aria-checked="true" data-value="me">🙋🏾‍♀️ Just me</button>
+              <button type="button" role="radio" aria-checked="false" data-value="twin">👯‍♀️ Me &amp; my twin</button>
+              <button type="button" role="radio" aria-checked="false" data-value="club">👭🧑🏽‍🤝‍🧑🏾 My club</button>
             </div>
             <button class="try-send" type="button" id="start-goal">Start this goal together ✦</button>
           </div>
@@ -805,7 +850,7 @@
               <div class="burst" aria-hidden="true"></div>
               <div class="friend-row">
                 <span class="friend-avatar" aria-hidden="true" id="buddy-initial">A</span>
-                <p><strong id="buddy-name">Amara</strong> · <span id="buddy-status">done today · 5 day streak</span> <span id="goal-cheer"></span></p>
+                <p><strong id="buddy-name">Just you</strong> · <span id="buddy-status">done today · 5 day streak</span> <span id="goal-cheer"></span></p>
               </div>
             </div>
           </div>
@@ -819,9 +864,9 @@
               <p class="try-lead">Nudge a friend to check in today. They get it as a notification on their phone.</p>
               <p class="remind-label">Who?</p>
               <div class="pick" data-pick="who" role="radiogroup" aria-label="Who to remind">
-                <button type="button" role="radio" aria-checked="true" data-value="Amara">👩🏾 Amara</button>
-                <button type="button" role="radio" aria-checked="false" data-value="Sis">👭 Sis</button>
-                <button type="button" role="radio" aria-checked="false" data-value="Jo">🧑🏽 Jo</button>
+                <button type="button" role="radio" aria-checked="true" data-value="me">🙋🏾‍♀️ Me</button>
+                <button type="button" role="radio" aria-checked="false" data-value="twin">👯‍♀️ My twin</button>
+                <button type="button" role="radio" aria-checked="false" data-value="club">👭🧑🏽‍🤝‍🧑🏾 My whole club</button>
               </div>
               <p class="remind-label">When, today?</p>
               <div class="pick" data-pick="when" role="radiogroup" aria-label="What time">
@@ -836,7 +881,7 @@
             <div class="phone-mini" aria-live="polite">
               <div class="phone-mini-screen">
                 <p class="phone-mini-time" id="phone-time">20:00</p>
-                <p class="phone-mini-who" id="phone-who">Amara's phone</p>
+                <p class="phone-mini-who" id="phone-who">Your phone</p>
                 <div class="notif" id="notif" hidden>
                   <span class="notif-icon" aria-hidden="true"><img src="icon-192.png" alt="" width="34" height="34"></span>
                   <div>
@@ -879,15 +924,15 @@
         <div class="showcase">
           <div class="laptop">
             <div class="laptop-screen">
-              <img src="screens/laptop-life.webp" alt="The Focus page on a laptop: a colourful focus wheel with a score of 71, this week's focus on Money, and habit dots for the week" width="2400" height="1500" loading="lazy" decoding="async">
+              <img src="screens/v2/laptop-today.webp" alt="Today on a laptop: the side menu, today's entry, and goals to tap and check in, like a glass of water and a book" width="2400" height="1500" loading="lazy" decoding="async">
             </div>
             <div class="laptop-base" aria-hidden="true"></div>
           </div>
           <div class="phone phone-float">
-            <img src="screens/02-life.webp" alt="The same Focus page on a phone" width="900" height="1948" loading="lazy" decoding="async">
+            <img src="screens/v2/today.webp" alt="Today on a phone: tap a goal's icon to check in" width="900" height="1948" loading="lazy" decoding="async">
           </div>
         </div>
-        <p class="showcase-note">Your journal, focus wheel, goals and clubs, all in one place. <em>On your phone, iPad or laptop.</em></p>
+        <p class="showcase-note">Tap to check in, write your day, cheer your people on. <em>On your phone, iPad or laptop.</em></p>
 
         <div class="ipad">
           <img src="screens/ipad-notebook.webp" alt="A maintenance calendar on an iPad, open like a notebook: the month on the left page, products and notes on the right, on grid paper" width="1770" height="1230" loading="lazy" decoding="async">
@@ -898,52 +943,52 @@
           <button class="peek-arrow peek-prev" type="button" aria-label="Previous screen">‹</button>
           <div class="peek-track" id="peek-track" tabindex="0" aria-label="App screenshots, scroll sideways">
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/01-today.webp" alt="Today in the Alyned app: Your day at a glance: mood, journal and goals." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Today</strong>Your day at a glance: mood, journal and goals.</figcaption>
+              <div class="phone"><img src="screens/v2/today.webp" alt="Check in in one tap in the Alyned app: Lift the dumbbell, fill the glass, +1 a book." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Check in in one tap</strong>Lift the dumbbell, fill the glass, +1 a book.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/02-life.webp" alt="Focus in the Alyned app: Rate each part of life, and pick one small step for the week." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Focus</strong>Rate each part of life, and pick one small step for the week.</figcaption>
+              <div class="phone"><img src="screens/v2/house-deposit.webp" alt="Goals with your partner in the Alyned app: Saving for a house together: £12,400 of £20,000." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Goals with your partner</strong>Saving for a house together: £12,400 of £20,000.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/06-goals.webp" alt="Goals in the Alyned app: Habits, weekly goals and savings, like a house deposit." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Goals</strong>Habits, weekly goals and savings, like a house deposit.</figcaption>
+              <div class="phone"><img src="screens/v2/trip-fund.webp" alt="Save together in the Alyned app: One pot for the trip. Everyone chips in." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Save together</strong>One pot for the trip. Everyone chips in.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/21-board.webp" alt="Vision board in the Alyned app: Pin your dreams, then mark them real when they happen." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Vision board</strong>Pin your dreams, then mark them real when they happen.</figcaption>
+              <div class="phone"><img src="screens/v2/trip-chat.webp" alt="Plan it in the group chat in the Alyned app: Flights, the apartment and who's in." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Plan it in the group chat</strong>Flights, the apartment and who's in.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/08-together.webp" alt="Written together in the Alyned app: A shared journal for you and your person." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Written together</strong>A shared journal for you and your person.</figcaption>
+              <div class="phone"><img src="screens/v2/bible-study.webp" alt="Pray for each other in the Alyned app: Prayer requests, and reminders that reach everyone." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Pray for each other</strong>Prayer requests, and reminders that reach everyone.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/18-club-trip.webp" alt="Planning a trip in the Alyned app: Flights, a place to stay and a savings goal, all in one club." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Planning a trip</strong>Flights, a place to stay and a savings goal, all in one club.</figcaption>
+              <div class="phone"><img src="screens/v2/lads-chat.webp" alt="PBs and banter in the Alyned app: Cheer the lads on. New font: Roboto." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>PBs and banter</strong>Cheer the lads on. New font: Roboto.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/19-club-gym.webp" alt="Gym buddies in the Alyned app: Check in, cheer each other on, and keep the streak going." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Gym buddies</strong>Check in, cheer each other on, and keep the streak going.</figcaption>
+              <div class="phone"><img src="screens/v2/dissertation-chat.webp" alt="Get through it together in the Alyned app: Word counts, library sessions, snacks." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Get through it together</strong>Word counts, library sessions, snacks.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/20-club-hair.webp" alt="Hair &amp; glow in the Alyned app: Ask the girls. Someone always has the answer." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Hair &amp; glow</strong>Ask the girls. Someone always has the answer.</figcaption>
+              <div class="phone"><img src="screens/v2/focus.webp" alt="Your focus wheel in the Alyned app: Rate each area, then one small step for the week." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Your focus wheel</strong>Rate each area, then one small step for the week.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/13-maintenance.webp" alt="Maintenance calendar in the Alyned app: Hair, lashes, nails and toes on one calendar, with reminders." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Maintenance calendar</strong>Hair, lashes, nails and toes on one calendar, with reminders.</figcaption>
+              <div class="phone"><img src="screens/v2/goals.webp" alt="Every goal, a ring in the Alyned app: Habits, weekly goals and savings, all filling up." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Every goal, a ring</strong>Habits, weekly goals and savings, all filling up.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/15-budget.webp" alt="Monthly budget in the Alyned app: Money in, money out, and what's left." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Monthly budget</strong>Money in, money out, and what's left.</figcaption>
+              <div class="phone"><img src="screens/v2/themes-fonts.webp" alt="Your colours, your font in the Alyned app: 19 themes, 4 fonts and bigger text if you like." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Your colours, your font</strong>19 themes, 4 fonts and bigger text if you like.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/16-inventory.webp" alt="Inventory planner in the Alyned app: Track your stock: what to order, how many, and what's arrived." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Inventory planner</strong>Track your stock: what to order, how many, and what's arrived.</figcaption>
+              <div class="phone"><img src="screens/v2/faith-templates.webp" alt="Templates for every faith in the Alyned app: Bible study, Salah, Ramadan, meditation, puja, Shabbat, Nitnem." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Templates for every faith</strong>Bible study, Salah, Ramadan, meditation, puja, Shabbat, Nitnem.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/11-wrapped.webp" alt="Wrapped in the Alyned app: Your week, wrapped: words, moods, goals and your aura." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Wrapped</strong>Your week, wrapped: words, moods, goals and your aura.</figcaption>
+              <div class="phone"><img src="screens/v2/wrapped.webp" alt="Your week, wrapped in the Alyned app: Words, moods, goals and your aura." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Your week, wrapped</strong>Words, moods, goals and your aura.</figcaption>
             </figure>
           </div>
           <button class="peek-arrow peek-next" type="button" aria-label="Next screen">›</button>
@@ -969,6 +1014,8 @@
         </div>
         <div class="who">
           <span>📖 Study groups</span>
+          <span>🎓 Dissertation crews</span>
+          <span>🏋🏾‍♂️ Gym lads</span>
           <span>✝️ Bible study groups</span>
           <span>💕 Best friends</span>
           <span>👭 Sisters &amp; cousins</span>
@@ -1380,8 +1427,15 @@
         [['Ten minute tidy', '🧺', 'day'], ['Call home', '📞', 'day'], ['Cook one meal together', '🍲', 'day']],
         [['Read 20 pages', '📖', 'day'], ['One short course video', '🎧', 'day'], ['Practise for 10 minutes', '🎹', 'day']]
       ];
-      var plan = { goal: GOALS[0][0], buddy: 'Amara' };
-      var picked = { who: 'Amara', when: '8pm' };
+      var plan = { goal: GOALS[0][0], buddy: 'me' };
+      var picked = { who: 'me', when: '8pm' };
+      // Who you're doing it with: on your own, with one person, or with a whole club.
+      var BUDDY = {
+        me: { name: 'Just you', initial: '🙋🏾‍♀️', with: 'yourself', phone: 'Your phone', status: 'private · only you can see this', sees: 'Your streak grows', cheer: '' },
+        twin: { name: 'Your twin', initial: '👯‍♀️', with: 'your twin', phone: "Your twin's phone", status: 'done today · 5 day streak', sees: 'Your twin sees it on their Today page and can cheer you on', cheer: '· sent you 👏' },
+        club: { name: 'Your club', initial: '👭', with: 'your club', phone: 'Everyone in your club', status: '4 of 6 checked in today', sees: 'Everyone in your club sees it on their Today page', cheer: '· 3 people sent 👏' }
+      };
+      function who(k) { return BUDDY[k] || BUDDY.me; }
 
       function buildGoalPicks() {
         var box = document.getElementById('goal-picks');
@@ -1414,7 +1468,7 @@
         else if (kind === 'buddy') plan.buddy = b.dataset.value;
         else {
           picked[kind] = b.dataset.value;
-          document.getElementById('phone-who').textContent = picked.who + "'s phone";
+          document.getElementById('phone-who').textContent = who(picked.who).phone;
           document.getElementById('phone-time').textContent = picked.when.replace('pm', '').replace(/^(\d+)$/, '$1:00').replace(/^(\d+):/, function (m, h) { return (Number(h) + 12) + ':'; });
           document.getElementById('notif').hidden = true;
         }
@@ -1435,10 +1489,12 @@
       }
       function goalDone() {
         celebrate();
-        document.getElementById('goal-cheer').textContent = '· sent you 👏';
-        document.getElementById('goal-line').textContent = 'Checked in! ' + plan.buddy + ' sees it on their Today page and can cheer you on. Now give them a little nudge too.';
+        document.getElementById('goal-cheer').textContent = who(plan.buddy).cheer;
+        document.getElementById('goal-line').textContent = plan.buddy === 'me'
+          ? 'Checked in! Your streak grows, and the week fills in. Now set yourself a little reminder.'
+          : 'Checked in! ' + who(plan.buddy).sees + '. Now give ' + who(plan.buddy).with + ' a little nudge too.';
         var next = document.getElementById('to-keep');
-        next.textContent = 'Next: remind ' + plan.buddy + ' →';
+        next.textContent = 'Next: remind ' + who(plan.buddy).with + ' →';
         next.hidden = false;
       }
 
@@ -1476,23 +1532,24 @@
         document.getElementById('goal-setup').hidden = true;
         document.getElementById('goal-live').hidden = false;
         document.getElementById('live-goal-name').textContent = plan.goal[1] + ' ' + plan.goal[0];
-        document.getElementById('friend-tag-text').textContent = 'See how easy it is to check in with ' + plan.buddy;
-        document.getElementById('buddy-name').textContent = plan.buddy;
-        document.getElementById('buddy-initial').textContent = plan.buddy[0];
-        document.getElementById('buddy-status').textContent = isGym ? '3 of 3 this week' : 'done today · 5 day streak';
+        var bud = who(plan.buddy);
+        document.getElementById('friend-tag-text').textContent = plan.buddy === 'me' ? 'See how easy it is to check in' : 'See how easy it is to check in with ' + bud.with;
+        document.getElementById('buddy-name').textContent = bud.name;
+        document.getElementById('buddy-initial').textContent = bud.initial;
+        document.getElementById('buddy-status').textContent = plan.buddy === 'twin' && isGym ? '3 of 3 this week' : bud.status;
         document.getElementById('goal-cheer').textContent = '';
         document.getElementById('weights').hidden = !isGym;
         document.getElementById('water-bar-wrap').hidden = !isGym;
         document.getElementById('week').hidden = isGym;
         if (isGym) buildWeights(); else buildWeek();
         document.getElementById('goal-line').textContent = isGym
-          ? 'You and ' + plan.buddy + ' are doing this together. You went on Monday: tap the next weight to check in today.'
-          : 'You and ' + plan.buddy + ' are doing this together. Tap today to check in.';
+          ? (plan.buddy === 'me' ? 'You went on Monday.' : 'You and ' + bud.with + ' are doing this together. You went on Monday.') + ' Tap the next weight to check in today.'
+          : (plan.buddy === 'me' ? 'Just for you.' : 'You and ' + bud.with + ' are doing this together.') + ' Tap today to check in.';
         picked.who = plan.buddy;
         Array.prototype.forEach.call(document.querySelectorAll('.pick[data-pick="who"] button'), function (o) {
           o.setAttribute('aria-checked', String(o.dataset.value === plan.buddy));
         });
-        document.getElementById('phone-who').textContent = plan.buddy + "'s phone";
+        document.getElementById('phone-who').textContent = bud.phone;
         document.getElementById('remind-text').value = plan.goal[2] === 'gym'
           ? "Gym today? Let's go " + plan.goal[1]
           : "Don't forget: " + plan.goal[0].charAt(0).toLowerCase() + plan.goal[0].slice(1) + ' ' + plan.goal[1];
@@ -1548,8 +1605,14 @@
         notif.hidden = true;
         void notif.offsetWidth;
         document.getElementById('notif-body').textContent = text + ' · today at ' + picked.when;
+        document.querySelector('.notif-title').textContent = picked.who === 'club' ? '🔔 Your club · from you' : picked.who === 'me' ? '🔔 Reminder' : '🔔 From you';
         notif.hidden = false;
-        document.getElementById('remind-line').textContent = 'Done. At ' + picked.when + ' this pops up on ' + picked.who + "'s phone, and they can check in with one tap.";
+        var w = who(picked.who);
+        document.getElementById('remind-line').textContent = picked.who === 'me'
+          ? 'Done. At ' + picked.when + ' this pops up on your phone, and you can check in with one tap.'
+          : picked.who === 'club'
+            ? 'Done. At ' + picked.when + ' this pops up on everyone in your club’s phone, and shows in the club’s updates.'
+            : 'Done. At ' + picked.when + " this pops up on your twin's phone, and they can check in with one tap.";
         document.getElementById('to-keep-2').hidden = false;
       });
 
@@ -1563,7 +1626,7 @@
         mini.appendChild(t);
         document.querySelector('.keep-mini').style.display = rated ? '' : 'none';
         document.getElementById('keep-title').textContent = rated ? 'Your wheel is ready. Keep it?' : 'Love how that feels? Keep it.';
-        document.getElementById('keep-text').textContent = 'Create a free account to keep your focus wheel, start “' + plan.goal[0] + '” for real, and invite ' + plan.buddy + ' to do it with you.';
+        document.getElementById('keep-text').textContent = 'Create a free account to keep your focus wheel, start “' + plan.goal[0] + '” for real, and ' + (plan.buddy === 'me' ? 'keep your streak going.' : plan.buddy === 'club' ? 'start your club.' : 'invite your twin to do it with you.');
       }
 
       // Repaint when the page theme changes, so the demo follows the theme picker.
