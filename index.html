@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Alyned">
-  <meta name="description" content="Alyned Club is a free, calm space to journal, set goals, join clubs and cheer each other on with the people you love. Coming soon to the App Store and Google Play.">
+  <meta name="description" content="Alyned Club is a free, calm space to journal, set goals, join clubs and cheer each other on with the people you love.">
   <link rel="canonical" href="https://alynedclub.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Alyned Club">
@@ -360,7 +360,6 @@
     .get-steps a { color: var(--rose-deep); }
     .glyph { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
     .get-soon { margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--rose-deep); }
-    .get-open { margin-top: 22px; }
 
     /* Clubs and shared goals, up front */
     @media (min-width: 761px) { #cards { grid-template-columns: repeat(3, 1fr); } }
@@ -477,7 +476,6 @@
     @media (max-width: 560px) {
       .get-body { flex-direction: column; align-items: center; gap: 18px; }
       .get-tab { font-size: 10.5px; letter-spacing: .08em; padding: 10px 4px; }
-      .get-open { display: flex; }
       .try-step { font-size: 10.5px; letter-spacing: .08em; padding-right: 12px; }
       .feature { padding: 26px 22px; }
       .feature h3 { font-size: 32px; }
@@ -488,6 +486,39 @@
       .burst { display: none; }
       .feature { transition: none; }
     }
+
+    .demo-tag {
+      position: absolute; top: 16px; right: 18px; padding: 4px 11px; border-radius: 999px;
+      background: var(--blush); border: 1px dashed var(--rose); color: var(--rose-deep);
+      font-family: var(--sans); font-weight: 500; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+    }
+    .demo-tag.inline { position: static; display: inline-block; vertical-align: middle; margin-left: 8px; transform: translateY(-4px); }
+    .try-panel { position: relative; }
+    .water { position: relative; max-width: 620px; margin: 6px auto 18px; }
+    .water-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .water-count { font-family: var(--serif); font-size: 20px; color: var(--plum); }
+    .glasses { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin: 18px 0 14px; }
+    .glass { background: none; border: 0; padding: 4px 2px; cursor: pointer; border-radius: 14px; }
+    .glass svg { display: block; width: 100%; height: auto; transition: transform .2s ease; }
+    .glass:hover svg { transform: translateY(-3px); }
+    .glass:active svg { transform: scale(.94); }
+    .glass:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .glass .level { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+    .glass[aria-pressed="true"] .level { transform: scaleY(1); }
+    .water-bar { height: 8px; border-radius: 8px; background: var(--blush); overflow: hidden; }
+    .water-bar span { display: block; height: 100%; width: 0; background: #7DB9DE; border-radius: 8px; transition: width .5s ease; }
+    .water .burst { top: 30%; }
+    .friend-row { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; border-radius: 16px; background: var(--blush); }
+    .friend-row p { font-size: 14px; color: var(--ink); }
+    .friend-row strong { font-weight: 500; color: var(--plum); }
+    .friend-avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); display: inline-flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 18px; color: var(--plum); }
+    #goal-cheer { color: var(--rose-deep); font-family: var(--serif); font-style: italic; font-size: 16px; }
+    @media (max-width: 560px) {
+      .glasses { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .demo-tag { top: 12px; right: 12px; }
+      .demo-tag.inline { display: table; margin: 10px auto 0; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .glass .level, .water-bar span, .glass svg { transition: none; } }
   </style>
 </head>
 <body>
@@ -527,7 +558,6 @@
           <a class="cta-quiet" href="#try-title">Try it here first</a>
         </div>
         <p class="small-note">Free · works on any phone, iPad or computer</p>
-        <p class="soon"><span class="dot" aria-hidden="true"></span>Coming soon to the App Store &amp; Google Play</p>
       </section>
 
       <section class="get" aria-labelledby="get-title">
@@ -551,7 +581,6 @@
                   <li><span>2</span>Tap the <strong>Share</strong> button <span class="glyph" aria-hidden="true">□↑</span></li>
                   <li><span>3</span>Choose <strong>Add to Home Screen</strong>, then <strong>Add</strong></li>
                 </ol>
-                <p class="get-soon">✦ Coming soon to the App Store</p>
               </div>
               <div class="get-panel" role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden>
                 <ol class="get-steps">
@@ -568,7 +597,6 @@
                   <li><span>3</span>Click <strong>Install</strong>, and Alyned joins your other apps</li>
                 </ol>
               </div>
-              <a class="cta get-open" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Open Alyned ✦</a>
             </div>
           </div>
         </div>
@@ -631,70 +659,65 @@
       <section class="try" aria-labelledby="try-title">
         <div class="section-head">
           <p class="eyebrow"><span class="num">(03)</span>Try it here</p>
-          <h2 id="try-title">Have a go, no account needed</h2>
-          <p class="peek-note">This is how Alyned feels. Nothing you do here is saved or sent anywhere.</p>
+          <h2 id="try-title">Have a go, no account needed <span class="demo-tag inline">Demo</span></h2>
+          <p class="peek-note">This is a demo of how Alyned feels. Nothing you do here is saved or sent anywhere.</p>
         </div>
 
         <div class="try-steps" role="tablist" aria-label="Try Alyned">
-          <button class="try-step" role="tab" type="button" id="try-tab-1" aria-controls="try-1" aria-selected="true"><span>1</span>Rate your life</button>
-          <button class="try-step" role="tab" type="button" id="try-tab-2" aria-controls="try-2" aria-selected="false"><span>2</span>Check in on a goal</button>
+          <button class="try-step" role="tab" type="button" id="try-tab-1" aria-controls="try-1" aria-selected="true"><span>1</span>Rate your focus areas</button>
+          <button class="try-step" role="tab" type="button" id="try-tab-2" aria-controls="try-2" aria-selected="false"><span>2</span>Fill your water</button>
           <button class="try-step" role="tab" type="button" id="try-tab-3" aria-controls="try-3" aria-selected="false"><span>3</span>Keep it</button>
         </div>
 
         <div class="try-panel" role="tabpanel" id="try-1" aria-labelledby="try-tab-1">
+          <span class="demo-tag">Demo</span>
           <div class="wheel-demo">
             <div class="wheel-box">
               <svg id="wheel" viewBox="0 0 320 320" role="img" aria-labelledby="wheel-label"></svg>
               <div class="wheel-center" aria-hidden="true"><strong id="wheel-score">–</strong><span>focus score</span></div>
-              <p id="wheel-label" class="sr-only">Your focus wheel. Rate each part of life below.</p>
+              <p id="wheel-label" class="sr-only">Your focus wheel. Rate each focus area below.</p>
             </div>
             <div class="wheel-controls">
-              <p class="try-lead">How is each part of life going, out of 10? Tap the wheel or use the sliders.</p>
+              <p class="try-lead">How is each focus area going, out of 10? Tap the wheel or use the sliders.</p>
               <div id="wheel-sliders"></div>
               <div class="focus-out" id="focus-out" hidden>
                 <p class="eyebrow">This week's focus</p>
                 <p class="focus-area" id="focus-area"></p>
                 <p class="focus-tip" id="focus-tip"></p>
-                <button class="try-next" type="button" data-go="2">Next: a goal →</button>
+                <button class="try-next" type="button" data-go="2">Next: your water →</button>
               </div>
             </div>
           </div>
         </div>
 
         <div class="try-panel" role="tabpanel" id="try-2" aria-labelledby="try-tab-2" hidden>
-          <div class="goal-demo">
-            <div class="goal-tile" id="goal-me">
+          <span class="demo-tag">Demo</span>
+          <div class="water" id="water">
+            <div class="water-head">
               <p class="goal-name">Drink 2L of water</p>
-              <div class="ring-box">
-                <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"></svg>
-                <div class="ring-center"><strong class="ring-num">3</strong><span>day streak</span></div>
-                <div class="burst" aria-hidden="true"></div>
-              </div>
-              <button class="check-in" type="button" id="check-in">✦ Check in</button>
-              <p class="goal-who">○ you</p>
+              <p class="water-count" id="water-count" aria-live="polite">0 of 8 glasses · 0L</p>
             </div>
-            <div class="goal-tile goal-friend">
-              <p class="goal-name">Drink 2L of water</p>
-              <div class="ring-box">
-                <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"></svg>
-                <div class="ring-center"><strong class="ring-num">5</strong><span>day streak</span></div>
-              </div>
-              <p class="goal-cheer" id="goal-cheer">Amara checked in this morning</p>
-              <p class="goal-who">✦ Amara</p>
+            <div class="glasses" id="glasses" role="group" aria-label="Glasses of water. Tap a glass to fill it."></div>
+            <div class="water-bar" aria-hidden="true"><span id="water-bar"></span></div>
+            <div class="burst" aria-hidden="true"></div>
+            <div class="friend-row">
+              <span class="friend-avatar" aria-hidden="true">A</span>
+              <p><strong>Amara</strong> · 8 of 8 today · 5 day streak <span id="goal-cheer"></span></p>
             </div>
           </div>
-          <p class="try-lead center" id="goal-line" aria-live="polite">You and Amara are doing this one together. Your turn: tap check in.</p>
+          <p class="try-lead center" id="goal-line" aria-live="polite">You and Amara are doing this one together. Each glass is 250ml: tap them to fill up.</p>
           <div class="center"><button class="try-next" type="button" data-go="3" id="to-keep" hidden>Next →</button></div>
         </div>
 
         <div class="try-panel" role="tabpanel" id="try-3" aria-labelledby="try-tab-3" hidden>
+          <span class="demo-tag">Demo</span>
           <div class="keep">
             <div class="keep-mini" aria-hidden="true">
               <svg id="wheel-mini" viewBox="0 0 320 320"></svg>
             </div>
             <div>
               <h3 id="keep-title">Love how that feels? Keep it.</h3>
-              <p id="keep-text">Create a free account to save your focus wheel, see how it changes each month, and invite a friend to your first shared goal.</p>
+              <p id="keep-text">That was just a demo. Create a free account to save your focus wheel, see how it changes each month, and invite a friend to your first shared goal.</p>
               <div class="hero-actions keep-actions">
                 <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create my account ✦</a>
                 <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
@@ -1161,7 +1184,6 @@
           document.getElementById('try-' + (i + 1)).hidden = !on;
         });
         if (n === 3) keep();
-        if (n === 2) { drawRing(me, myCount); drawRing(friend, 5); }
       }
       Array.prototype.forEach.call(stepTabs, function (t, i) {
         t.addEventListener('click', function () { go(i + 1); });
@@ -1180,48 +1202,62 @@
         });
       });
 
-      // The goal ring: 7 slices for the week's streak.
-      var me = document.getElementById('goal-me');
-      var friend = document.querySelector('.goal-friend');
-      var myCount = 3;
-      function drawRing(tile, filled) {
-        var svg = tile.querySelector('.ring');
-        while (svg.firstChild) svg.removeChild(svg.firstChild);
-        var c = 60, r = 50, C = 2 * Math.PI * r, n = 7, gap = 6, len = C / n - gap;
-        for (var i = 0; i < n; i++) {
-          var g = el('g', { transform: 'rotate(' + (-90 + i * 360 / n + (gap / 2 / C) * 360) + ' ' + c + ' ' + c + ')' });
-          g.appendChild(el('circle', { cx: c, cy: c, r: r, fill: 'none', stroke: tile.classList.contains('goal-friend') || tile.classList.contains('done') ? css('--paper') : css('--blush'), 'stroke-width': 11, 'stroke-dasharray': len + ' ' + C }));
-          var fill = el('circle', { 'class': 'ring-fill', cx: c, cy: c, r: r, fill: 'none', stroke: css('--rose'), 'stroke-width': 11, 'stroke-dasharray': (i < filled ? len : 0) + ' ' + C });
-          g.appendChild(fill);
-          svg.appendChild(g);
-        }
-        tile.querySelector('.ring-num').textContent = filled;
+      // Water: 8 glasses of 250ml. Tap a glass to fill it (tap the last full one to empty it).
+      var glassBox = document.getElementById('glasses');
+      var water = document.getElementById('water');
+      var poured = 0, finished = false;
+      var glasses = [];
+      for (var gi = 0; gi < 8; gi++) {
+        (function (i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'glass';
+          b.setAttribute('aria-pressed', 'false');
+          b.setAttribute('aria-label', 'Glass ' + (i + 1) + ' of 8');
+          var clip = 'glass-clip-' + i;
+          b.innerHTML = '<svg viewBox="0 0 60 80" aria-hidden="true">' +
+            '<defs><clipPath id="' + clip + '"><path d="M9 8 L51 8 L46 72 Q45.5 76 41 76 L19 76 Q14.5 76 14 72 Z"/></clipPath></defs>' +
+            '<g clip-path="url(#' + clip + ')"><g class="level">' +
+            '<rect x="0" y="18" width="60" height="62" fill="#9FD0EE"/>' +
+            '<path d="M0 20 Q10 15 20 20 T40 20 T60 20 L60 26 L0 26 Z" fill="#7DB9DE"/>' +
+            '</g></g>' +
+            '<path d="M9 8 L51 8 L46 72 Q45.5 76 41 76 L19 76 Q14.5 76 14 72 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>' +
+            '<path d="M14 14 L17 66" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>' +
+            '</svg>';
+          b.style.color = 'var(--rose-deep)';
+          b.addEventListener('click', function () { pour(i + 1 === poured ? i : i + 1); });
+          glassBox.appendChild(b);
+          glasses.push(b);
+        })(gi);
       }
-      document.getElementById('check-in').addEventListener('click', function () {
-        var button = this;
-        myCount += 1;
-        me.classList.add('done');
-        drawRing(me, myCount - 1);
-        requestAnimationFrame(function () { requestAnimationFrame(function () { drawRing(me, myCount); }); });
-        button.disabled = true;
-        button.textContent = '✦ Done today';
-        me.querySelector('.goal-who').textContent = '✦ you';
-        if (!still) {
-          var burst = me.querySelector('.burst');
-          for (var i = 0; i < 12; i++) {
-            var s = document.createElement('i');
-            var a = (i / 12) * Math.PI * 2;
-            s.textContent = i % 3 ? '✦' : '✧';
-            s.style.setProperty('--x', Math.cos(a) * (70 + Math.random() * 20) + 'px');
-            s.style.setProperty('--y', Math.sin(a) * (70 + Math.random() * 20) + 'px');
-            burst.appendChild(s);
+      function pour(n) {
+        poured = n;
+        glasses.forEach(function (g, i) {
+          g.setAttribute('aria-pressed', String(i < n));
+          g.setAttribute('aria-label', 'Glass ' + (i + 1) + ' of 8, ' + (i < n ? 'full' : 'empty'));
+        });
+        var litres = (n * 0.25).toFixed(2).replace(/0$/, '').replace(/\.0$/, '');
+        document.getElementById('water-count').textContent = n === 8 ? '2L done ✦ 4 day streak' : n + ' of 8 glasses · ' + litres + 'L';
+        document.getElementById('water-bar').style.width = (n / 8 * 100) + '%';
+        if (n === 8 && !finished) {
+          finished = true;
+          if (!still) {
+            var burst = water.querySelector('.burst');
+            for (var i = 0; i < 14; i++) {
+              var s = document.createElement('i');
+              var a = (i / 14) * Math.PI * 2;
+              s.textContent = i % 3 ? '✦' : '💧';
+              s.style.setProperty('--x', Math.cos(a) * (90 + Math.random() * 40) + 'px');
+              s.style.setProperty('--y', Math.sin(a) * (60 + Math.random() * 30) + 'px');
+              burst.appendChild(s);
+            }
+            setTimeout(function () { burst.innerHTML = ''; }, 1000);
           }
-          setTimeout(function () { burst.innerHTML = ''; }, 1000);
+          document.getElementById('goal-cheer').textContent = '· sent you 👏';
+          document.getElementById('goal-line').textContent = 'All 8 glasses! That keeps your streak going, and Amara sees it on her Today page so she can cheer you on.';
+          document.getElementById('to-keep').hidden = false;
         }
-        document.getElementById('goal-cheer').textContent = 'Amara sent you 👏';
-        document.getElementById('goal-line').textContent = 'A 4 day streak! Amara sees your check-in on her Today page and can cheer you on.';
-        document.getElementById('to-keep').hidden = false;
-      });
+      }
 
       function keep() {
         var rated = scores.filter(function (s) { return s > 0; }).length;
@@ -1236,7 +1272,7 @@
       }
 
       // Repaint when the page theme changes, so the demo follows the theme picker.
-      new MutationObserver(function () { render(); drawRing(me, myCount); drawRing(friend, 5); })
+      new MutationObserver(function () { render(); })
         .observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
     })();
   </script>
