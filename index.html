@@ -530,6 +530,13 @@
     .feedback-card a.insta { display: inline-block; text-decoration: none; background: var(--paper); color: var(--plum); border: 1px solid var(--blush-deep); border-radius: 999px; padding: 10px 21px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
     .feedback-card a.mail { display: inline-block; text-decoration: none; background: var(--plum); color: var(--paper); border-radius: 999px; padding: 11px 22px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
     @media (max-width: 560px) { .feedback-card { padding: 48px 20px 30px; } }
+
+    .friend-tag {
+      display: table; margin: 0 auto 18px; padding: 7px 16px; border-radius: 999px;
+      background: var(--blush); border: 1px solid var(--blush-deep); color: var(--plum);
+      font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; text-align: center;
+    }
+    @media (max-width: 560px) { .friend-tag { font-size: 10.5px; letter-spacing: .06em; padding: 7px 12px; } }
   </style>
 </head>
 <body>
@@ -702,7 +709,7 @@
         </div>
 
         <div class="try-panel" role="tabpanel" id="try-2" aria-labelledby="try-tab-2" hidden>
-          <span class="demo-tag">Demo</span>
+          <p class="friend-tag"><span aria-hidden="true">👭</span> See how easy it is to check in with a friend</p>
           <div class="water" id="water">
             <div class="water-head">
               <p class="goal-name">Drink 2L of water</p>
