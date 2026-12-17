@@ -3,14 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alyned · grow together, in one easy space</title>
+  <title>Alyned Club · journal, goals &amp; clubs to grow together</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Alyned">
-  <meta name="description" content="Alyned is a calm little space for friends and family to journal, set goals and cheer each other on.">
+  <meta name="description" content="Alyned Club is a free, calm space to journal, set goals, join clubs and cheer each other on with the people you love. Coming soon to the App Store.">
+  <link rel="canonical" href="https://alynedclub.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alyned Club">
+  <meta property="og:title" content="Alyned Club · grow together, in one easy space">
+  <meta property="og:description" content="A free, calm space to journal, set goals, join clubs and cheer each other on.">
+  <meta property="og:url" content="https://alynedclub.com/">
+  <meta property="og:image" content="https://alynedclub.com/icon-512.png">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://alynedclub.com/#website",
+        "name": "Alyned Club",
+        "alternateName": ["Alyned", "alynedclub"],
+        "url": "https://alynedclub.com/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://alynedclub.com/#org",
+        "name": "Alyned Club",
+        "alternateName": "Alyned",
+        "url": "https://alynedclub.com/",
+        "logo": "https://alynedclub.com/icon-512.png",
+        "email": "hello@alynedclub.com",
+        "founder": { "@type": "Person", "name": "Jaynie" },
+        "sameAs": ["https://www.instagram.com/_alynedclub/"]
+      }
+    ]
+  }
+  </script>
   <meta name="theme-color" content="#F8F1EC">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,6 +118,12 @@
     .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(94, 50, 64, .24); }
     .cta:focus-visible, .nav-link:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
     .small-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+    .soon {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 8px 18px;
+      border: 1px dashed var(--blush-deep); border-radius: 999px; background: var(--paper);
+      font-weight: 500; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--plum);
+    }
+    .soon .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rose); animation: twinkle 1.2s ease-in-out infinite alternate; }
 
     .peek-note { margin-top: 10px; color: var(--muted); font-size: 15px; }
     .showcase { position: relative; max-width: 900px; margin: 10px auto 0; padding: 0 70px 40px 0; }
@@ -327,6 +367,7 @@
           <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
         </div>
         <p class="small-note">Works on any phone, iPad or computer</p>
+        <p class="soon"><span class="dot" aria-hidden="true"></span>Coming soon to the App Store</p>
       </section>
 
       <section aria-labelledby="new-title">
@@ -584,6 +625,7 @@
           <div>
             <h3>Install Alyned as an app</h3>
             <p>On your phone, iPad and laptop. It opens in its own window like any other app, and on iPhone it's how you get your daily reminders.</p>
+            <p><strong>Coming soon to the App Store ✦</strong> Until then, these steps put Alyned on your home screen in seconds.</p>
             <div class="homescreen-steps">
               <div>
                 <strong>iPhone &amp; iPad</strong>
@@ -635,7 +677,7 @@
     </main>
 
     <footer>
-      <p>© <span id="year">2026</span> Alyned · made with love for the people we grow with ·
+      <p>© <span id="year">2026</span> Alyned Club · made with love for the people we grow with ·
         <a href="https://journal.alynedclub.com">journal.alynedclub.com</a></p>
       <p class="footer-links">
         <a href="https://journal.alynedclub.com/privacy">Privacy</a>
