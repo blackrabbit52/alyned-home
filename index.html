@@ -194,6 +194,10 @@
 .idea { max-width: 480px; margin: 56px auto 0; text-align: center; background: var(--blush); border: 1px solid var(--blush-deep); border-radius: 24px; padding: 24px 22px; }
 .closing .idea h2, .idea h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 3.4vw, 26px); color: var(--plum); line-height: 1.15; }
 .idea p { font-weight: 300; font-size: 15px; margin: 8px 0 16px; }
+.idea-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.idea a.insta { display: inline-block; text-decoration: none; background: var(--paper); color: var(--plum); border: 1px solid var(--blush-deep); border-radius: 999px; padding: 10px 21px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.idea a.insta:hover { background: var(--blush-deep); }
+.insta-section .idea { margin-top: 0; }
 .idea a.mail { display: inline-block; text-decoration: none; background: var(--plum); color: var(--paper); border-radius: 999px; padding: 11px 22px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
     .closing h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(38px, 6vw, 58px); color: var(--plum); line-height: 1.1; }
 
@@ -542,6 +546,17 @@
         </div>
       </section>
 
+      <section class="insta-section" aria-labelledby="insta-title">
+        <div class="idea">
+          <h2 id="insta-title">Come laugh with us 🎬</h2>
+          <p>We make funny animated videos about Alyned and real life: deadlines, savings goals, group chats and all. Follow along on Instagram.</p>
+          <div class="idea-actions">
+            <a class="mail" href="https://www.instagram.com/_alynedclub/" target="_blank" rel="noopener">Watch on Instagram ✦</a>
+          </div>
+          <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">@_alynedclub</p>
+        </div>
+      </section>
+
       <section aria-labelledby="how-title">
         <div class="section-head">
           <p class="eyebrow"><span class="num">(03)</span>Getting started</p>
@@ -611,7 +626,10 @@
         <div class="idea">
 <h2>Got an idea, a problem, or some love to share?</h2>
 <p>A feature you want to see, something not working, or just a kind word. Every message gets read.</p>
+<div class="idea-actions">
 <a class="mail" href="mailto:hello@alynedclub.com?subject=Hello%20Alyned%20%E2%9C%A6">Send us a message ✦</a>
+<a class="insta" href="https://www.instagram.com/_alynedclub/" target="_blank" rel="noopener">Instagram</a>
+</div>
         </div>
       </section>
     </main>
@@ -625,6 +643,8 @@
         <a href="https://journal.alynedclub.com/terms">Terms</a>
         <span aria-hidden="true">·</span>
         <a href="mailto:hello@alynedclub.com">Contact</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.instagram.com/_alynedclub/" target="_blank" rel="noopener">Instagram</a>
       </p>
     </footer>
   </div>
