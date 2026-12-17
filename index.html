@@ -400,6 +400,12 @@
       font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
     }
     .try-next:hover { background: var(--rose-deep); }
+    .try-send {
+      margin-top: 18px; cursor: pointer; border: 0; background: var(--plum); color: var(--paper); border-radius: 999px; padding: 13px 24px;
+      font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .try-send:hover { background: var(--rose-deep); }
+    .try-send:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 
     .wheel-demo { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 34px; align-items: center; }
     .wheel-box { position: relative; width: 100%; max-width: 340px; margin: 0 auto; }
@@ -471,7 +477,7 @@
       .slider-row label { font-size: 13px; }
       .keep { flex-direction: column; text-align: center; }
       .keep-actions { justify-content: center; }
-      .try-panel { padding: 24px 16px; }
+      .try-panel { padding: 52px 16px 24px; }
     }
     @media (max-width: 560px) {
       .get-body { flex-direction: column; align-items: center; gap: 18px; }
@@ -537,6 +543,39 @@
       font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; text-align: center;
     }
     @media (max-width: 560px) { .friend-tag { font-size: 10.5px; letter-spacing: .06em; padding: 7px 12px; } }
+
+    .remind { display: grid; grid-template-columns: 1fr 240px; gap: 34px; align-items: center; max-width: 760px; margin: 0 auto; }
+    .remind-label { display: block; font-weight: 500; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--plum); margin: 14px 0 8px; }
+    .pick { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pick button {
+      cursor: pointer; border: 1px solid var(--blush-deep); background: var(--paper); color: var(--plum); border-radius: 999px;
+      padding: 8px 16px; font-family: var(--sans); font-size: 14px; transition: background .2s ease, color .2s ease;
+    }
+    .pick button[aria-checked="true"] { background: var(--plum); color: var(--paper); border-color: var(--plum); }
+    .pick button:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .remind-input {
+      width: 100%; font-family: var(--sans); font-size: 15px; color: var(--ink); background: var(--paper);
+      border: 1px solid var(--blush-deep); border-radius: 14px; padding: 11px 14px;
+    }
+    .remind-input:focus { outline: 2px solid var(--rose); outline-offset: 1px; }
+    .phone-mini { border-radius: 34px; padding: 7px; background: #1d1a1f; box-shadow: 0 20px 40px rgba(61, 42, 47, .22); }
+    .phone-mini-screen {
+      height: 360px; border-radius: 28px; padding: 30px 12px; text-align: center; overflow: hidden;
+      background: linear-gradient(160deg, #6B3C4D, #2B1630 70%);
+    }
+    .phone-mini-time { font-size: 46px; font-weight: 300; color: #FFF4F6; line-height: 1; }
+    .phone-mini-who { font-size: 12px; color: rgba(255, 244, 246, .7); margin-top: 6px; }
+    .notif {
+      display: flex; gap: 10px; text-align: left; margin-top: 30px; padding: 11px 12px; border-radius: 18px;
+      background: rgba(255, 251, 248, .92); box-shadow: 0 8px 20px rgba(0, 0, 0, .25); animation: drop .5s cubic-bezier(.2, .9, .3, 1.2) both;
+    }
+    @keyframes drop { from { opacity: 0; transform: translateY(-24px) scale(.96); } to { opacity: 1; transform: none; } }
+    .notif-icon img { display: block; width: 34px; height: 34px; border-radius: 9px; }
+    .notif-app { font-size: 10px; letter-spacing: .1em; color: #8E6E76; }
+    .notif-title { font-size: 14px; font-weight: 500; color: #3D2A2F; }
+    .notif-body { font-size: 13px; color: #3D2A2F; line-height: 1.35; }
+    @media (max-width: 760px) { .remind { grid-template-columns: 1fr; } .phone-mini { width: 230px; margin: 0 auto; } }
+    @media (prefers-reduced-motion: reduce) { .notif { animation: none; } }
   </style>
 </head>
 <body>
@@ -684,7 +723,8 @@
         <div class="try-steps" role="tablist" aria-label="Try Alyned">
           <button class="try-step" role="tab" type="button" id="try-tab-1" aria-controls="try-1" aria-selected="true"><span>1</span>Rate your focus areas</button>
           <button class="try-step" role="tab" type="button" id="try-tab-2" aria-controls="try-2" aria-selected="false"><span>2</span>Fill your water</button>
-          <button class="try-step" role="tab" type="button" id="try-tab-3" aria-controls="try-3" aria-selected="false"><span>3</span>Keep it</button>
+          <button class="try-step" role="tab" type="button" id="try-tab-3" aria-controls="try-3" aria-selected="false"><span>3</span>Remind a friend</button>
+          <button class="try-step" role="tab" type="button" id="try-tab-4" aria-controls="try-4" aria-selected="false"><span>4</span>Keep it</button>
         </div>
 
         <div class="try-panel" role="tabpanel" id="try-1" aria-labelledby="try-tab-1">
@@ -728,6 +768,46 @@
         </div>
 
         <div class="try-panel" role="tabpanel" id="try-3" aria-labelledby="try-tab-3" hidden>
+          <span class="demo-tag">Demo</span>
+          <div class="remind">
+            <div class="remind-form">
+              <p class="try-lead">Nudge a friend to check in today. They get it as a notification on their phone.</p>
+              <p class="remind-label">Who?</p>
+              <div class="pick" data-pick="who" role="radiogroup" aria-label="Who to remind">
+                <button type="button" role="radio" aria-checked="true" data-value="Amara">👩🏾 Amara</button>
+                <button type="button" role="radio" aria-checked="false" data-value="Sis">👭 Sis</button>
+                <button type="button" role="radio" aria-checked="false" data-value="Jo">🧑🏽 Jo</button>
+              </div>
+              <p class="remind-label">When, today?</p>
+              <div class="pick" data-pick="when" role="radiogroup" aria-label="What time">
+                <button type="button" role="radio" aria-checked="false" data-value="6pm">6pm</button>
+                <button type="button" role="radio" aria-checked="true" data-value="8pm">8pm</button>
+                <button type="button" role="radio" aria-checked="false" data-value="9:30pm">9:30pm</button>
+              </div>
+              <label class="remind-label" for="remind-text">Message</label>
+              <input class="remind-input" id="remind-text" type="text" maxlength="60" value="Don't forget your water 💧">
+              <button class="try-send" type="button" id="send-reminder">🔔 Set reminder</button>
+            </div>
+            <div class="phone-mini" aria-live="polite">
+              <div class="phone-mini-screen">
+                <p class="phone-mini-time" id="phone-time">20:00</p>
+                <p class="phone-mini-who" id="phone-who">Amara's phone</p>
+                <div class="notif" id="notif" hidden>
+                  <span class="notif-icon" aria-hidden="true"><img src="icon-192.png" alt="" width="34" height="34"></span>
+                  <div>
+                    <p class="notif-app">ALYNED · now</p>
+                    <p class="notif-title">🔔 From you</p>
+                    <p class="notif-body" id="notif-body"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="try-lead center" id="remind-line">Pick a friend and a time, then set the reminder.</p>
+          <div class="center"><button class="try-next" type="button" data-go="4" id="to-keep-2" hidden>Next →</button></div>
+        </div>
+
+        <div class="try-panel" role="tabpanel" id="try-4" aria-labelledby="try-tab-4" hidden>
           <span class="demo-tag">Demo</span>
           <div class="keep">
             <div class="keep-mini" aria-hidden="true">
@@ -1223,7 +1303,7 @@
           if (i + 1 < n) t.classList.add('done');
           document.getElementById('try-' + (i + 1)).hidden = !on;
         });
-        if (n === 3) keep();
+        if (n === 4) keep();
       }
       Array.prototype.forEach.call(stepTabs, function (t, i) {
         t.addEventListener('click', function () { go(i + 1); });
@@ -1298,6 +1378,31 @@
           document.getElementById('to-keep').hidden = false;
         }
       }
+
+      // Remind a friend: pick who and when, then see it land on their phone.
+      var picked = { who: 'Amara', when: '8pm' };
+      Array.prototype.forEach.call(document.querySelectorAll('.pick'), function (group) {
+        var buttons = group.querySelectorAll('button');
+        Array.prototype.forEach.call(buttons, function (b) {
+          b.addEventListener('click', function () {
+            Array.prototype.forEach.call(buttons, function (o) { o.setAttribute('aria-checked', String(o === b)); });
+            picked[group.dataset.pick] = b.dataset.value;
+            document.getElementById('phone-who').textContent = picked.who + "'s phone";
+            document.getElementById('phone-time').textContent = picked.when.replace('pm', '').replace(/^(\d+)$/, '$1:00').replace(/^(\d+):/, function (m, h) { return (Number(h) + 12) + ':'; });
+            document.getElementById('notif').hidden = true;
+          });
+        });
+      });
+      document.getElementById('send-reminder').addEventListener('click', function () {
+        var text = document.getElementById('remind-text').value.trim() || 'Time to check in ✦';
+        var notif = document.getElementById('notif');
+        notif.hidden = true;
+        void notif.offsetWidth;
+        document.getElementById('notif-body').textContent = text + ' · today at ' + picked.when;
+        notif.hidden = false;
+        document.getElementById('remind-line').textContent = 'Done. At ' + picked.when + ' this pops up on ' + picked.who + "'s phone, and they can check in with one tap.";
+        document.getElementById('to-keep-2').hidden = false;
+      });
 
       function keep() {
         var rated = scores.filter(function (s) { return s > 0; }).length;
