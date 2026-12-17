@@ -288,6 +288,165 @@
       .peek-slide .phone { transition: none; }
       html { scroll-behavior: auto; }
     }
+
+    /* Get the app */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .get { padding-top: 10px; }
+    .get-card {
+      max-width: 760px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 28px;
+      padding: 22px; box-shadow: 0 12px 34px rgba(194, 126, 140, .12);
+    }
+    .get-tabs { display: flex; gap: 8px; background: var(--blush); border-radius: 999px; padding: 5px; }
+    .get-tab {
+      flex: 1; border: 0; background: none; cursor: pointer; border-radius: 999px; padding: 11px 10px;
+      font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--plum);
+      transition: background .2s ease, color .2s ease;
+    }
+    .get-tab[aria-selected="true"] { background: var(--plum); color: var(--paper); }
+    .get-tab:focus-visible, .try-step:focus-visible, .try-next:focus-visible, .check-in:focus-visible, .wheel-slice:focus-visible {
+      outline: 2px solid var(--rose); outline-offset: 3px;
+    }
+    .get-body { display: flex; gap: 26px; align-items: flex-start; padding: 26px 8px 6px; }
+    .get-icon { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 10px 24px rgba(61, 42, 47, .22); flex: none; }
+    .get-panels { flex: 1; min-width: 0; }
+    .get-steps { list-style: none; display: grid; gap: 12px; }
+    .get-steps li { position: relative; padding-left: 44px; min-height: 30px; padding-top: 2px; font-size: 16px; font-weight: 300; }
+    .get-steps li > span:first-child {
+      position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--blush); color: var(--plum);
+      display: inline-flex; align-items: center; justify-content: center; font-family: var(--serif); font-style: italic; font-size: 18px;
+    }
+    .get-steps strong { font-weight: 500; color: var(--plum); }
+    .get-steps a { color: var(--rose-deep); }
+    .glyph { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+    .get-soon { margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--rose-deep); }
+    .get-open { margin-top: 22px; }
+
+    /* Clubs and shared goals, up front */
+    @media (min-width: 761px) { #cards { grid-template-columns: repeat(3, 1fr); } }
+    .stars-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .feature {
+      background: var(--blush); border: 1px solid var(--blush-deep); border-radius: 28px; padding: 32px 30px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .feature:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(194, 126, 140, .18); }
+    .feature-icon { font-size: 34px; color: var(--rose-deep); }
+    .feature h3 { font-family: var(--serif); font-weight: 500; font-size: 38px; color: var(--plum); line-height: 1.1; margin: 8px 0 10px; }
+    .feature p { font-size: 16px; font-weight: 300; }
+    .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chips li { background: var(--paper); border: 1px solid var(--blush-deep); border-radius: 999px; padding: 6px 13px; font-size: 13px; color: var(--plum); }
+
+    /* Try it here */
+    .try { padding-top: 60px; }
+    .try-steps { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+    .try-step {
+      display: inline-flex; align-items: center; gap: 10px; cursor: pointer; background: var(--paper); color: var(--plum);
+      border: 1px solid var(--blush-deep); border-radius: 999px; padding: 9px 18px 9px 9px;
+      font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .try-step span {
+      width: 26px; height: 26px; border-radius: 50%; background: var(--blush); display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-style: italic; letter-spacing: 0; font-size: 16px;
+    }
+    .try-step[aria-selected="true"] { background: var(--plum); color: var(--paper); border-color: var(--plum); }
+    .try-step[aria-selected="true"] span { background: var(--rose); color: var(--paper); }
+    .try-step.done span { background: var(--rose); color: var(--paper); }
+    .try-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 32px; padding: 34px 30px; box-shadow: 0 12px 34px rgba(194, 126, 140, .12); }
+    .try-panel:not([hidden]) { animation: rise .45s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .try-lead { font-size: 16px; font-weight: 300; margin-bottom: 14px; }
+    .center { text-align: center; }
+    .try-next {
+      margin-top: 18px; cursor: pointer; border: 0; background: var(--plum); color: var(--paper); border-radius: 999px; padding: 13px 24px;
+      font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .try-next:hover { background: var(--rose-deep); }
+
+    .wheel-demo { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 34px; align-items: center; }
+    .wheel-box { position: relative; width: 100%; max-width: 340px; margin: 0 auto; }
+    .wheel-box svg { display: block; width: 100%; height: auto; }
+    .wheel-slice { cursor: pointer; }
+    .wheel-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+    .wheel-center strong { font-family: var(--serif); font-weight: 600; font-size: 44px; line-height: 1; color: var(--plum); }
+    .wheel-center span { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    .slider-row { display: grid; grid-template-columns: 150px 1fr 28px; align-items: center; gap: 12px; padding: 5px 8px; border-radius: 12px; }
+    .slider-row.on { background: var(--blush); }
+    .slider-row label { font-size: 14px; color: var(--plum); display: flex; align-items: center; gap: 8px; }
+    .slider-row label i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+    .slider-row output { font-family: var(--serif); font-size: 20px; color: var(--plum); text-align: right; }
+    .slider-row input[type=range] { width: 100%; accent-color: var(--rose); -webkit-appearance: none; appearance: none; height: 22px; background: none; cursor: pointer; }
+    .slider-row input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(to right, var(--rose) var(--fill, 0%), var(--blush-deep) var(--fill, 0%)); }
+    .slider-row input[type=range]::-moz-range-track { height: 6px; border-radius: 6px; background: var(--blush-deep); }
+    .slider-row input[type=range]::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--rose); }
+    .slider-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--paper); border: 2px solid var(--rose); box-shadow: 0 2px 6px rgba(61, 42, 47, .2); }
+    .slider-row input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 2px solid var(--rose); }
+    .slider-row input[type=range]:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; border-radius: 8px; }
+    .focus-out { margin-top: 18px; background: var(--blush); border: 1px solid var(--blush-deep); border-radius: 20px; padding: 18px 20px; animation: rise .4s ease both; }
+    .focus-area { font-family: var(--serif); font-size: 30px; color: var(--plum); line-height: 1.1; margin-top: 4px; }
+    .focus-tip { font-size: 15px; font-weight: 300; margin-top: 6px; }
+
+    .goal-demo { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+    .goal-tile {
+      width: 230px; background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: 18px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; transition: background .3s ease, border-color .3s ease;
+    }
+    .goal-tile.done { background: var(--blush); border-color: var(--blush-deep); }
+    .goal-friend { background: var(--blush); border-color: var(--blush-deep); }
+    .goal-name { align-self: flex-start; font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--plum); }
+    .ring-box { position: relative; width: 130px; height: 130px; margin: 14px 0 10px; }
+    .ring { width: 100%; height: 100%; }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-center strong { font-family: var(--serif); font-size: 36px; line-height: 1; color: var(--plum); }
+    .ring-center span { font-size: 11px; color: var(--muted); }
+    .ring-fill { transition: stroke-dasharray .8s cubic-bezier(.2, .8, .2, 1); }
+    .check-in {
+      cursor: pointer; border: 1px solid var(--rose); background: var(--paper); color: var(--plum); border-radius: 999px; padding: 9px 20px;
+      font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+      transition: transform .15s ease, background .2s ease;
+    }
+    .check-in:hover { background: var(--blush); }
+    .check-in:active { transform: scale(.96); }
+    .check-in[disabled] { cursor: default; border-color: var(--blush-deep); color: var(--muted); }
+    .goal-who { margin-top: 10px; font-size: 12px; color: var(--rose-deep); }
+    .goal-cheer { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--rose-deep); }
+    .burst { position: absolute; inset: 0; pointer-events: none; }
+    .burst i { position: absolute; left: 50%; top: 50%; color: var(--rose); font-style: normal; font-size: 16px; animation: pop .9s ease-out forwards; }
+    @keyframes pop {
+      from { transform: translate(-50%, -50%) scale(.4); opacity: 1; }
+      to { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.1); opacity: 0; }
+    }
+
+    .keep { display: flex; gap: 34px; align-items: center; max-width: 760px; margin: 0 auto; }
+    .keep-mini { flex: none; width: 190px; }
+    .keep-mini svg { width: 100%; height: auto; display: block; }
+    .keep h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4.5vw, 40px); color: var(--plum); line-height: 1.1; }
+    .keep p { font-size: 16px; font-weight: 300; margin-top: 10px; }
+    .keep-actions { justify-content: flex-start; margin-top: 20px; }
+
+    .idea-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; max-width: 900px; margin: 56px auto 0; }
+    .idea-pair .idea { margin: 0; max-width: none; }
+
+    @media (max-width: 760px) {
+      .wheel-demo { grid-template-columns: 1fr; gap: 18px; }
+      .slider-row { grid-template-columns: 112px 1fr 22px; gap: 8px; }
+      .slider-row label { font-size: 13px; }
+      .keep { flex-direction: column; text-align: center; }
+      .keep-actions { justify-content: center; }
+      .try-panel { padding: 24px 16px; }
+    }
+    @media (max-width: 560px) {
+      .get-body { flex-direction: column; align-items: center; gap: 18px; }
+      .get-tab { font-size: 10.5px; letter-spacing: .08em; padding: 10px 4px; }
+      .get-open { display: flex; }
+      .try-step { font-size: 10.5px; letter-spacing: .08em; padding-right: 12px; }
+      .feature { padding: 26px 22px; }
+      .feature h3 { font-size: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .try-panel:not([hidden]), .focus-out { animation: none; }
+      .ring-fill { transition: none; }
+      .burst { display: none; }
+      .feature { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -323,43 +482,75 @@
           and cheer each other on, one check-in at a time.
         </p>
         <div class="hero-actions">
-          <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create an account ✦</a>
-          <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
+          <a class="cta" href="#get-title">Get the app ✦</a>
+          <a class="cta-quiet" href="#try-title">Try it here first</a>
         </div>
-        <p class="small-note">Works on any phone, iPad or computer</p>
+        <p class="small-note">Free · works on any phone, iPad or computer</p>
       </section>
 
-      <section aria-labelledby="new-title">
+      <section class="get" aria-labelledby="get-title">
         <div class="section-head">
-          <p class="eyebrow">Just added</p>
-          <h2 id="new-title">New this month</h2>
+          <p class="eyebrow"><span class="num">(01)</span>Get the app</p>
+          <h2 id="get-title">Put Alyned on your phone</h2>
+          <p class="peek-note">It installs straight from your browser in a few taps, opens in its own window like any other app, and that's how your reminders reach you.</p>
         </div>
-        <div class="cards" id="new-cards" tabindex="0" aria-label="What's new in Alyned. On a phone, swipe sideways for more.">
-          <article class="card">
-            <div class="icon" aria-hidden="true">▦</div>
-            <h3>Planners &amp; templates</h3>
-            <p>Daily and monthly planners, budgets, direct debits, grocery lists, book club notes, and a maintenance calendar for hair, nails and lashes. Or design your own.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">🔔</div>
-            <h3>Reminders for anything</h3>
-            <p>Hair appointment at 9? Tap the bell on a to-do, a calendar day or a goal. Clubs can remind everyone at once.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">☼</div>
-            <h3>Plan tomorrow tonight</h3>
-            <p>Pick a planner for tomorrow and it's waiting for you in the morning. On an iPad it opens like a real notebook.</p>
-          </article>
+        <div class="get-card">
+          <div class="get-tabs" role="tablist" aria-label="Your device">
+            <button class="get-tab" role="tab" type="button" id="tab-ios" aria-controls="panel-ios" data-device="ios">iPhone &amp; iPad</button>
+            <button class="get-tab" role="tab" type="button" id="tab-android" aria-controls="panel-android" data-device="android">Android</button>
+            <button class="get-tab" role="tab" type="button" id="tab-laptop" aria-controls="panel-laptop" data-device="laptop">Laptop</button>
+          </div>
+          <div class="get-body">
+            <img class="get-icon" src="apple-touch-icon.png" alt="" width="84" height="84">
+            <div class="get-panels">
+              <div class="get-panel" role="tabpanel" id="panel-ios" aria-labelledby="tab-ios">
+                <ol class="get-steps">
+                  <li><span>1</span>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in <strong>Safari</strong></li>
+                  <li><span>2</span>Tap the <strong>Share</strong> button <span class="glyph" aria-hidden="true">□↑</span></li>
+                  <li><span>3</span>Choose <strong>Add to Home Screen</strong>, then <strong>Add</strong></li>
+                </ol>
+              </div>
+              <div class="get-panel" role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden>
+                <ol class="get-steps">
+                  <li><span>1</span>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in <strong>Chrome</strong></li>
+                  <li><span>2</span>Tap the menu <span class="glyph" aria-hidden="true">⋮</span></li>
+                  <li><span>3</span>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong></li>
+                </ol>
+                <p class="get-soon">✦ Coming to Google Play soon</p>
+              </div>
+              <div class="get-panel" role="tabpanel" id="panel-laptop" aria-labelledby="tab-laptop" hidden>
+                <ol class="get-steps">
+                  <li><span>1</span>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in <strong>Chrome</strong> or <strong>Edge</strong></li>
+                  <li><span>2</span>Click the install icon at the end of the address bar</li>
+                  <li><span>3</span>Click <strong>Install</strong>, and Alyned joins your other apps</li>
+                </ol>
+              </div>
+              <a class="cta get-open" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Open Alyned ✦</a>
+            </div>
+          </div>
         </div>
-        <p class="small-note" style="text-align:center;margin-top:22px">I'm always adding new things 😉 Turn on notifications in the app so you don't miss them.</p>
       </section>
 
       <section aria-labelledby="what-title">
         <div class="section-head">
-          <p class="eyebrow"><span class="num">(01)</span>What's inside</p>
-          <h2 id="what-title">Everything in one place</h2>
+          <p class="eyebrow"><span class="num">(02)</span>What's inside</p>
+          <h2 id="what-title">Better with your people</h2>
         </div>
-        <div class="cards" id="cards" tabindex="0" aria-label="What's inside Alyned. On a phone, swipe sideways for more.">
+        <div class="stars-two">
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">❀</div>
+            <h3>Clubs</h3>
+            <p>A little home for your group: your study group, gym buddies, book club, family or the girls. Share goals, post updates, plan a trip, set reminders for everyone, and keep a shelf of things you all need.</p>
+            <ul class="chips"><li>group goals</li><li>posts &amp; kind comments</li><li>club reminders</li><li>club Wrapped</li></ul>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">♡</div>
+            <h3>Shared goals</h3>
+            <p>Read 12 books, save for Lisbon, gym three times a week. Set it together, check in each day, and watch everyone's ring fill up. One tap says “I did it”.</p>
+            <ul class="chips"><li>habits &amp; streaks</li><li>savings goals</li><li>“remind us”</li><li>celebrate when it's done</li></ul>
+          </article>
+        </div>
+        <div class="cards" id="cards" tabindex="0" aria-label="More of what's inside Alyned. On a phone, swipe sideways for more.">
           <article class="card">
             <div class="icon" aria-hidden="true">❦</div>
             <h3>A private journal</h3>
@@ -368,49 +559,115 @@
           <article class="card">
             <div class="icon" aria-hidden="true">✺</div>
             <h3>Your focus wheel</h3>
-            <p>Rate each part of life each month and see your goals beside each one. Choose one small step for the week, tap off your habits and clear quick tasks.</p>
+            <p>Rate each part of life each month, pick one small step for the week, and tap off your habits.</p>
           </article>
           <article class="card">
-            <div class="icon" aria-hidden="true">♡</div>
-            <h3>Shared goals</h3>
-            <p>Read 12 books, run 5k, drink more water. Set it together, check in daily and watch the progress bar grow.</p>
+            <div class="icon" aria-hidden="true">▦</div>
+            <h3>Planners &amp; templates</h3>
+            <p>Daily planners, budgets, grocery lists, book club notes and a maintenance calendar. Or design your own.</p>
           </article>
           <article class="card">
-            <div class="icon" aria-hidden="true">❀</div>
-            <h3>Clubs</h3>
-            <p>Little communities for your family, friends or book club, with group goals, posts and kind comments.</p>
+            <div class="icon" aria-hidden="true">✎</div>
+            <h3>Journals written together</h3>
+            <p>A private notebook for you and the people you invite: your best friend, your sister, your study group.</p>
           </article>
           <article class="card">
-            <div class="icon" aria-hidden="true">☾</div>
-            <h3>Your month, gently</h3>
-            <p>Mood stickers, weekly reflections, streaks and badges that celebrate showing up, not perfection.</p>
-            </article>
-<article class="card">
-<div class="icon" aria-hidden="true">✦</div>
-<h3>Your week, wrapped</h3>
-<p>Every week, a little story of your words, moods, goals and your aura. Play it with your club or your friends too.</p>
-</article>
-<article class="card">
-<div class="icon" aria-hidden="true">✧</div>
-<h3>Vision boards</h3>
-<p>Pin pictures of what you're dreaming of. When you make one happen, add your own photo and see the dream and the real thing side by side.</p>
-</article>
-<article class="card">
-<div class="icon" aria-hidden="true">✎</div>
-<h3>Journals written together</h3>
-<p>A private notebook for you and the people you invite: your best friend, your sister, your bible study group. Photos welcome.</p>
+            <div class="icon" aria-hidden="true">✧</div>
+            <h3>Vision boards</h3>
+            <p>Pin what you're dreaming of. When it happens, add your own photo beside the dream.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">✦</div>
+            <h3>Your week, wrapped</h3>
+            <p>A little story of your words, moods and goals each week. Play it with your club too.</p>
           </article>
         </div>
         <div class="card-dots" id="card-dots" aria-hidden="true"></div>
       </section>
 
+      <section class="try" aria-labelledby="try-title">
+        <div class="section-head">
+          <p class="eyebrow"><span class="num">(03)</span>Try it here</p>
+          <h2 id="try-title">Have a go, no account needed</h2>
+          <p class="peek-note">This is how Alyned feels. Nothing you do here is saved or sent anywhere.</p>
+        </div>
+
+        <div class="try-steps" role="tablist" aria-label="Try Alyned">
+          <button class="try-step" role="tab" type="button" id="try-tab-1" aria-controls="try-1" aria-selected="true"><span>1</span>Rate your life</button>
+          <button class="try-step" role="tab" type="button" id="try-tab-2" aria-controls="try-2" aria-selected="false"><span>2</span>Check in on a goal</button>
+          <button class="try-step" role="tab" type="button" id="try-tab-3" aria-controls="try-3" aria-selected="false"><span>3</span>Keep it</button>
+        </div>
+
+        <div class="try-panel" role="tabpanel" id="try-1" aria-labelledby="try-tab-1">
+          <div class="wheel-demo">
+            <div class="wheel-box">
+              <svg id="wheel" viewBox="0 0 320 320" role="img" aria-labelledby="wheel-label"></svg>
+              <div class="wheel-center" aria-hidden="true"><strong id="wheel-score">–</strong><span>focus score</span></div>
+              <p id="wheel-label" class="sr-only">Your focus wheel. Rate each part of life below.</p>
+            </div>
+            <div class="wheel-controls">
+              <p class="try-lead">How is each part of life going, out of 10? Tap the wheel or use the sliders.</p>
+              <div id="wheel-sliders"></div>
+              <div class="focus-out" id="focus-out" hidden>
+                <p class="eyebrow">This week's focus</p>
+                <p class="focus-area" id="focus-area"></p>
+                <p class="focus-tip" id="focus-tip"></p>
+                <button class="try-next" type="button" data-go="2">Next: a goal →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="try-panel" role="tabpanel" id="try-2" aria-labelledby="try-tab-2" hidden>
+          <div class="goal-demo">
+            <div class="goal-tile" id="goal-me">
+              <p class="goal-name">Drink 2L of water</p>
+              <div class="ring-box">
+                <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"></svg>
+                <div class="ring-center"><strong class="ring-num">3</strong><span>day streak</span></div>
+                <div class="burst" aria-hidden="true"></div>
+              </div>
+              <button class="check-in" type="button" id="check-in">✦ Check in</button>
+              <p class="goal-who">○ you</p>
+            </div>
+            <div class="goal-tile goal-friend">
+              <p class="goal-name">Drink 2L of water</p>
+              <div class="ring-box">
+                <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"></svg>
+                <div class="ring-center"><strong class="ring-num">5</strong><span>day streak</span></div>
+              </div>
+              <p class="goal-cheer" id="goal-cheer">Amara checked in this morning</p>
+              <p class="goal-who">✦ Amara</p>
+            </div>
+          </div>
+          <p class="try-lead center" id="goal-line" aria-live="polite">You and Amara are doing this one together. Your turn: tap check in.</p>
+          <div class="center"><button class="try-next" type="button" data-go="3" id="to-keep" hidden>Next →</button></div>
+        </div>
+
+        <div class="try-panel" role="tabpanel" id="try-3" aria-labelledby="try-tab-3" hidden>
+          <div class="keep">
+            <div class="keep-mini" aria-hidden="true">
+              <svg id="wheel-mini" viewBox="0 0 320 320"></svg>
+            </div>
+            <div>
+              <h3 id="keep-title">Love how that feels? Keep it.</h3>
+              <p id="keep-text">Create a free account to save your focus wheel, see how it changes each month, and invite a friend to your first shared goal.</p>
+              <div class="hero-actions keep-actions">
+                <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create my account ✦</a>
+                <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
+              </div>
+              <p class="small-note">Free, private, and no ads. It takes a minute.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="peek-title">
         <div class="section-head">
-          <p class="eyebrow"><span class="num">(02)</span>Inside the app</p>
+          <p class="eyebrow"><span class="num">(04)</span>Inside the app</p>
           <h2 id="peek-title">Take a peek</h2>
           <p class="peek-note">Real screens from the app, the way you'd use it with your friends and family.</p>
         </div>
-
         <div class="showcase">
           <div class="laptop">
             <div class="laptop-screen">
@@ -497,24 +754,48 @@
         </div>
       </section>
 
-<section aria-labelledby="who-title">
-<div>
-<div class="section-head">
-<p class="eyebrow">Who can use Alyned?</p>
-<h2 id="who-title">Anyone growing alongside someone</h2>
-</div>
-<div class="who">
-<span>⛪ Church friends</span>
-<span>📖 Bible study groups</span>
-<span>💕 Best friends</span>
-<span>👭 Sisters &amp; cousins</span>
-<span>🏃🏾‍♀️ Running &amp; gym buddies</span>
-<span>📚 Book clubs</span>
-<span>🎓 Uni friends &amp; flatmates</span>
-<span>🏡 Families near and far</span>
-<span>✦ Anyone with a goal</span>
-</div>
-<p class="small-note" style="text-align:center;margin-top:22px">If you want to grow and you'd love someone cheering you on, Alyned is for you.</p>
+      <section aria-labelledby="who-title">
+        <div class="section-head">
+          <p class="eyebrow">Who can use Alyned?</p>
+          <h2 id="who-title">Anyone growing alongside someone</h2>
+        </div>
+        <div class="who">
+          <span>📖 Study groups</span>
+          <span>💕 Best friends</span>
+          <span>👭 Sisters &amp; cousins</span>
+          <span>🏃🏾‍♀️ Running &amp; gym buddies</span>
+          <span>📚 Book clubs</span>
+          <span>🎓 Uni friends &amp; flatmates</span>
+          <span>💼 Work friends</span>
+          <span>🏡 Families near and far</span>
+          <span>✦ Anyone with a goal</span>
+        </div>
+        <p class="small-note" style="text-align:center;margin-top:22px">If you want to grow and you'd love someone cheering you on, Alyned is for you.</p>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="rule">✦</div>
+        <h2 id="closing-title">Your little space is waiting.</h2>
+        <div class="hero-actions">
+          <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create an account ✦</a>
+          <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
+        </div>
+        <div class="idea-pair">
+          <div class="idea">
+            <h2 id="insta-title">Come laugh with us 🎬</h2>
+            <p>Funny animated videos about Alyned and real life: deadlines, savings goals, group chats and all.</p>
+            <div class="idea-actions">
+              <a class="mail" href="https://www.instagram.com/_alynedclub/" target="_blank" rel="noopener">Watch on Instagram ✦</a>
+            </div>
+            <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">@_alynedclub</p>
+          </div>
+          <div class="idea">
+            <h2>Got an idea, a problem, or some love to share?</h2>
+            <p>A feature you want to see, something not working, or just a kind word. Every message gets read.</p>
+            <div class="idea-actions">
+              <a class="mail" href="mailto:hello@alynedclub.com?subject=Hello%20Alyned%20%E2%9C%A6">Send us a message ✦</a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -529,7 +810,7 @@
           </p>
           <p>
             Most apps we use are built for an audience. You post the highlights and keep the real stuff to
-            yourself: the hard weeks, the prayers, the tiny wins only your closest people would understand.
+            yourself: the hard weeks, the quiet hopes, the tiny wins only your closest people would understand.
             It ends up lost in a group chat, or never said at all.
           </p>
           <p>
@@ -543,93 +824,6 @@
           </p>
           <p class="signature">With love, Jaynie</p>
           <p class="signature-role">creator of Alyned</p>
-        </div>
-      </section>
-
-      <section class="insta-section" aria-labelledby="insta-title">
-        <div class="idea">
-          <h2 id="insta-title">Come laugh with us 🎬</h2>
-          <p>We make funny animated videos about Alyned and real life: deadlines, savings goals, group chats and all. Follow along on Instagram.</p>
-          <div class="idea-actions">
-            <a class="mail" href="https://www.instagram.com/_alynedclub/" target="_blank" rel="noopener">Watch on Instagram ✦</a>
-          </div>
-          <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">@_alynedclub</p>
-        </div>
-      </section>
-
-      <section aria-labelledby="how-title">
-        <div class="section-head">
-          <p class="eyebrow"><span class="num">(03)</span>Getting started</p>
-          <h2 id="how-title">Three little steps</h2>
-        </div>
-        <div class="steps">
-          <div class="step">
-            <div class="n">i.</div>
-            <h3>Create your account</h3>
-            <p>It's free and takes a minute. If a friend shared their link or friend code, use it and you'll be connected straight away.</p>
-          </div>
-          <div class="step">
-            <div class="n">ii.</div>
-            <h3>Make it yours</h3>
-            <p>Choose your colours and a little profile emoji, then rate your focus wheel to see where you are.</p>
-          </div>
-          <div class="step">
-            <div class="n">iii.</div>
-            <h3>Join your people</h3>
-            <p>Join their club or shared goal, write your first entry, and check in tomorrow. That's it.</p>
-          </div>
-        </div>
-        <div class="homescreen">
-          <div class="homescreen-icon" aria-hidden="true"><img src="apple-touch-icon.png" alt="" width="64" height="64"></div>
-          <div>
-            <h3>Install Alyned as an app</h3>
-            <p>On your phone, iPad and laptop. It opens in its own window like any other app, and on iPhone it's how you get your daily reminders.</p>
-            <div class="homescreen-steps">
-              <div>
-                <strong>iPhone &amp; iPad</strong>
-                <ol>
-                  <li>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in Safari</li>
-                  <li>Tap the Share button <span aria-hidden="true">(□↑)</span></li>
-                  <li>Choose <em>Add to Home Screen</em>, then <em>Add</em></li>
-                </ol>
-              </div>
-              <div>
-                <strong>Android</strong>
-                <ol>
-                  <li>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in Chrome</li>
-                  <li>Tap the menu <span aria-hidden="true">(⋮)</span></li>
-                  <li>Choose <em>Add to Home screen</em> or <em>Install app</em></li>
-                </ol>
-              </div>
-              <div>
-                <strong>Laptop</strong>
-                <ol>
-                  <li>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in Chrome or Edge</li>
-                  <li>Click the install icon at the end of the address bar</li>
-                  <li>Click <em>Install</em>, and Alyned joins your other apps</li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </div>
-</section>
-
-
-
-      <section class="closing" aria-labelledby="closing-title">
-        <div class="rule">✦</div>
-        <h2 id="closing-title">Your little space is waiting.</h2>
-        <div class="hero-actions">
-          <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create an account ✦</a>
-          <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
-        </div>
-        <div class="idea">
-<h2>Got an idea, a problem, or some love to share?</h2>
-<p>A feature you want to see, something not working, or just a kind word. Every message gets read.</p>
-<div class="idea-actions">
-<a class="mail" href="mailto:hello@alynedclub.com?subject=Hello%20Alyned%20%E2%9C%A6">Send us a message ✦</a>
-<a class="insta" href="https://www.instagram.com/_alynedclub/" target="_blank" rel="noopener">Instagram</a>
-</div>
         </div>
       </section>
     </main>
@@ -758,5 +952,250 @@
       update();
     })();
 </script>
+
+  <script>
+    // Get the app: open the tab for the device you're on.
+    (function () {
+      var tabs = document.querySelectorAll('.get-tab');
+      function show(device) {
+        Array.prototype.forEach.call(tabs, function (t) {
+          var on = t.dataset.device === device;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+      }
+      Array.prototype.forEach.call(tabs, function (t, i) {
+        t.addEventListener('click', function () { show(t.dataset.device); });
+        t.addEventListener('keydown', function (e) {
+          var next = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!next) return;
+          var to = tabs[(i + next + tabs.length) % tabs.length];
+          show(to.dataset.device); to.focus();
+        });
+      });
+      var ua = navigator.userAgent || '';
+      var iPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+      show(/iPhone|iPad|iPod/.test(ua) || iPadOS ? 'ios' : /Android/.test(ua) ? 'android' : /Mobi/.test(ua) ? 'ios' : 'laptop');
+    })();
+
+    // Try it here: a focus wheel to rate, a goal to check in on, then a nudge to keep it.
+    (function () {
+      var NS = 'http://www.w3.org/2000/svg';
+      var HUES = ['#E8A0B4', '#F2C38B', '#A8C8A0', '#9FBCE0', '#C3AEE0', '#F0D78C', '#8FD1C8'];
+      var AREAS = [
+        { name: 'Health & fitness', tip: 'One small step: a 20 minute walk on three days this week.' },
+        { name: 'Mind', tip: 'One small step: ten quiet minutes for yourself each evening.' },
+        { name: 'Money', tip: 'One small step: write down everything you spend this week.' },
+        { name: 'Career', tip: 'One small step: finish one thing you keep putting off.' },
+        { name: 'Relationships', tip: 'One small step: message someone you miss.' },
+        { name: 'Family & home', tip: 'One small step: one tidy corner, one call home.' },
+        { name: 'Learning', tip: 'One small step: twenty pages, or one short course video.' }
+      ];
+      var scores = AREAS.map(function () { return 0; });
+      var shown = scores.slice();
+      var selected = null;
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function el(name, attrs) {
+        var e = document.createElementNS(NS, name);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        return e;
+      }
+      function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+      function slice(cx, cy, r0, r1, a0, a1) {
+        var p = function (r, a) { return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+        var big = a1 - a0 > Math.PI ? 1 : 0;
+        var A = p(r1, a0), B = p(r1, a1), C = p(r0, a1), D = p(r0, a0);
+        return 'M' + A + ' A' + r1 + ' ' + r1 + ' 0 ' + big + ' 1 ' + B + ' L' + C + ' A' + r0 + ' ' + r0 + ' 0 ' + big + ' 0 ' + D + ' Z';
+      }
+
+      function drawWheel(svg, values, interactive) {
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        var c = 160, inner = 64, outer = 150, step = Math.PI * 2 / AREAS.length;
+        svg.appendChild(el('circle', { cx: c, cy: c, r: outer + 4, fill: css('--paper'), stroke: css('--line') }));
+        AREAS.forEach(function (area, i) {
+          var a0 = -Math.PI / 2 + i * step + 0.02, a1 = a0 + step - 0.04;
+          var g = el('g', interactive ? { 'class': 'wheel-slice', tabindex: '0', role: 'button',
+            'aria-label': area.name + ', ' + (scores[i] ? scores[i] + ' out of 10' : 'not rated yet') } : {});
+          g.appendChild(el('path', { d: slice(c, c, inner, outer, a0, a1), fill: css('--blush'), opacity: selected === i ? 0.95 : 0.6 }));
+          if (values[i] > 0.05) {
+            g.appendChild(el('path', { d: slice(c, c, inner, inner + (outer - inner) * values[i] / 10, a0, a1), fill: HUES[i], opacity: 0.92 }));
+          }
+          if (interactive) {
+            var mid = (a0 + a1) / 2, r = outer * 0.78;
+            var badge = el('circle', { cx: c + r * Math.cos(mid), cy: c + r * Math.sin(mid), r: 15, fill: css('--paper'),
+              stroke: selected === i ? css('--plum') : css('--line'), 'stroke-width': selected === i ? 2 : 1 });
+            var label = el('text', { x: c + r * Math.cos(mid), y: c + r * Math.sin(mid) + 5, 'text-anchor': 'middle',
+              'font-size': 14, 'font-family': 'Jost, sans-serif', fill: scores[i] ? css('--plum') : css('--muted') });
+            label.textContent = scores[i] || '·';
+            g.appendChild(badge); g.appendChild(label);
+            g.addEventListener('click', function () { pick(i); });
+            g.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); }
+            });
+          }
+          svg.appendChild(g);
+        });
+        svg.appendChild(el('circle', { cx: c, cy: c, r: inner - 4, fill: css('--paper'), stroke: css('--line') }));
+      }
+
+      var wheel = document.getElementById('wheel');
+      var sliders = document.getElementById('wheel-sliders');
+      var rows = [];
+      AREAS.forEach(function (area, i) {
+        var row = document.createElement('div');
+        row.className = 'slider-row';
+        var id = 'area-' + i;
+        row.innerHTML = '<label for="' + id + '"><i style="background:' + HUES[i] + '"></i>' + area.name + '</label>' +
+          '<input type="range" min="0" max="10" step="1" value="0" id="' + id + '">' +
+          '<output for="' + id + '">·</output>';
+        var input = row.querySelector('input');
+        input.addEventListener('input', function () { rate(i, Number(input.value)); });
+        input.setAttribute('aria-valuetext', area.name + ', not rated');
+        input.addEventListener('focus', function () { selected = i; render(); });
+        sliders.appendChild(row);
+        rows.push(row);
+      });
+
+      function pick(i) {
+        selected = i;
+        var input = rows[i].querySelector('input');
+        if (!scores[i]) rate(i, 6); else render();
+        input.focus({ preventScroll: true });
+      }
+
+      function rate(i, value) {
+        scores[i] = value;
+        selected = i;
+        rows[i].querySelector('input').value = value;
+        rows[i].querySelector('input').setAttribute('aria-valuetext', AREAS[i].name + ', ' + (value ? value + ' out of 10' : 'not rated'));
+        rows[i].querySelector('output').textContent = value || '·';
+        rows[i].querySelector('input').style.setProperty('--fill', value * 10 + '%');
+        animate();
+      }
+
+      var raf = null;
+      function animate() {
+        if (still) { shown = scores.slice(); render(); return; }
+        var from = shown.slice(), start = null;
+        cancelAnimationFrame(raf);
+        function frame(t) {
+          if (start === null) start = t;
+          var k = Math.min(1, (t - start) / 500), e = 1 - Math.pow(1 - k, 3);
+          shown = from.map(function (f, i) { return f + (scores[i] - f) * e; });
+          render();
+          if (k < 1) raf = requestAnimationFrame(frame);
+        }
+        raf = requestAnimationFrame(frame);
+      }
+
+      function render() {
+        drawWheel(wheel, shown, true);
+        rows.forEach(function (r, i) { r.classList.toggle('on', i === selected); });
+        var rated = scores.filter(function (s) { return s > 0; });
+        document.getElementById('wheel-score').textContent =
+          rated.length ? Math.round(rated.reduce(function (a, b) { return a + b; }, 0) / rated.length * 10) : '–';
+        var out = document.getElementById('focus-out');
+        if (rated.length >= 3) {
+          var low = -1;
+          scores.forEach(function (s, i) { if (s > 0 && (low < 0 || s < scores[low])) low = i; });
+          document.getElementById('focus-area').textContent = AREAS[low].name;
+          document.getElementById('focus-tip').textContent = AREAS[low].tip;
+          if (out.hidden) out.hidden = false;
+        }
+      }
+      render();
+
+      // Steps
+      var stepTabs = document.querySelectorAll('.try-step');
+      function go(n) {
+        Array.prototype.forEach.call(stepTabs, function (t, i) {
+          var on = i + 1 === n;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          if (i + 1 < n) t.classList.add('done');
+          document.getElementById('try-' + (i + 1)).hidden = !on;
+        });
+        if (n === 3) keep();
+        if (n === 2) { drawRing(me, myCount); drawRing(friend, 5); }
+      }
+      Array.prototype.forEach.call(stepTabs, function (t, i) {
+        t.addEventListener('click', function () { go(i + 1); });
+        t.addEventListener('keydown', function (e) {
+          var next = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!next) return;
+          var to = (i + next + stepTabs.length) % stepTabs.length;
+          go(to + 1); stepTabs[to].focus();
+        });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.try-next'), function (b) {
+        b.addEventListener('click', function () {
+          var n = Number(b.dataset.go);
+          go(n);
+          document.getElementById('try-title').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+        });
+      });
+
+      // The goal ring: 7 slices for the week's streak.
+      var me = document.getElementById('goal-me');
+      var friend = document.querySelector('.goal-friend');
+      var myCount = 3;
+      function drawRing(tile, filled) {
+        var svg = tile.querySelector('.ring');
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        var c = 60, r = 50, C = 2 * Math.PI * r, n = 7, gap = 6, len = C / n - gap;
+        for (var i = 0; i < n; i++) {
+          var g = el('g', { transform: 'rotate(' + (-90 + i * 360 / n + (gap / 2 / C) * 360) + ' ' + c + ' ' + c + ')' });
+          g.appendChild(el('circle', { cx: c, cy: c, r: r, fill: 'none', stroke: tile.classList.contains('goal-friend') || tile.classList.contains('done') ? css('--paper') : css('--blush'), 'stroke-width': 11, 'stroke-dasharray': len + ' ' + C }));
+          var fill = el('circle', { 'class': 'ring-fill', cx: c, cy: c, r: r, fill: 'none', stroke: css('--rose'), 'stroke-width': 11, 'stroke-dasharray': (i < filled ? len : 0) + ' ' + C });
+          g.appendChild(fill);
+          svg.appendChild(g);
+        }
+        tile.querySelector('.ring-num').textContent = filled;
+      }
+      document.getElementById('check-in').addEventListener('click', function () {
+        var button = this;
+        myCount += 1;
+        me.classList.add('done');
+        drawRing(me, myCount - 1);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { drawRing(me, myCount); }); });
+        button.disabled = true;
+        button.textContent = '✦ Done today';
+        me.querySelector('.goal-who').textContent = '✦ you';
+        if (!still) {
+          var burst = me.querySelector('.burst');
+          for (var i = 0; i < 12; i++) {
+            var s = document.createElement('i');
+            var a = (i / 12) * Math.PI * 2;
+            s.textContent = i % 3 ? '✦' : '✧';
+            s.style.setProperty('--x', Math.cos(a) * (70 + Math.random() * 20) + 'px');
+            s.style.setProperty('--y', Math.sin(a) * (70 + Math.random() * 20) + 'px');
+            burst.appendChild(s);
+          }
+          setTimeout(function () { burst.innerHTML = ''; }, 1000);
+        }
+        document.getElementById('goal-cheer').textContent = 'Amara sent you 👏';
+        document.getElementById('goal-line').textContent = 'A 4 day streak! Amara sees your check-in on her Today page and can cheer you on.';
+        document.getElementById('to-keep').hidden = false;
+      });
+
+      function keep() {
+        var rated = scores.filter(function (s) { return s > 0; }).length;
+        var mini = document.getElementById('wheel-mini');
+        drawWheel(mini, scores, false);
+        var total = scores.filter(function (s) { return s > 0; });
+        var t = el('text', { x: 160, y: 176, 'text-anchor': 'middle', 'font-size': 48, 'font-family': 'Cormorant Garamond, Georgia, serif', 'font-weight': 600, fill: css('--plum') });
+        t.textContent = total.length ? Math.round(total.reduce(function (a, b) { return a + b; }, 0) / total.length * 10) : '';
+        mini.appendChild(t);
+        document.querySelector('.keep-mini').style.display = rated ? '' : 'none';
+        document.getElementById('keep-title').textContent = rated ? 'Your wheel is ready. Keep it?' : 'Love how that feels? Keep it.';
+      }
+
+      // Repaint when the page theme changes, so the demo follows the theme picker.
+      new MutationObserver(function () { render(); drawRing(me, myCount); drawRing(friend, 5); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    })();
+  </script>
 </body>
 </html>
