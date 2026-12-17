@@ -576,6 +576,27 @@
     .notif-body { font-size: 13px; color: #3D2A2F; line-height: 1.35; }
     @media (max-width: 760px) { .remind { grid-template-columns: 1fr; } .phone-mini { width: 230px; margin: 0 auto; } }
     @media (prefers-reduced-motion: reduce) { .notif { animation: none; } }
+
+    [hidden] { display: none !important; }
+    .friend-tag > span[aria-hidden] { margin-right: 6px; }
+    .goal-setup { max-width: 620px; margin: 0 auto; }
+    .setup-area { font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 5vw, 42px); color: var(--plum); line-height: 1.1; margin-top: 4px; }
+    .setup-why { font-size: 15px; font-weight: 300; color: var(--muted); margin-top: 4px; }
+    .goal-live:not([hidden]) { animation: rise .45s ease both; }
+    .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 18px 0 8px; }
+    .day { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+    .day button, .day span.dot {
+      width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--blush-deep); background: var(--paper);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 20px; color: var(--paper);
+    }
+    .day span.dot.on { background: var(--rose); border-color: var(--rose); }
+    .day button { cursor: pointer; border-style: dashed; border-color: var(--rose); color: var(--rose); transition: transform .15s ease, background .3s ease; }
+    .day button:hover { transform: scale(1.06); }
+    .day button[aria-pressed="true"] { background: var(--rose); border-style: solid; color: var(--paper); animation: pop-in .4s ease; }
+    .day button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+    .day.today { color: var(--plum); font-weight: 500; }
+    @keyframes pop-in { 0% { transform: scale(.8); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+    @media (max-width: 560px) { .week { gap: 4px; } .day button, .day span.dot { width: 38px; height: 38px; font-size: 16px; } }
   </style>
 </head>
 <body>
@@ -722,7 +743,7 @@
 
         <div class="try-steps" role="tablist" aria-label="Try Alyned">
           <button class="try-step" role="tab" type="button" id="try-tab-1" aria-controls="try-1" aria-selected="true"><span>1</span>Rate your focus areas</button>
-          <button class="try-step" role="tab" type="button" id="try-tab-2" aria-controls="try-2" aria-selected="false"><span>2</span>Fill your water</button>
+          <button class="try-step" role="tab" type="button" id="try-tab-2" aria-controls="try-2" aria-selected="false"><span>2</span>Set a little goal</button>
           <button class="try-step" role="tab" type="button" id="try-tab-3" aria-controls="try-3" aria-selected="false"><span>3</span>Remind a friend</button>
           <button class="try-step" role="tab" type="button" id="try-tab-4" aria-controls="try-4" aria-selected="false"><span>4</span>Keep it</button>
         </div>
@@ -741,28 +762,46 @@
                 <p class="eyebrow">This week's focus</p>
                 <p class="focus-area" id="focus-area"></p>
                 <p class="focus-tip" id="focus-tip"></p>
-                <button class="try-next" type="button" data-go="2">Next: your water →</button>
+                <button class="try-next" type="button" data-go="2" id="to-goal">Set a little goal for it →</button>
               </div>
             </div>
           </div>
         </div>
 
         <div class="try-panel" role="tabpanel" id="try-2" aria-labelledby="try-tab-2" hidden>
-          <p class="friend-tag"><span aria-hidden="true">👭</span> See how easy it is to check in with a friend</p>
-          <div class="water" id="water">
-            <div class="water-head">
-              <p class="goal-name">Drink 2L of water</p>
-              <p class="water-count" id="water-count" aria-live="polite">0 of 8 glasses · 0L</p>
+          <div class="goal-setup" id="goal-setup">
+            <p class="eyebrow">Your focus this week</p>
+            <h3 class="setup-area" id="setup-area">Health &amp; fitness</h3>
+            <p class="setup-why" id="setup-why">Your lowest score, so a little goal here makes the biggest difference.</p>
+            <p class="remind-label">Pick a little goal</p>
+            <div class="pick" data-pick="goal" id="goal-picks" role="radiogroup" aria-label="Pick a little goal"></div>
+            <p class="remind-label">Who's doing it with you?</p>
+            <div class="pick" data-pick="buddy" role="radiogroup" aria-label="Who's doing it with you">
+              <button type="button" role="radio" aria-checked="true" data-value="Amara">👩🏾 Amara</button>
+              <button type="button" role="radio" aria-checked="false" data-value="Sis">👭 Sis</button>
+              <button type="button" role="radio" aria-checked="false" data-value="Jo">🧑🏽 Jo</button>
             </div>
-            <div class="glasses" id="glasses" role="group" aria-label="Glasses of water. Tap a glass to fill it."></div>
-            <div class="water-bar" aria-hidden="true"><span id="water-bar"></span></div>
-            <div class="burst" aria-hidden="true"></div>
-            <div class="friend-row">
-              <span class="friend-avatar" aria-hidden="true">A</span>
-              <p><strong>Amara</strong> · 8 of 8 today · 5 day streak <span id="goal-cheer"></span></p>
+            <button class="try-send" type="button" id="start-goal">Start this goal together ✦</button>
+          </div>
+
+          <div class="goal-live" id="goal-live" hidden>
+            <p class="friend-tag"><span aria-hidden="true">👭</span> <span id="friend-tag-text">See how easy it is to check in with a friend</span></p>
+            <div class="water" id="water">
+              <div class="water-head">
+                <p class="goal-name" id="live-goal-name">Drink 2L of water</p>
+                <p class="water-count" id="water-count" aria-live="polite">0 of 8 glasses · 0L</p>
+              </div>
+              <div class="glasses" id="glasses" role="group" aria-label="Glasses of water. Tap a glass to fill it."></div>
+              <div class="water-bar" id="water-bar-wrap" aria-hidden="true"><span id="water-bar"></span></div>
+              <div class="week" id="week" hidden></div>
+              <div class="burst" aria-hidden="true"></div>
+              <div class="friend-row">
+                <span class="friend-avatar" aria-hidden="true" id="buddy-initial">A</span>
+                <p><strong id="buddy-name">Amara</strong> · <span id="buddy-status">done today · 5 day streak</span> <span id="goal-cheer"></span></p>
+              </div>
             </div>
           </div>
-          <p class="try-lead center" id="goal-line" aria-live="polite">You and Amara are doing this one together. Each glass is 250ml: tap them to fill up.</p>
+          <p class="try-lead center" id="goal-line" aria-live="polite"></p>
           <div class="center"><button class="try-next" type="button" data-go="3" id="to-keep" hidden>Next →</button></div>
         </div>
 
@@ -1176,6 +1215,7 @@
         { name: 'Learning', tip: 'One small step: twenty pages, or one short course video.' }
       ];
       var scores = AREAS.map(function () { return 0; });
+      var focusIndex = 0;
       var shown = scores.slice();
       var selected = null;
       var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1283,7 +1323,9 @@
         if (rated.length >= 3) {
           var low = -1;
           scores.forEach(function (s, i) { if (s > 0 && (low < 0 || s < scores[low])) low = i; });
+          focusIndex = low;
           document.getElementById('focus-area').textContent = AREAS[low].name;
+          document.getElementById('to-goal').textContent = 'Set a little goal for ' + AREAS[low].name + ' →';
           document.getElementById('focus-tip').textContent = AREAS[low].tip;
           if (out.hidden) out.hidden = false;
         }
@@ -1301,6 +1343,7 @@
           document.getElementById('try-' + (i + 1)).hidden = !on;
         });
         if (n === 4) keep();
+        if (n === 2 && document.getElementById('goal-live').hidden) buildGoalPicks();
       }
       Array.prototype.forEach.call(stepTabs, function (t, i) {
         t.addEventListener('click', function () { go(i + 1); });
@@ -1317,6 +1360,132 @@
           go(n);
           document.getElementById('try-title').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
         });
+      });
+
+      // A few little goals for each area. Water fills glasses; the rest tick off today's day.
+      var GOALS = [
+        [['Drink 2L of water', '💧', 'water'], ['Walk 20 minutes', '👟', 'day'], ['Stretch for 10 minutes', '🧘🏾‍♀️', 'day']],
+        [['10 quiet minutes each evening', '🌙', 'day'], ['Write 3 lines in my journal', '✎', 'day'], ['No phone for the first hour', '📵', 'day']],
+        [['Write down what I spend', '🧾', 'day'], ['Save £5 a day', '💷', 'day'], ['No takeaway this week', '🥗', 'day']],
+        [['One task I keep putting off', '✅', 'day'], ['30 minutes on a new skill', '💡', 'day'], ['Update my CV', '📄', 'day']],
+        [['Message someone I miss', '💌', 'day'], ['Plan a catch-up', '☕', 'day'], ['Say thank you to someone', '🌷', 'day']],
+        [['Ten minute tidy', '🧺', 'day'], ['Call home', '📞', 'day'], ['Cook one meal together', '🍲', 'day']],
+        [['Read 20 pages', '📖', 'day'], ['One short course video', '🎧', 'day'], ['Practise for 10 minutes', '🎹', 'day']]
+      ];
+      var plan = { goal: GOALS[0][0], buddy: 'Amara' };
+      var picked = { who: 'Amara', when: '8pm' };
+
+      function buildGoalPicks() {
+        var box = document.getElementById('goal-picks');
+        box.innerHTML = '';
+        GOALS[focusIndex].forEach(function (g, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('role', 'radio');
+          b.setAttribute('aria-checked', String(i === 0));
+          b.dataset.index = i;
+          b.textContent = g[1] + ' ' + g[0];
+          box.appendChild(b);
+        });
+        plan.goal = GOALS[focusIndex][0];
+        document.getElementById('setup-area').textContent = AREAS[focusIndex].name;
+        var rated = scores.filter(function (s) { return s > 0; }).length;
+        document.getElementById('setup-why').textContent = rated
+          ? 'Your lowest score, so a little goal here makes the biggest difference.'
+          : 'Rate your focus areas first and this picks your lowest one. For now, here are some ideas.';
+      }
+
+      // One handler for every row of pick-one chips (goal, buddy, who, when).
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('.pick button');
+        if (!b) return;
+        var group = b.parentNode;
+        Array.prototype.forEach.call(group.querySelectorAll('button'), function (o) { o.setAttribute('aria-checked', String(o === b)); });
+        var kind = group.dataset.pick;
+        if (kind === 'goal') plan.goal = GOALS[focusIndex][Number(b.dataset.index)];
+        else if (kind === 'buddy') plan.buddy = b.dataset.value;
+        else {
+          picked[kind] = b.dataset.value;
+          document.getElementById('phone-who').textContent = picked.who + "'s phone";
+          document.getElementById('phone-time').textContent = picked.when.replace('pm', '').replace(/^(\d+)$/, '$1:00').replace(/^(\d+):/, function (m, h) { return (Number(h) + 12) + ':'; });
+          document.getElementById('notif').hidden = true;
+        }
+      });
+
+      function celebrate() {
+        if (still) return;
+        var burst = water.querySelector('.burst');
+        for (var i = 0; i < 14; i++) {
+          var s = document.createElement('i');
+          var a = (i / 14) * Math.PI * 2;
+          s.textContent = i % 3 ? '✦' : plan.goal[1];
+          s.style.setProperty('--x', Math.cos(a) * (90 + Math.random() * 40) + 'px');
+          s.style.setProperty('--y', Math.sin(a) * (60 + Math.random() * 30) + 'px');
+          burst.appendChild(s);
+        }
+        setTimeout(function () { burst.innerHTML = ''; }, 1000);
+      }
+      function goalDone() {
+        celebrate();
+        document.getElementById('goal-cheer').textContent = '· sent you 👏';
+        document.getElementById('goal-line').textContent = 'Checked in! ' + plan.buddy + ' sees it on their Today page and can cheer you on. Now give them a little nudge too.';
+        var next = document.getElementById('to-keep');
+        next.textContent = 'Next: remind ' + plan.buddy + ' →';
+        next.hidden = false;
+      }
+
+      // The week for any goal that isn't water: past days filled, today is yours to tap.
+      function buildWeek() {
+        var week = document.getElementById('week');
+        week.innerHTML = '';
+        var names = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+        var today = (new Date().getDay() + 6) % 7;
+        names.forEach(function (n, i) {
+          var d = document.createElement('div');
+          d.className = 'day' + (i === today ? ' today' : '');
+          if (i === today) {
+            d.innerHTML = '<button type="button" aria-pressed="false" aria-label="Check in for today">' + plan.goal[1] + '</button>' + n;
+            d.querySelector('button').addEventListener('click', function () {
+              var on = this.getAttribute('aria-pressed') !== 'true';
+              this.setAttribute('aria-pressed', String(on));
+              this.setAttribute('aria-label', on ? 'Checked in today' : 'Check in for today');
+              var streak = Math.min(today, 3) + (on ? 1 : 0);
+              document.getElementById('water-count').textContent = on ? 'Done today ✦ ' + streak + ' day streak' : streak + ' day streak';
+              if (on && !finished) { finished = true; goalDone(); }
+            });
+          } else {
+            var done = i < today && i >= today - 3;
+            d.innerHTML = '<span class="dot' + (done ? ' on' : '') + '" aria-hidden="true">' + (done ? '✓' : '') + '</span>' + n;
+          }
+          week.appendChild(d);
+        });
+        document.getElementById('water-count').textContent = Math.min(today, 3) + ' day streak · tap today';
+      }
+
+      document.getElementById('start-goal').addEventListener('click', function () {
+        var isWater = plan.goal[2] === 'water';
+        finished = false;
+        document.getElementById('goal-setup').hidden = true;
+        document.getElementById('goal-live').hidden = false;
+        document.getElementById('live-goal-name').textContent = plan.goal[1] + ' ' + plan.goal[0];
+        document.getElementById('friend-tag-text').textContent = 'See how easy it is to check in with ' + plan.buddy;
+        document.getElementById('buddy-name').textContent = plan.buddy;
+        document.getElementById('buddy-initial').textContent = plan.buddy[0];
+        document.getElementById('buddy-status').textContent = isWater ? '8 of 8 today · 5 day streak' : 'done today · 5 day streak';
+        document.getElementById('goal-cheer').textContent = '';
+        document.getElementById('glasses').hidden = !isWater;
+        document.getElementById('water-bar-wrap').hidden = !isWater;
+        document.getElementById('week').hidden = isWater;
+        if (isWater) pour(0); else buildWeek();
+        document.getElementById('goal-line').textContent = isWater
+          ? 'You and ' + plan.buddy + ' are doing this together. Each glass is 250ml: tap them to fill up.'
+          : 'You and ' + plan.buddy + ' are doing this together. Tap today to check in.';
+        picked.who = plan.buddy;
+        Array.prototype.forEach.call(document.querySelectorAll('.pick[data-pick="who"] button'), function (o) {
+          o.setAttribute('aria-checked', String(o.dataset.value === plan.buddy));
+        });
+        document.getElementById('phone-who').textContent = plan.buddy + "'s phone";
+        document.getElementById('remind-text').value = "Don't forget: " + plan.goal[0].charAt(0).toLowerCase() + plan.goal[0].slice(1) + ' ' + plan.goal[1];
       });
 
       // Water: 8 glasses of 250ml. Tap a glass to fill it (tap the last full one to empty it).
@@ -1358,38 +1527,10 @@
         document.getElementById('water-bar').style.width = (n / 8 * 100) + '%';
         if (n === 8 && !finished) {
           finished = true;
-          if (!still) {
-            var burst = water.querySelector('.burst');
-            for (var i = 0; i < 14; i++) {
-              var s = document.createElement('i');
-              var a = (i / 14) * Math.PI * 2;
-              s.textContent = i % 3 ? '✦' : '💧';
-              s.style.setProperty('--x', Math.cos(a) * (90 + Math.random() * 40) + 'px');
-              s.style.setProperty('--y', Math.sin(a) * (60 + Math.random() * 30) + 'px');
-              burst.appendChild(s);
-            }
-            setTimeout(function () { burst.innerHTML = ''; }, 1000);
-          }
-          document.getElementById('goal-cheer').textContent = '· sent you 👏';
-          document.getElementById('goal-line').textContent = 'All 8 glasses! That keeps your streak going, and Amara sees it on her Today page so she can cheer you on.';
-          document.getElementById('to-keep').hidden = false;
+          goalDone();
         }
       }
 
-      // Remind a friend: pick who and when, then see it land on their phone.
-      var picked = { who: 'Amara', when: '8pm' };
-      Array.prototype.forEach.call(document.querySelectorAll('.pick'), function (group) {
-        var buttons = group.querySelectorAll('button');
-        Array.prototype.forEach.call(buttons, function (b) {
-          b.addEventListener('click', function () {
-            Array.prototype.forEach.call(buttons, function (o) { o.setAttribute('aria-checked', String(o === b)); });
-            picked[group.dataset.pick] = b.dataset.value;
-            document.getElementById('phone-who').textContent = picked.who + "'s phone";
-            document.getElementById('phone-time').textContent = picked.when.replace('pm', '').replace(/^(\d+)$/, '$1:00').replace(/^(\d+):/, function (m, h) { return (Number(h) + 12) + ':'; });
-            document.getElementById('notif').hidden = true;
-          });
-        });
-      });
       document.getElementById('send-reminder').addEventListener('click', function () {
         var text = document.getElementById('remind-text').value.trim() || 'Time to check in ✦';
         var notif = document.getElementById('notif');
@@ -1411,6 +1552,7 @@
         mini.appendChild(t);
         document.querySelector('.keep-mini').style.display = rated ? '' : 'none';
         document.getElementById('keep-title').textContent = rated ? 'Your wheel is ready. Keep it?' : 'Love how that feels? Keep it.';
+        document.getElementById('keep-text').textContent = 'Create a free account to keep your focus wheel, start “' + plan.goal[0] + '” for real, and invite ' + plan.buddy + ' to do it with you.';
       }
 
       // Repaint when the page theme changes, so the demo follows the theme picker.
