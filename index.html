@@ -3,14 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alyned · grow together, in one easy space</title>
+  <title>Alyned Club · journal, goals &amp; clubs to grow together</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Alyned">
-  <meta name="description" content="Alyned is a calm little space for friends and family to journal, set goals and cheer each other on.">
+  <meta name="description" content="Alyned Club is a free, calm space to journal, set goals, join clubs and cheer each other on with the people you love.">
+  <link rel="canonical" href="https://alynedclub.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alyned Club">
+  <meta property="og:title" content="Alyned Club · grow together, in one easy space">
+  <meta property="og:description" content="A free, calm space to journal, set goals, join clubs and cheer each other on.">
+  <meta property="og:url" content="https://alynedclub.com/">
+  <meta property="og:image" content="https://alynedclub.com/icon-512.png">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://alynedclub.com/#website",
+        "name": "Alyned Club",
+        "alternateName": ["Alyned", "alynedclub"],
+        "url": "https://alynedclub.com/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://alynedclub.com/#org",
+        "name": "Alyned Club",
+        "alternateName": "Alyned",
+        "url": "https://alynedclub.com/",
+        "logo": "https://alynedclub.com/icon-512.png",
+        "email": "hello@alynedclub.com",
+        "founder": { "@type": "Person", "name": "Jaynie" },
+        "sameAs": ["https://www.instagram.com/_alynedclub/"]
+      }
+    ]
+  }
+  </script>
   <meta name="theme-color" content="#F8F1EC">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,6 +118,12 @@
     .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(94, 50, 64, .24); }
     .cta:focus-visible, .nav-link:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
     .small-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+    .soon {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 8px 18px;
+      border: 1px dashed var(--blush-deep); border-radius: 999px; background: var(--paper);
+      font-weight: 500; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--plum);
+    }
+    .soon .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rose); animation: twinkle 1.2s ease-in-out infinite alternate; }
 
     .peek-note { margin-top: 10px; color: var(--muted); font-size: 15px; }
     .showcase { position: relative; max-width: 900px; margin: 10px auto 0; padding: 0 70px 40px 0; }
@@ -273,6 +313,7 @@
       .laptop-screen { padding: 7px 7px 10px; border-radius: 12px 12px 4px 4px; }
       .laptop-base { height: 10px; }
       .hero-actions a { width: 100%; max-width: 320px; }
+      .soon { font-size: 10px; letter-spacing: .08em; padding: 8px 14px; gap: 7px; }
       .nav { gap: 4px; }
       .nav-quiet { padding: 8px 6px; font-size: 11px; letter-spacing: .12em; }
       .nav-link { padding: 9px 12px; font-size: 11px; letter-spacing: .12em; }
@@ -288,6 +329,282 @@
       .peek-slide .phone { transition: none; }
       html { scroll-behavior: auto; }
     }
+
+    /* Get the app */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .get { padding-top: 10px; }
+    .get-card {
+      max-width: 760px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 28px;
+      padding: 22px; box-shadow: 0 12px 34px rgba(194, 126, 140, .12);
+    }
+    .get-tabs { display: flex; gap: 8px; background: var(--blush); border-radius: 999px; padding: 5px; }
+    .get-tab {
+      flex: 1; border: 0; background: none; cursor: pointer; border-radius: 999px; padding: 11px 10px;
+      font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--plum);
+      transition: background .2s ease, color .2s ease;
+    }
+    .get-tab[aria-selected="true"] { background: var(--plum); color: var(--paper); }
+    .get-tab:focus-visible, .try-step:focus-visible, .try-next:focus-visible, .check-in:focus-visible, .wheel-slice:focus-visible {
+      outline: 2px solid var(--rose); outline-offset: 3px;
+    }
+    .get-body { display: flex; gap: 26px; align-items: flex-start; padding: 26px 8px 6px; }
+    .get-icon { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 10px 24px rgba(61, 42, 47, .22); flex: none; }
+    .get-panels { flex: 1; min-width: 0; }
+    .get-steps { list-style: none; display: grid; gap: 12px; }
+    .get-steps li { position: relative; padding-left: 44px; min-height: 30px; padding-top: 2px; font-size: 16px; font-weight: 300; }
+    .get-steps li > span:first-child {
+      position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--blush); color: var(--plum);
+      display: inline-flex; align-items: center; justify-content: center; font-family: var(--serif); font-style: italic; font-size: 18px;
+    }
+    .get-steps strong { font-weight: 500; color: var(--plum); }
+    .get-steps a { color: var(--rose-deep); }
+    .glyph { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+    .get-soon { margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--rose-deep); }
+
+    /* Clubs and shared goals, up front */
+    @media (min-width: 761px) { #cards { grid-template-columns: repeat(3, 1fr); } }
+    .stars-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .feature {
+      background: var(--blush); border: 1px solid var(--blush-deep); border-radius: 28px; padding: 32px 30px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .feature:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(194, 126, 140, .18); }
+    .feature-icon { font-size: 34px; color: var(--rose-deep); }
+    .feature h3 { font-family: var(--serif); font-weight: 500; font-size: 38px; color: var(--plum); line-height: 1.1; margin: 8px 0 10px; }
+    .feature p { font-size: 16px; font-weight: 300; }
+    .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chips li { background: var(--paper); border: 1px solid var(--blush-deep); border-radius: 999px; padding: 6px 13px; font-size: 13px; color: var(--plum); }
+
+    /* Try it here */
+    .try { padding-top: 60px; }
+    .try-steps { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+    .try-step {
+      display: inline-flex; align-items: center; gap: 10px; cursor: pointer; background: var(--paper); color: var(--plum);
+      border: 1px solid var(--blush-deep); border-radius: 999px; padding: 9px 18px 9px 9px;
+      font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .try-step span {
+      width: 26px; height: 26px; border-radius: 50%; background: var(--blush); display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-style: italic; letter-spacing: 0; font-size: 16px;
+    }
+    .try-step[aria-selected="true"] { background: var(--plum); color: var(--paper); border-color: var(--plum); }
+    .try-step[aria-selected="true"] span { background: var(--rose); color: var(--paper); }
+    .try-step.done span { background: var(--rose); color: var(--paper); }
+    .try-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 32px; padding: 34px 30px; box-shadow: 0 12px 34px rgba(194, 126, 140, .12); }
+    .try-panel:not([hidden]) { animation: rise .45s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .try-lead { font-size: 16px; font-weight: 300; margin-bottom: 14px; }
+    .center { text-align: center; }
+    .try-next {
+      margin-top: 18px; cursor: pointer; border: 0; background: var(--plum); color: var(--paper); border-radius: 999px; padding: 13px 24px;
+      font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .try-next:hover { background: var(--rose-deep); }
+    .try-send {
+      margin-top: 18px; cursor: pointer; border: 0; background: var(--plum); color: var(--paper); border-radius: 999px; padding: 13px 24px;
+      font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .try-send:hover { background: var(--rose-deep); }
+    .try-send:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+
+    .wheel-demo { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 34px; align-items: center; }
+    .wheel-box { position: relative; width: 100%; max-width: 340px; margin: 0 auto; }
+    .wheel-box svg { display: block; width: 100%; height: auto; }
+    .wheel-slice { cursor: pointer; }
+    .wheel-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+    .wheel-center strong { font-family: var(--serif); font-weight: 600; font-size: 44px; line-height: 1; color: var(--plum); }
+    .wheel-center span { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    .slider-row { display: grid; grid-template-columns: 150px 1fr 28px; align-items: center; gap: 12px; padding: 5px 8px; border-radius: 12px; }
+    .slider-row.on { background: var(--blush); }
+    .slider-row label { font-size: 14px; color: var(--plum); display: flex; align-items: center; gap: 8px; }
+    .slider-row label i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+    .slider-row output { font-family: var(--serif); font-size: 20px; color: var(--plum); text-align: right; }
+    .slider-row input[type=range] { width: 100%; accent-color: var(--rose); -webkit-appearance: none; appearance: none; height: 22px; background: none; cursor: pointer; }
+    .slider-row input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(to right, var(--rose) var(--fill, 0%), var(--blush-deep) var(--fill, 0%)); }
+    .slider-row input[type=range]::-moz-range-track { height: 6px; border-radius: 6px; background: var(--blush-deep); }
+    .slider-row input[type=range]::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--rose); }
+    .slider-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--paper); border: 2px solid var(--rose); box-shadow: 0 2px 6px rgba(61, 42, 47, .2); }
+    .slider-row input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 2px solid var(--rose); }
+    .slider-row input[type=range]:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; border-radius: 8px; }
+    .focus-out { margin-top: 18px; background: var(--blush); border: 1px solid var(--blush-deep); border-radius: 20px; padding: 18px 20px; animation: rise .4s ease both; }
+    .focus-area { font-family: var(--serif); font-size: 30px; color: var(--plum); line-height: 1.1; margin-top: 4px; }
+    .focus-tip { font-size: 15px; font-weight: 300; margin-top: 6px; }
+
+    .goal-demo { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+    .goal-tile {
+      width: 230px; background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: 18px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; transition: background .3s ease, border-color .3s ease;
+    }
+    .goal-tile.done { background: var(--blush); border-color: var(--blush-deep); }
+    .goal-friend { background: var(--blush); border-color: var(--blush-deep); }
+    .goal-name { align-self: flex-start; font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--plum); }
+    .ring-box { position: relative; width: 130px; height: 130px; margin: 14px 0 10px; }
+    .ring { width: 100%; height: 100%; }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-center strong { font-family: var(--serif); font-size: 36px; line-height: 1; color: var(--plum); }
+    .ring-center span { font-size: 11px; color: var(--muted); }
+    .ring-fill { transition: stroke-dasharray .8s cubic-bezier(.2, .8, .2, 1); }
+    .check-in {
+      cursor: pointer; border: 1px solid var(--rose); background: var(--paper); color: var(--plum); border-radius: 999px; padding: 9px 20px;
+      font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+      transition: transform .15s ease, background .2s ease;
+    }
+    .check-in:hover { background: var(--blush); }
+    .check-in:active { transform: scale(.96); }
+    .check-in[disabled] { cursor: default; border-color: var(--blush-deep); color: var(--muted); }
+    .goal-who { margin-top: 10px; font-size: 12px; color: var(--rose-deep); }
+    .goal-cheer { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--rose-deep); }
+    .burst { position: absolute; inset: 0; pointer-events: none; }
+    .burst i { position: absolute; left: 50%; top: 50%; color: var(--rose); font-style: normal; font-size: 16px; animation: pop .9s ease-out forwards; }
+    @keyframes pop {
+      from { transform: translate(-50%, -50%) scale(.4); opacity: 1; }
+      to { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.1); opacity: 0; }
+    }
+
+    .keep { display: flex; gap: 34px; align-items: center; max-width: 760px; margin: 0 auto; }
+    .keep-mini { flex: none; width: 190px; }
+    .keep-mini svg { width: 100%; height: auto; display: block; }
+    .keep h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4.5vw, 40px); color: var(--plum); line-height: 1.1; }
+    .keep p { font-size: 16px; font-weight: 300; margin-top: 10px; }
+    .keep-actions { justify-content: flex-start; margin-top: 20px; }
+
+    .idea-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; max-width: 900px; margin: 56px auto 0; }
+    .idea-pair .idea { margin: 0; max-width: none; }
+
+    @media (max-width: 760px) {
+      .wheel-demo { grid-template-columns: 1fr; gap: 18px; }
+      .slider-row { grid-template-columns: 112px 1fr 22px; gap: 8px; }
+      .slider-row label { font-size: 13px; }
+      .keep { flex-direction: column; text-align: center; }
+      .keep-actions { justify-content: center; }
+      .try-panel { padding: 52px 16px 24px; }
+    }
+    @media (max-width: 560px) {
+      .get-body { flex-direction: column; align-items: center; gap: 18px; }
+      .get-tab { font-size: 10.5px; letter-spacing: .08em; padding: 10px 4px; }
+      .try-step { font-size: 10.5px; letter-spacing: .08em; padding-right: 12px; }
+      .feature { padding: 26px 22px; }
+      .feature h3 { font-size: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .try-panel:not([hidden]), .focus-out { animation: none; }
+      .ring-fill { transition: none; }
+      .burst { display: none; }
+      .feature { transition: none; }
+    }
+
+    .demo-tag {
+      position: absolute; top: 16px; right: 18px; padding: 4px 11px; border-radius: 999px;
+      background: var(--blush); border: 1px dashed var(--rose); color: var(--rose-deep);
+      font-family: var(--sans); font-weight: 500; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+    }
+    .demo-tag.inline { position: static; display: inline-block; vertical-align: middle; margin-left: 8px; transform: translateY(-4px); }
+    .try-panel { position: relative; }
+    .water { position: relative; max-width: 620px; margin: 6px auto 18px; }
+    .water-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .water-count { font-family: var(--serif); font-size: 20px; color: var(--plum); }
+    .water-bar { height: 8px; border-radius: 8px; background: var(--blush); overflow: hidden; }
+    .water-bar span { display: block; height: 100%; width: 0; background: var(--rose); border-radius: 8px; transition: width .5s ease; }
+    .water .burst { top: 30%; }
+    .friend-row { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; border-radius: 16px; background: var(--blush); }
+    .friend-row p { font-size: 14px; color: var(--ink); }
+    .friend-row strong { font-weight: 500; color: var(--plum); }
+    .friend-avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); display: inline-flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 18px; color: var(--plum); }
+    #goal-cheer { color: var(--rose-deep); font-family: var(--serif); font-style: italic; font-size: 16px; }
+    @media (max-width: 560px) {
+      .demo-tag { top: 12px; right: 12px; }
+      .demo-tag.inline { display: table; margin: 10px auto 0; transform: none; }
+    }
+    .weights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 18px 0 14px; }
+    .weight-day { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .weight {
+      width: 100%; max-width: 150px; background: var(--paper); border: 2px dashed var(--blush-deep); border-radius: 22px;
+      padding: 18px 14px; cursor: pointer; color: var(--muted); transition: transform .2s ease, background .3s ease, border-color .3s ease;
+    }
+    .weight svg { display: block; width: 100%; height: auto; }
+    .weight .plate { fill: var(--blush-deep); transition: fill .3s ease; }
+    .weight:not([disabled]) { border-color: var(--rose); color: var(--rose-deep); }
+    .weight:not([disabled]):hover { transform: translateY(-3px); }
+    .weight:not([disabled]) .plate { fill: var(--blush); stroke: var(--rose); stroke-width: 1.5; }
+    .weight[disabled] { cursor: default; }
+    .weight[aria-pressed="true"] { background: var(--blush); border-style: solid; border-color: var(--rose); color: var(--plum); }
+    .weight[aria-pressed="true"] .plate { fill: var(--rose); stroke: none; }
+    .weight.lift { animation: lift .7s cubic-bezier(.3, .7, .3, 1.2); }
+    @keyframes lift { 0% { transform: translateY(0); } 35% { transform: translateY(-22px) scale(1.04); } 60% { transform: translateY(-18px) scale(1.04); } 100% { transform: translateY(0); } }
+    .weight:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .water-bar span, .weight { transition: none; } .weight.lift { animation: none; } }
+
+    .feedback { padding-top: 10px; }
+    .feedback-card {
+      position: relative; max-width: 680px; margin: 0 auto; text-align: center; background: var(--blush);
+      border: 1px dashed var(--rose); border-radius: 28px; padding: 44px 32px 36px;
+    }
+    .feedback-card h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 5vw, 42px); color: var(--plum); line-height: 1.1; margin: 8px 0 14px; }
+    .feedback-card p:not(.eyebrow) { font-size: 16px; font-weight: 300; max-width: 540px; margin: 0 auto 20px; }
+    .feedback-card a.insta { display: inline-block; text-decoration: none; background: var(--paper); color: var(--plum); border: 1px solid var(--blush-deep); border-radius: 999px; padding: 10px 21px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+    .feedback-card a.mail { display: inline-block; text-decoration: none; background: var(--plum); color: var(--paper); border-radius: 999px; padding: 11px 22px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+    @media (max-width: 560px) { .feedback-card { padding: 48px 20px 30px; } }
+
+    .friend-tag {
+      display: table; margin: 0 auto 18px; padding: 7px 16px; border-radius: 999px;
+      background: var(--blush); border: 1px solid var(--blush-deep); color: var(--plum);
+      font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; text-align: center;
+    }
+    @media (max-width: 560px) { .friend-tag { font-size: 10.5px; letter-spacing: .06em; padding: 7px 12px; } }
+
+    .remind { display: grid; grid-template-columns: 1fr 240px; gap: 34px; align-items: center; max-width: 760px; margin: 0 auto; }
+    .remind-label { display: block; font-weight: 500; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--plum); margin: 14px 0 8px; }
+    .pick { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pick button {
+      cursor: pointer; border: 1px solid var(--blush-deep); background: var(--paper); color: var(--plum); border-radius: 999px;
+      padding: 8px 16px; font-family: var(--sans); font-size: 14px; transition: background .2s ease, color .2s ease;
+    }
+    .pick button[aria-checked="true"] { background: var(--plum); color: var(--paper); border-color: var(--plum); }
+    .pick button:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .remind-input {
+      width: 100%; font-family: var(--sans); font-size: 15px; color: var(--ink); background: var(--paper);
+      border: 1px solid var(--blush-deep); border-radius: 14px; padding: 11px 14px;
+    }
+    .remind-input:focus { outline: 2px solid var(--rose); outline-offset: 1px; }
+    .phone-mini { border-radius: 34px; padding: 7px; background: #1d1a1f; box-shadow: 0 20px 40px rgba(61, 42, 47, .22); }
+    .phone-mini-screen {
+      height: 360px; border-radius: 28px; padding: 30px 12px; text-align: center; overflow: hidden;
+      background: linear-gradient(160deg, #6B3C4D, #2B1630 70%);
+    }
+    .phone-mini-time { font-size: 46px; font-weight: 300; color: #FFF4F6; line-height: 1; }
+    .phone-mini-who { font-size: 12px; color: rgba(255, 244, 246, .7); margin-top: 6px; }
+    .notif {
+      display: flex; gap: 10px; text-align: left; margin-top: 30px; padding: 11px 12px; border-radius: 18px;
+      background: rgba(255, 251, 248, .92); box-shadow: 0 8px 20px rgba(0, 0, 0, .25); animation: drop .5s cubic-bezier(.2, .9, .3, 1.2) both;
+    }
+    @keyframes drop { from { opacity: 0; transform: translateY(-24px) scale(.96); } to { opacity: 1; transform: none; } }
+    .notif-icon img { display: block; width: 34px; height: 34px; border-radius: 9px; }
+    .notif-app { font-size: 10px; letter-spacing: .1em; color: #8E6E76; }
+    .notif-title { font-size: 14px; font-weight: 500; color: #3D2A2F; }
+    .notif-body { font-size: 13px; color: #3D2A2F; line-height: 1.35; }
+    @media (max-width: 760px) { .remind { grid-template-columns: 1fr; } .phone-mini { width: 230px; margin: 0 auto; } }
+    @media (prefers-reduced-motion: reduce) { .notif { animation: none; } }
+
+    [hidden] { display: none !important; }
+    .friend-tag > span[aria-hidden] { margin-right: 6px; }
+    .goal-setup { max-width: 620px; margin: 0 auto; }
+    .setup-area { font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 5vw, 42px); color: var(--plum); line-height: 1.1; margin-top: 4px; }
+    .setup-why { font-size: 15px; font-weight: 300; color: var(--muted); margin-top: 4px; }
+    .goal-live:not([hidden]) { animation: rise .45s ease both; }
+    .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 18px 0 8px; }
+    .day { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+    .day button, .day span.dot {
+      width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--blush-deep); background: var(--paper);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 20px; color: var(--paper);
+    }
+    .day span.dot.on { background: var(--rose); border-color: var(--rose); }
+    .day button { cursor: pointer; border-style: dashed; border-color: var(--rose); color: var(--rose); transition: transform .15s ease, background .3s ease; }
+    .day button:hover { transform: scale(1.06); }
+    .day button[aria-pressed="true"] { background: var(--rose); border-style: solid; color: var(--paper); animation: pop-in .4s ease; }
+    .day button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+    .day.today { color: var(--plum); font-weight: 500; }
+    @keyframes pop-in { 0% { transform: scale(.8); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+    @media (max-width: 560px) { .week { gap: 4px; } .day button, .day span.dot { width: 38px; height: 38px; font-size: 16px; } }
   </style>
 </head>
 <body>
@@ -323,43 +640,74 @@
           and cheer each other on, one check-in at a time.
         </p>
         <div class="hero-actions">
-          <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create an account ✦</a>
-          <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
+          <a class="cta" href="#get-title">Get the app ✦</a>
+          <a class="cta-quiet" href="#try-title">Try it here first</a>
         </div>
-        <p class="small-note">Works on any phone, iPad or computer</p>
+        <p class="small-note">Free · works on any phone, iPad or computer</p>
       </section>
 
-      <section aria-labelledby="new-title">
+      <section class="get" aria-labelledby="get-title">
         <div class="section-head">
-          <p class="eyebrow">Just added</p>
-          <h2 id="new-title">New this month</h2>
+          <p class="eyebrow"><span class="num">(01)</span>Get the app</p>
+          <h2 id="get-title">Put Alyned on your phone</h2>
+          <p class="peek-note">It installs straight from your browser in a few taps, opens in its own window like any other app, and that's how your reminders reach you.</p>
         </div>
-        <div class="cards" id="new-cards" tabindex="0" aria-label="What's new in Alyned. On a phone, swipe sideways for more.">
-          <article class="card">
-            <div class="icon" aria-hidden="true">▦</div>
-            <h3>Planners &amp; templates</h3>
-            <p>Daily and monthly planners, budgets, direct debits, grocery lists, book club notes, and a maintenance calendar for hair, nails and lashes. Or design your own.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">🔔</div>
-            <h3>Reminders for anything</h3>
-            <p>Hair appointment at 9? Tap the bell on a to-do, a calendar day or a goal. Clubs can remind everyone at once.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">☼</div>
-            <h3>Plan tomorrow tonight</h3>
-            <p>Pick a planner for tomorrow and it's waiting for you in the morning. On an iPad it opens like a real notebook.</p>
-          </article>
+        <div class="get-card">
+          <div class="get-tabs" role="tablist" aria-label="Your device">
+            <button class="get-tab" role="tab" type="button" id="tab-ios" aria-controls="panel-ios" data-device="ios">iPhone &amp; iPad</button>
+            <button class="get-tab" role="tab" type="button" id="tab-android" aria-controls="panel-android" data-device="android">Android</button>
+            <button class="get-tab" role="tab" type="button" id="tab-laptop" aria-controls="panel-laptop" data-device="laptop">Laptop</button>
+          </div>
+          <div class="get-body">
+            <img class="get-icon" src="apple-touch-icon.png" alt="" width="84" height="84">
+            <div class="get-panels">
+              <div class="get-panel" role="tabpanel" id="panel-ios" aria-labelledby="tab-ios">
+                <ol class="get-steps">
+                  <li><span>1</span>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in <strong>Safari</strong></li>
+                  <li><span>2</span>Tap the <strong>Share</strong> button <span class="glyph" aria-hidden="true">□↑</span></li>
+                  <li><span>3</span>Choose <strong>Add to Home Screen</strong>, then <strong>Add</strong></li>
+                </ol>
+              </div>
+              <div class="get-panel" role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden>
+                <ol class="get-steps">
+                  <li><span>1</span>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in <strong>Chrome</strong></li>
+                  <li><span>2</span>Tap the menu <span class="glyph" aria-hidden="true">⋮</span></li>
+                  <li><span>3</span>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong></li>
+                </ol>
+                <p class="get-soon">✦ Coming to Google Play soon</p>
+              </div>
+              <div class="get-panel" role="tabpanel" id="panel-laptop" aria-labelledby="tab-laptop" hidden>
+                <ol class="get-steps">
+                  <li><span>1</span>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in <strong>Chrome</strong> or <strong>Edge</strong></li>
+                  <li><span>2</span>Click the install icon at the end of the address bar</li>
+                  <li><span>3</span>Click <strong>Install</strong>, and Alyned joins your other apps</li>
+                </ol>
+              </div>
+            </div>
+          </div>
         </div>
-        <p class="small-note" style="text-align:center;margin-top:22px">I'm always adding new things 😉 Turn on notifications in the app so you don't miss them.</p>
       </section>
 
       <section aria-labelledby="what-title">
         <div class="section-head">
-          <p class="eyebrow"><span class="num">(01)</span>What's inside</p>
-          <h2 id="what-title">Everything in one place</h2>
+          <p class="eyebrow"><span class="num">(02)</span>What's inside</p>
+          <h2 id="what-title">Better with your people</h2>
         </div>
-        <div class="cards" id="cards" tabindex="0" aria-label="What's inside Alyned. On a phone, swipe sideways for more.">
+        <div class="stars-two">
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">❀</div>
+            <h3>Clubs</h3>
+            <p>A little home for your group: your study group, gym buddies, book club, family or the girls. Share goals, post updates, plan a trip, set reminders for everyone, and keep a shelf of things you all need.</p>
+            <ul class="chips"><li>group goals</li><li>posts &amp; kind comments</li><li>club reminders</li><li>club Wrapped</li></ul>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">♡</div>
+            <h3>Shared goals</h3>
+            <p>Read 12 books, save for Lisbon, gym three times a week. Set it together, check in each day, and watch everyone's ring fill up. One tap says “I did it”.</p>
+            <ul class="chips"><li>habits &amp; streaks</li><li>savings goals</li><li>“remind us”</li><li>celebrate when it's done</li></ul>
+          </article>
+        </div>
+        <div class="cards" id="cards" tabindex="0" aria-label="More of what's inside Alyned. On a phone, swipe sideways for more.">
           <article class="card">
             <div class="icon" aria-hidden="true">❦</div>
             <h3>A private journal</h3>
@@ -368,49 +716,166 @@
           <article class="card">
             <div class="icon" aria-hidden="true">✺</div>
             <h3>Your focus wheel</h3>
-            <p>Rate each part of life each month and see your goals beside each one. Choose one small step for the week, tap off your habits and clear quick tasks.</p>
+            <p>Rate each part of life each month, pick one small step for the week, and tap off your habits.</p>
           </article>
           <article class="card">
-            <div class="icon" aria-hidden="true">♡</div>
-            <h3>Shared goals</h3>
-            <p>Read 12 books, run 5k, drink more water. Set it together, check in daily and watch the progress bar grow.</p>
+            <div class="icon" aria-hidden="true">▦</div>
+            <h3>Planners &amp; templates</h3>
+            <p>Daily planners, budgets, grocery lists, book club notes and a maintenance calendar. Or design your own.</p>
           </article>
           <article class="card">
-            <div class="icon" aria-hidden="true">❀</div>
-            <h3>Clubs</h3>
-            <p>Little communities for your family, friends or book club, with group goals, posts and kind comments.</p>
+            <div class="icon" aria-hidden="true">✎</div>
+            <h3>Journals written together</h3>
+            <p>A private notebook for you and the people you invite: your best friend, your sister, your study group.</p>
           </article>
           <article class="card">
-            <div class="icon" aria-hidden="true">☾</div>
-            <h3>Your month, gently</h3>
-            <p>Mood stickers, weekly reflections, streaks and badges that celebrate showing up, not perfection.</p>
-            </article>
-<article class="card">
-<div class="icon" aria-hidden="true">✦</div>
-<h3>Your week, wrapped</h3>
-<p>Every week, a little story of your words, moods, goals and your aura. Play it with your club or your friends too.</p>
-</article>
-<article class="card">
-<div class="icon" aria-hidden="true">✧</div>
-<h3>Vision boards</h3>
-<p>Pin pictures of what you're dreaming of. When you make one happen, add your own photo and see the dream and the real thing side by side.</p>
-</article>
-<article class="card">
-<div class="icon" aria-hidden="true">✎</div>
-<h3>Journals written together</h3>
-<p>A private notebook for you and the people you invite: your best friend, your sister, your bible study group. Photos welcome.</p>
+            <div class="icon" aria-hidden="true">✧</div>
+            <h3>Vision boards</h3>
+            <p>Pin what you're dreaming of. When it happens, add your own photo beside the dream.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">✦</div>
+            <h3>Your week, wrapped</h3>
+            <p>A little story of your words, moods and goals each week. Play it with your club too.</p>
           </article>
         </div>
         <div class="card-dots" id="card-dots" aria-hidden="true"></div>
       </section>
 
+      <section class="try" aria-labelledby="try-title">
+        <div class="section-head">
+          <p class="eyebrow"><span class="num">(03)</span>Try it here</p>
+          <h2 id="try-title">Have a go, no account needed</h2>
+          <p class="peek-note">This is how Alyned feels. Nothing you do here is saved or sent anywhere.</p>
+        </div>
+
+        <div class="try-steps" role="tablist" aria-label="Try Alyned">
+          <button class="try-step" role="tab" type="button" id="try-tab-1" aria-controls="try-1" aria-selected="true"><span>1</span>Rate your focus areas</button>
+          <button class="try-step" role="tab" type="button" id="try-tab-2" aria-controls="try-2" aria-selected="false"><span>2</span>Set a little goal</button>
+          <button class="try-step" role="tab" type="button" id="try-tab-3" aria-controls="try-3" aria-selected="false"><span>3</span>Remind a friend</button>
+          <button class="try-step" role="tab" type="button" id="try-tab-4" aria-controls="try-4" aria-selected="false"><span>4</span>Keep it</button>
+        </div>
+
+        <div class="try-panel" role="tabpanel" id="try-1" aria-labelledby="try-tab-1">
+          <div class="wheel-demo">
+            <div class="wheel-box">
+              <svg id="wheel" viewBox="0 0 320 320" role="img" aria-labelledby="wheel-label"></svg>
+              <div class="wheel-center" aria-hidden="true"><strong id="wheel-score">–</strong><span>focus score</span></div>
+              <p id="wheel-label" class="sr-only">Your focus wheel. Rate each focus area below.</p>
+            </div>
+            <div class="wheel-controls">
+              <p class="try-lead">How is each focus area going, out of 10? Tap the wheel or use the sliders.</p>
+              <div id="wheel-sliders"></div>
+              <div class="focus-out" id="focus-out" hidden>
+                <p class="eyebrow">This week's focus</p>
+                <p class="focus-area" id="focus-area"></p>
+                <p class="focus-tip" id="focus-tip"></p>
+                <button class="try-next" type="button" data-go="2" id="to-goal">Set a little goal for it →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="try-panel" role="tabpanel" id="try-2" aria-labelledby="try-tab-2" hidden>
+          <div class="goal-setup" id="goal-setup">
+            <p class="eyebrow">Your focus this week</p>
+            <h3 class="setup-area" id="setup-area">Health &amp; fitness</h3>
+            <p class="setup-why" id="setup-why">Your lowest score, so a little goal here makes the biggest difference.</p>
+            <p class="remind-label">Pick a little goal</p>
+            <div class="pick" data-pick="goal" id="goal-picks" role="radiogroup" aria-label="Pick a little goal"></div>
+            <p class="remind-label">Who's doing it with you?</p>
+            <div class="pick" data-pick="buddy" role="radiogroup" aria-label="Who's doing it with you">
+              <button type="button" role="radio" aria-checked="true" data-value="Amara">👩🏾 Amara</button>
+              <button type="button" role="radio" aria-checked="false" data-value="Sis">👭 Sis</button>
+              <button type="button" role="radio" aria-checked="false" data-value="Jo">🧑🏽 Jo</button>
+            </div>
+            <button class="try-send" type="button" id="start-goal">Start this goal together ✦</button>
+          </div>
+
+          <div class="goal-live" id="goal-live" hidden>
+            <p class="friend-tag"><span aria-hidden="true">👭</span> <span id="friend-tag-text">See how easy it is to check in with a friend</span></p>
+            <div class="water" id="water">
+              <div class="water-head">
+                <p class="goal-name" id="live-goal-name">🏋🏾‍♀️ Gym 3 times a week</p>
+                <p class="water-count" id="water-count" aria-live="polite">1 of 3 this week</p>
+              </div>
+              <div class="weights" id="weights" role="group" aria-label="Gym sessions this week. Tap the next weight to check in."></div>
+              <div class="water-bar" id="water-bar-wrap" aria-hidden="true"><span id="water-bar"></span></div>
+              <div class="week" id="week" hidden></div>
+              <div class="burst" aria-hidden="true"></div>
+              <div class="friend-row">
+                <span class="friend-avatar" aria-hidden="true" id="buddy-initial">A</span>
+                <p><strong id="buddy-name">Amara</strong> · <span id="buddy-status">done today · 5 day streak</span> <span id="goal-cheer"></span></p>
+              </div>
+            </div>
+          </div>
+          <p class="try-lead center" id="goal-line" aria-live="polite"></p>
+          <div class="center"><button class="try-next" type="button" data-go="3" id="to-keep" hidden>Next →</button></div>
+        </div>
+
+        <div class="try-panel" role="tabpanel" id="try-3" aria-labelledby="try-tab-3" hidden>
+          <div class="remind">
+            <div class="remind-form">
+              <p class="try-lead">Nudge a friend to check in today. They get it as a notification on their phone.</p>
+              <p class="remind-label">Who?</p>
+              <div class="pick" data-pick="who" role="radiogroup" aria-label="Who to remind">
+                <button type="button" role="radio" aria-checked="true" data-value="Amara">👩🏾 Amara</button>
+                <button type="button" role="radio" aria-checked="false" data-value="Sis">👭 Sis</button>
+                <button type="button" role="radio" aria-checked="false" data-value="Jo">🧑🏽 Jo</button>
+              </div>
+              <p class="remind-label">When, today?</p>
+              <div class="pick" data-pick="when" role="radiogroup" aria-label="What time">
+                <button type="button" role="radio" aria-checked="false" data-value="6pm">6pm</button>
+                <button type="button" role="radio" aria-checked="true" data-value="8pm">8pm</button>
+                <button type="button" role="radio" aria-checked="false" data-value="9:30pm">9:30pm</button>
+              </div>
+              <label class="remind-label" for="remind-text">Message</label>
+              <input class="remind-input" id="remind-text" type="text" maxlength="60" value="Don't forget your water 💧">
+              <button class="try-send" type="button" id="send-reminder">🔔 Set reminder</button>
+            </div>
+            <div class="phone-mini" aria-live="polite">
+              <div class="phone-mini-screen">
+                <p class="phone-mini-time" id="phone-time">20:00</p>
+                <p class="phone-mini-who" id="phone-who">Amara's phone</p>
+                <div class="notif" id="notif" hidden>
+                  <span class="notif-icon" aria-hidden="true"><img src="icon-192.png" alt="" width="34" height="34"></span>
+                  <div>
+                    <p class="notif-app">ALYNED · now</p>
+                    <p class="notif-title">🔔 From you</p>
+                    <p class="notif-body" id="notif-body"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="try-lead center" id="remind-line">Pick a friend and a time, then set the reminder.</p>
+          <div class="center"><button class="try-next" type="button" data-go="4" id="to-keep-2" hidden>Next →</button></div>
+        </div>
+
+        <div class="try-panel" role="tabpanel" id="try-4" aria-labelledby="try-tab-4" hidden>
+          <div class="keep">
+            <div class="keep-mini" aria-hidden="true">
+              <svg id="wheel-mini" viewBox="0 0 320 320"></svg>
+            </div>
+            <div>
+              <h3 id="keep-title">Love how that feels? Keep it.</h3>
+              <p id="keep-text">Create a free account to save your focus wheel, see how it changes each month, and invite a friend to your first shared goal.</p>
+              <div class="hero-actions keep-actions">
+                <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create my account ✦</a>
+                <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
+              </div>
+              <p class="small-note">Free, private, and no ads. It takes a minute.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="peek-title">
         <div class="section-head">
-          <p class="eyebrow"><span class="num">(02)</span>Inside the app</p>
+          <p class="eyebrow"><span class="num">(04)</span>Inside the app</p>
           <h2 id="peek-title">Take a peek</h2>
           <p class="peek-note">Real screens from the app, the way you'd use it with your friends and family.</p>
         </div>
-
         <div class="showcase">
           <div class="laptop">
             <div class="laptop-screen">
@@ -497,24 +962,49 @@
         </div>
       </section>
 
-<section aria-labelledby="who-title">
-<div>
-<div class="section-head">
-<p class="eyebrow">Who can use Alyned?</p>
-<h2 id="who-title">Anyone growing alongside someone</h2>
-</div>
-<div class="who">
-<span>⛪ Church friends</span>
-<span>📖 Bible study groups</span>
-<span>💕 Best friends</span>
-<span>👭 Sisters &amp; cousins</span>
-<span>🏃🏾‍♀️ Running &amp; gym buddies</span>
-<span>📚 Book clubs</span>
-<span>🎓 Uni friends &amp; flatmates</span>
-<span>🏡 Families near and far</span>
-<span>✦ Anyone with a goal</span>
-</div>
-<p class="small-note" style="text-align:center;margin-top:22px">If you want to grow and you'd love someone cheering you on, Alyned is for you.</p>
+      <section aria-labelledby="who-title">
+        <div class="section-head">
+          <p class="eyebrow">Who can use Alyned?</p>
+          <h2 id="who-title">Anyone growing alongside someone</h2>
+        </div>
+        <div class="who">
+          <span>📖 Study groups</span>
+          <span>✝️ Bible study groups</span>
+          <span>💕 Best friends</span>
+          <span>👭 Sisters &amp; cousins</span>
+          <span>🏃🏾‍♀️ Running &amp; gym buddies</span>
+          <span>📚 Book clubs</span>
+          <span>🎓 Uni friends &amp; flatmates</span>
+          <span>💼 Work friends</span>
+          <span>🏡 Families near and far</span>
+          <span>✦ Anyone with a goal</span>
+        </div>
+        <p class="small-note" style="text-align:center;margin-top:22px">If you want to grow and you'd love someone cheering you on, Alyned is for you.</p>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="rule">✦</div>
+        <h2 id="closing-title">Your little space is waiting.</h2>
+        <div class="hero-actions">
+          <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create an account ✦</a>
+          <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
+        </div>
+        <div class="idea-pair">
+          <div class="idea">
+            <h2 id="insta-title">Come laugh with us 🎬</h2>
+            <p>Funny animated videos about Alyned and real life: deadlines, savings goals, group chats and all.</p>
+            <div class="idea-actions">
+              <a class="mail" href="https://www.instagram.com/_alynedclub/" target="_blank" rel="noopener">Watch on Instagram ✦</a>
+            </div>
+            <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">@_alynedclub</p>
+          </div>
+          <div class="idea">
+            <h2>Got an idea, a problem, or some love to share?</h2>
+            <p>A feature you want to see, something not working, or just a kind word. Every message gets read.</p>
+            <div class="idea-actions">
+              <a class="mail" href="mailto:hello@alynedclub.com?subject=Hello%20Alyned%20%E2%9C%A6">Send us a message ✦</a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -529,7 +1019,7 @@
           </p>
           <p>
             Most apps we use are built for an audience. You post the highlights and keep the real stuff to
-            yourself: the hard weeks, the prayers, the tiny wins only your closest people would understand.
+            yourself: the hard weeks, the quiet hopes, the tiny wins only your closest people would understand.
             It ends up lost in a group chat, or never said at all.
           </p>
           <p>
@@ -541,101 +1031,35 @@
             It isn't perfect, and I'm still building it one evening at a time, but it's made with a lot of love.
             I hope you and your people find a home here too.
           </p>
+          <p>
+            Alyned is still an early version, and your feedback shapes what it becomes. Tell me what you love,
+            what's missing and what's broken. I read every message.
+          </p>
           <p class="signature">With love, Jaynie</p>
           <p class="signature-role">creator of Alyned</p>
         </div>
       </section>
 
-      <section class="insta-section" aria-labelledby="insta-title">
-        <div class="idea">
-          <h2 id="insta-title">Come laugh with us 🎬</h2>
-          <p>We make funny animated videos about Alyned and real life: deadlines, savings goals, group chats and all. Follow along on Instagram.</p>
+      <section class="feedback" aria-labelledby="feedback-title">
+        <div class="feedback-card">
+          <span class="demo-tag">Early version</span>
+          <p class="eyebrow">Help build Alyned</p>
+          <h2 id="feedback-title">Your feedback shapes the real thing</h2>
+          <p>
+            What you tried above was a demo, and the app itself is still growing one evening at a time.
+            Tried it? Have an idea? Found something odd? Send me a message. Every one gets read, and lots of
+            what's in Alyned today started as someone's feedback.
+          </p>
           <div class="idea-actions">
-            <a class="mail" href="https://www.instagram.com/_alynedclub/" target="_blank" rel="noopener">Watch on Instagram ✦</a>
+            <a class="mail" href="mailto:hello@alynedclub.com?subject=My%20Alyned%20feedback%20%E2%9C%A6">Send me feedback ✦</a>
+            <a class="insta" href="https://www.instagram.com/_alynedclub/" target="_blank" rel="noopener">Message on Instagram</a>
           </div>
-          <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">@_alynedclub</p>
-        </div>
-      </section>
-
-      <section aria-labelledby="how-title">
-        <div class="section-head">
-          <p class="eyebrow"><span class="num">(03)</span>Getting started</p>
-          <h2 id="how-title">Three little steps</h2>
-        </div>
-        <div class="steps">
-          <div class="step">
-            <div class="n">i.</div>
-            <h3>Create your account</h3>
-            <p>It's free and takes a minute. If a friend shared their link or friend code, use it and you'll be connected straight away.</p>
-          </div>
-          <div class="step">
-            <div class="n">ii.</div>
-            <h3>Make it yours</h3>
-            <p>Choose your colours and a little profile emoji, then rate your focus wheel to see where you are.</p>
-          </div>
-          <div class="step">
-            <div class="n">iii.</div>
-            <h3>Join your people</h3>
-            <p>Join their club or shared goal, write your first entry, and check in tomorrow. That's it.</p>
-          </div>
-        </div>
-        <div class="homescreen">
-          <div class="homescreen-icon" aria-hidden="true"><img src="apple-touch-icon.png" alt="" width="64" height="64"></div>
-          <div>
-            <h3>Install Alyned as an app</h3>
-            <p>On your phone, iPad and laptop. It opens in its own window like any other app, and on iPhone it's how you get your daily reminders.</p>
-            <div class="homescreen-steps">
-              <div>
-                <strong>iPhone &amp; iPad</strong>
-                <ol>
-                  <li>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in Safari</li>
-                  <li>Tap the Share button <span aria-hidden="true">(□↑)</span></li>
-                  <li>Choose <em>Add to Home Screen</em>, then <em>Add</em></li>
-                </ol>
-              </div>
-              <div>
-                <strong>Android</strong>
-                <ol>
-                  <li>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in Chrome</li>
-                  <li>Tap the menu <span aria-hidden="true">(⋮)</span></li>
-                  <li>Choose <em>Add to Home screen</em> or <em>Install app</em></li>
-                </ol>
-              </div>
-              <div>
-                <strong>Laptop</strong>
-                <ol>
-                  <li>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in Chrome or Edge</li>
-                  <li>Click the install icon at the end of the address bar</li>
-                  <li>Click <em>Install</em>, and Alyned joins your other apps</li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </div>
-</section>
-
-
-
-      <section class="closing" aria-labelledby="closing-title">
-        <div class="rule">✦</div>
-        <h2 id="closing-title">Your little space is waiting.</h2>
-        <div class="hero-actions">
-          <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create an account ✦</a>
-          <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
-        </div>
-        <div class="idea">
-<h2>Got an idea, a problem, or some love to share?</h2>
-<p>A feature you want to see, something not working, or just a kind word. Every message gets read.</p>
-<div class="idea-actions">
-<a class="mail" href="mailto:hello@alynedclub.com?subject=Hello%20Alyned%20%E2%9C%A6">Send us a message ✦</a>
-<a class="insta" href="https://www.instagram.com/_alynedclub/" target="_blank" rel="noopener">Instagram</a>
-</div>
         </div>
       </section>
     </main>
 
     <footer>
-      <p>© <span id="year">2026</span> Alyned · made with love for the people we grow with ·
+      <p>© <span id="year">2026</span> Alyned Club · made with love for the people we grow with ·
         <a href="https://journal.alynedclub.com">journal.alynedclub.com</a></p>
       <p class="footer-links">
         <a href="https://journal.alynedclub.com/privacy">Privacy</a>
@@ -676,7 +1100,7 @@
   <script>
     // Theme preview: repaints this page in each of the app's colour themes.
     (function () {
-      var themes = {"blush":{"name":"Blush","dark":false,"background":"#F8F1EC","paper":"#FFFBF8","blush":"#F1DADB","blushDeep":"#E5C0C4","rose":"#C27E8C","roseDeep":"#9E5A69","plum":"#5E3240","ink":"#3D2A2F","muted":"#9B7B83","line":"#EAD8D8"},"sage":{"name":"Sage","dark":false,"background":"#F1F3EC","paper":"#FBFCF8","blush":"#DFE7D6","blushDeep":"#C5D2B8","rose":"#7A9669","roseDeep":"#5A774B","plum":"#2F402E","ink":"#283027","muted":"#7D8A77","line":"#DDE3D4"},"ocean":{"name":"Ocean","dark":false,"background":"#EEF3F6","paper":"#FAFCFD","blush":"#D7E5EE","blushDeep":"#B8CFDD","rose":"#5887A6","roseDeep":"#3D6B8A","plum":"#1E394C","ink":"#21303A","muted":"#738D9E","line":"#D8E3EA"},"lavender":{"name":"Lavender","dark":false,"background":"#F3F0F7","paper":"#FCFBFE","blush":"#E4DDF1","blushDeep":"#CDC1E4","rose":"#8C74B6","roseDeep":"#6C5498","plum":"#3B2C58","ink":"#2F293A","muted":"#887E9E","line":"#E2DCEC"},"sand":{"name":"Sand","dark":false,"background":"#F5F1EA","paper":"#FDFBF7","blush":"#EAE2D4","blushDeep":"#D7CAB4","rose":"#A38762","roseDeep":"#806646","plum":"#3D3225","ink":"#33291F","muted":"#8A7E6D","line":"#E6DDCF"},"slate":{"name":"Slate","dark":false,"background":"#F1F3F5","paper":"#FFFFFF","blush":"#E1E6EB","blushDeep":"#C9D1D9","rose":"#5B6B7B","roseDeep":"#3F4E5D","plum":"#1F2A35","ink":"#1F2A35","muted":"#6B7785","line":"#DCE2E8"},"forest":{"name":"Forest (dark)","dark":true,"background":"#0E1C14","paper":"#15281D","blush":"#1D3526","blushDeep":"#2A4A36","rose":"#6FBF8A","roseDeep":"#9ED9B1","plum":"#E4F2E8","ink":"#D9E8DD","muted":"#8DAA97","line":"#22402E"},"mono":{"name":"Mono (calm)","dark":false,"background":"#FAFAFA","paper":"#FFFFFF","blush":"#EFEFEF","blushDeep":"#DADADA","rose":"#555555","roseDeep":"#333333","plum":"#111111","ink":"#222222","muted":"#777777","line":"#E4E4E4"},"charcoal":{"name":"Charcoal (dark)","dark":true,"background":"#141618","paper":"#1E2124","blush":"#2A2E33","blushDeep":"#3A3F45","rose":"#8FB3D9","roseDeep":"#B5CDE6","plum":"#EEF2F6","ink":"#E2E6EA","muted":"#9AA3AD","line":"#2E3338"},"pride":{"name":"Pride","dark":false,"background":"#FBF8F3","paper":"#FFFFFF","blush":"#F3EAF7","blushDeep":"#E0CDEB","rose":"#C2410C","roseDeep":"#7C3AED","plum":"#3B2063","ink":"#2E2438","muted":"#857A90","line":"#ECE4F0"},"espresso":{"name":"Espresso (dark)","dark":true,"background":"#17100B","paper":"#221811","blush":"#302219","blushDeep":"#463225","rose":"#D4A373","roseDeep":"#E8C39C","plum":"#F6EADF","ink":"#EBDDCF","muted":"#B39C88","line":"#382820"},"arcade":{"name":"Arcade (dark)","dark":true,"background":"#0A0A14","paper":"#131327","blush":"#1C1C38","blushDeep":"#2C2C56","rose":"#3DFF8F","roseDeep":"#7DF9FF","plum":"#F3F3FF","ink":"#E4E4F7","muted":"#9C9CC4","line":"#24244A"},"midnight":{"name":"Midnight","dark":true,"background":"#15131B","paper":"#201D28","blush":"#2D2937","blushDeep":"#3D3749","rose":"#D99BB0","roseDeep":"#ECB8C9","plum":"#F4E8EE","ink":"#E8E2EC","muted":"#A69CB0","line":"#322D3C"}};
+      var themes = {"blush":{"name":"Blush","dark":false,"background":"#F8F1EC","paper":"#FFFBF8","blush":"#F1DADB","blushDeep":"#E5C0C4","rose":"#C27E8C","roseDeep":"#9E5A69","plum":"#5E3240","ink":"#3D2A2F","muted":"#9B7B83","line":"#EAD8D8"},"sage":{"name":"Sage","dark":false,"background":"#F1F3EC","paper":"#FBFCF8","blush":"#DFE7D6","blushDeep":"#C5D2B8","rose":"#7A9669","roseDeep":"#5A774B","plum":"#2F402E","ink":"#283027","muted":"#7D8A77","line":"#DDE3D4"},"ocean":{"name":"Ocean","dark":false,"background":"#EEF3F6","paper":"#FAFCFD","blush":"#D7E5EE","blushDeep":"#B8CFDD","rose":"#5887A6","roseDeep":"#3D6B8A","plum":"#1E394C","ink":"#21303A","muted":"#738D9E","line":"#D8E3EA"},"lavender":{"name":"Lavender","dark":false,"background":"#F3F0F7","paper":"#FCFBFE","blush":"#E4DDF1","blushDeep":"#CDC1E4","rose":"#8C74B6","roseDeep":"#6C5498","plum":"#3B2C58","ink":"#2F293A","muted":"#887E9E","line":"#E2DCEC"},"sand":{"name":"Sand","dark":false,"background":"#F5F1EA","paper":"#FDFBF7","blush":"#EAE2D4","blushDeep":"#D7CAB4","rose":"#A38762","roseDeep":"#806646","plum":"#3D3225","ink":"#33291F","muted":"#8A7E6D","line":"#E6DDCF"},"slate":{"name":"Slate","dark":false,"background":"#F1F3F5","paper":"#FFFFFF","blush":"#E1E6EB","blushDeep":"#C9D1D9","rose":"#5B6B7B","roseDeep":"#3F4E5D","plum":"#1F2A35","ink":"#1F2A35","muted":"#6B7785","line":"#DCE2E8"},"forest":{"name":"Forest (dark)","dark":true,"background":"#0E1C14","paper":"#15281D","blush":"#1D3526","blushDeep":"#2A4A36","rose":"#6FBF8A","roseDeep":"#9ED9B1","plum":"#E4F2E8","ink":"#D9E8DD","muted":"#8DAA97","line":"#22402E"},"mono":{"name":"Mono (calm)","dark":false,"background":"#FAFAFA","paper":"#FFFFFF","blush":"#EFEFEF","blushDeep":"#DADADA","rose":"#555555","roseDeep":"#333333","plum":"#111111","ink":"#222222","muted":"#777777","line":"#E4E4E4"},"charcoal":{"name":"Charcoal (dark)","dark":true,"background":"#141618","paper":"#1E2124","blush":"#2A2E33","blushDeep":"#3A3F45","rose":"#8FB3D9","roseDeep":"#B5CDE6","plum":"#EEF2F6","ink":"#E2E6EA","muted":"#9AA3AD","line":"#2E3338"},"pride":{"name":"Pride","dark":false,"background":"#FBF8F3","paper":"#FFFFFF","blush":"#F3EAF7","blushDeep":"#E0CDEB","rose":"#C2410C","roseDeep":"#7C3AED","plum":"#3B2063","ink":"#2E2438","muted":"#857A90","line":"#ECE4F0"},"espresso":{"name":"Espresso (dark)","dark":true,"background":"#17100B","paper":"#221811","blush":"#302219","blushDeep":"#463225","rose":"#D4A373","roseDeep":"#E8C39C","plum":"#F6EADF","ink":"#EBDDCF","muted":"#B39C88","line":"#382820"},"arcade":{"name":"Arcade (dark)","dark":true,"background":"#0A0A14","paper":"#131327","blush":"#1C1C38","blushDeep":"#2C2C56","rose":"#3DFF8F","roseDeep":"#7DF9FF","plum":"#F3F3FF","ink":"#E4E4F7","muted":"#9C9CC4","line":"#24244A"},"midnight":{"name":"Midnight","dark":true,"background":"#15131B","paper":"#201D28","blush":"#2D2937","blushDeep":"#3D3749","rose":"#D99BB0","roseDeep":"#ECB8C9","plum":"#F4E8EE","ink":"#E8E2EC","muted":"#A69CB0","line":"#322D3C"},"peach":{"name":"Peach","dark":false,"background":"#FBF1EA","paper":"#FFFAF6","blush":"#FBDDCB","blushDeep":"#F2C2A4","rose":"#C46B45","roseDeep":"#A0522F","plum":"#5A2E1E","ink":"#3E2A22","muted":"#94705F","line":"#F1DCCF"},"butter":{"name":"Butter","dark":false,"background":"#FAF6E6","paper":"#FFFDF5","blush":"#F5EBC2","blushDeep":"#E9D89A","rose":"#9C7A1C","roseDeep":"#7A5E0E","plum":"#3F3410","ink":"#352D14","muted":"#857955","line":"#EFE6C6"},"cherry":{"name":"Cherry","dark":false,"background":"#FBF0F0","paper":"#FFF9F9","blush":"#F7D4D6","blushDeep":"#EEB0B5","rose":"#C2303B","roseDeep":"#9E1F2B","plum":"#4A0E16","ink":"#3A1B1F","muted":"#946A6F","line":"#F1D6D8"},"terracotta":{"name":"Terracotta","dark":false,"background":"#F7EFE8","paper":"#FDF9F5","blush":"#EED8C8","blushDeep":"#DEB89E","rose":"#B05E3B","roseDeep":"#8E4527","plum":"#4A2617","ink":"#3A2820","muted":"#8A7162","line":"#E9D9CC"},"deepsea":{"name":"Deep sea (dark)","dark":true,"background":"#0B1820","paper":"#11222D","blush":"#18303D","blushDeep":"#234252","rose":"#5CC8D0","roseDeep":"#93E0E4","plum":"#E3F4F6","ink":"#D5E8EC","muted":"#86A6B0","line":"#1D3846"},"velvet":{"name":"Velvet (dark)","dark":true,"background":"#1A0D14","paper":"#25131D","blush":"#341B29","blushDeep":"#4A2639","rose":"#E07AA5","roseDeep":"#F2A9C8","plum":"#FBE9F1","ink":"#F0DDE6","muted":"#B88FA3","line":"#3A1F2E"}};
       var keys = { background: "--background", paper: "--paper", blush: "--blush", blushDeep: "--blush-deep",
         rose: "--rose", roseDeep: "--rose-deep", plum: "--plum", ink: "--ink", muted: "--muted", line: "--line" };
       var button = document.getElementById("theme-button");
@@ -758,5 +1182,394 @@
       update();
     })();
 </script>
+
+  <script>
+    // Get the app: open the tab for the device you're on.
+    (function () {
+      var tabs = document.querySelectorAll('.get-tab');
+      function show(device) {
+        Array.prototype.forEach.call(tabs, function (t) {
+          var on = t.dataset.device === device;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+      }
+      Array.prototype.forEach.call(tabs, function (t, i) {
+        t.addEventListener('click', function () { show(t.dataset.device); });
+        t.addEventListener('keydown', function (e) {
+          var next = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!next) return;
+          var to = tabs[(i + next + tabs.length) % tabs.length];
+          show(to.dataset.device); to.focus();
+        });
+      });
+      var ua = navigator.userAgent || '';
+      var iPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+      show(/iPhone|iPad|iPod/.test(ua) || iPadOS ? 'ios' : /Android/.test(ua) ? 'android' : /Mobi/.test(ua) ? 'ios' : 'laptop');
+    })();
+
+    // Try it here: a focus wheel to rate, a goal to check in on, then a nudge to keep it.
+    (function () {
+      var NS = 'http://www.w3.org/2000/svg';
+      var HUES = ['#E8A0B4', '#F2C38B', '#A8C8A0', '#9FBCE0', '#C3AEE0', '#F0D78C', '#8FD1C8'];
+      var AREAS = [
+        { name: 'Health & fitness', tip: 'One small step: a 20 minute walk on three days this week.' },
+        { name: 'Mind', tip: 'One small step: ten quiet minutes for yourself each evening.' },
+        { name: 'Money', tip: 'One small step: write down everything you spend this week.' },
+        { name: 'Career', tip: 'One small step: finish one thing you keep putting off.' },
+        { name: 'Relationships', tip: 'One small step: message someone you miss.' },
+        { name: 'Family & home', tip: 'One small step: one tidy corner, one call home.' },
+        { name: 'Learning', tip: 'One small step: twenty pages, or one short course video.' }
+      ];
+      var scores = AREAS.map(function () { return 0; });
+      var focusIndex = 0;
+      var shown = scores.slice();
+      var selected = null;
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function el(name, attrs) {
+        var e = document.createElementNS(NS, name);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        return e;
+      }
+      function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+      function slice(cx, cy, r0, r1, a0, a1) {
+        var p = function (r, a) { return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+        var big = a1 - a0 > Math.PI ? 1 : 0;
+        var A = p(r1, a0), B = p(r1, a1), C = p(r0, a1), D = p(r0, a0);
+        return 'M' + A + ' A' + r1 + ' ' + r1 + ' 0 ' + big + ' 1 ' + B + ' L' + C + ' A' + r0 + ' ' + r0 + ' 0 ' + big + ' 0 ' + D + ' Z';
+      }
+
+      function drawWheel(svg, values, interactive) {
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        var c = 160, inner = 64, outer = 150, step = Math.PI * 2 / AREAS.length;
+        svg.appendChild(el('circle', { cx: c, cy: c, r: outer + 4, fill: css('--paper'), stroke: css('--line') }));
+        AREAS.forEach(function (area, i) {
+          var a0 = -Math.PI / 2 + i * step + 0.02, a1 = a0 + step - 0.04;
+          var g = el('g', interactive ? { 'class': 'wheel-slice', tabindex: '0', role: 'button',
+            'aria-label': area.name + ', ' + (scores[i] ? scores[i] + ' out of 10' : 'not rated yet') } : {});
+          g.appendChild(el('path', { d: slice(c, c, inner, outer, a0, a1), fill: css('--blush'), opacity: selected === i ? 0.95 : 0.6 }));
+          if (values[i] > 0.05) {
+            g.appendChild(el('path', { d: slice(c, c, inner, inner + (outer - inner) * values[i] / 10, a0, a1), fill: HUES[i], opacity: 0.92 }));
+          }
+          if (interactive) {
+            var mid = (a0 + a1) / 2, r = outer * 0.78;
+            var badge = el('circle', { cx: c + r * Math.cos(mid), cy: c + r * Math.sin(mid), r: 15, fill: css('--paper'),
+              stroke: selected === i ? css('--plum') : css('--line'), 'stroke-width': selected === i ? 2 : 1 });
+            var label = el('text', { x: c + r * Math.cos(mid), y: c + r * Math.sin(mid) + 5, 'text-anchor': 'middle',
+              'font-size': 14, 'font-family': 'Jost, sans-serif', fill: scores[i] ? css('--plum') : css('--muted') });
+            label.textContent = scores[i] || '·';
+            g.appendChild(badge); g.appendChild(label);
+            g.addEventListener('click', function () { pick(i); });
+            g.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); }
+            });
+          }
+          svg.appendChild(g);
+        });
+        svg.appendChild(el('circle', { cx: c, cy: c, r: inner - 4, fill: css('--paper'), stroke: css('--line') }));
+      }
+
+      var wheel = document.getElementById('wheel');
+      var sliders = document.getElementById('wheel-sliders');
+      var rows = [];
+      AREAS.forEach(function (area, i) {
+        var row = document.createElement('div');
+        row.className = 'slider-row';
+        var id = 'area-' + i;
+        row.innerHTML = '<label for="' + id + '"><i style="background:' + HUES[i] + '"></i>' + area.name + '</label>' +
+          '<input type="range" min="0" max="10" step="1" value="0" id="' + id + '">' +
+          '<output for="' + id + '">·</output>';
+        var input = row.querySelector('input');
+        input.addEventListener('input', function () { rate(i, Number(input.value)); });
+        input.setAttribute('aria-valuetext', area.name + ', not rated');
+        input.addEventListener('focus', function () { selected = i; render(); });
+        sliders.appendChild(row);
+        rows.push(row);
+      });
+
+      function pick(i) {
+        selected = i;
+        var input = rows[i].querySelector('input');
+        if (!scores[i]) rate(i, 6); else render();
+        input.focus({ preventScroll: true });
+      }
+
+      function rate(i, value) {
+        scores[i] = value;
+        selected = i;
+        rows[i].querySelector('input').value = value;
+        rows[i].querySelector('input').setAttribute('aria-valuetext', AREAS[i].name + ', ' + (value ? value + ' out of 10' : 'not rated'));
+        rows[i].querySelector('output').textContent = value || '·';
+        rows[i].querySelector('input').style.setProperty('--fill', value * 10 + '%');
+        animate();
+      }
+
+      var raf = null;
+      function animate() {
+        if (still) { shown = scores.slice(); render(); return; }
+        var from = shown.slice(), start = null;
+        cancelAnimationFrame(raf);
+        function frame(t) {
+          if (start === null) start = t;
+          var k = Math.min(1, (t - start) / 500), e = 1 - Math.pow(1 - k, 3);
+          shown = from.map(function (f, i) { return f + (scores[i] - f) * e; });
+          render();
+          if (k < 1) raf = requestAnimationFrame(frame);
+        }
+        raf = requestAnimationFrame(frame);
+      }
+
+      function render() {
+        drawWheel(wheel, shown, true);
+        rows.forEach(function (r, i) { r.classList.toggle('on', i === selected); });
+        var rated = scores.filter(function (s) { return s > 0; });
+        document.getElementById('wheel-score').textContent =
+          rated.length ? Math.round(rated.reduce(function (a, b) { return a + b; }, 0) / rated.length * 10) : '–';
+        var out = document.getElementById('focus-out');
+        if (rated.length >= 3) {
+          var low = -1;
+          scores.forEach(function (s, i) { if (s > 0 && (low < 0 || s < scores[low])) low = i; });
+          focusIndex = low;
+          document.getElementById('focus-area').textContent = AREAS[low].name;
+          document.getElementById('to-goal').textContent = 'Set a little goal for ' + AREAS[low].name + ' →';
+          document.getElementById('focus-tip').textContent = AREAS[low].tip;
+          if (out.hidden) out.hidden = false;
+        }
+      }
+      render();
+
+      // Steps
+      var stepTabs = document.querySelectorAll('.try-step');
+      function go(n) {
+        Array.prototype.forEach.call(stepTabs, function (t, i) {
+          var on = i + 1 === n;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          if (i + 1 < n) t.classList.add('done');
+          document.getElementById('try-' + (i + 1)).hidden = !on;
+        });
+        if (n === 4) keep();
+        if (n === 2 && document.getElementById('goal-live').hidden) buildGoalPicks();
+      }
+      Array.prototype.forEach.call(stepTabs, function (t, i) {
+        t.addEventListener('click', function () { go(i + 1); });
+        t.addEventListener('keydown', function (e) {
+          var next = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!next) return;
+          var to = (i + next + stepTabs.length) % stepTabs.length;
+          go(to + 1); stepTabs[to].focus();
+        });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.try-next'), function (b) {
+        b.addEventListener('click', function () {
+          var n = Number(b.dataset.go);
+          go(n);
+          document.getElementById('try-title').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+        });
+      });
+
+      // A few little goals for each area. The gym goal lifts weights; the rest tick off today's day.
+      var GOALS = [
+        [['Gym 3 times a week', '🏋🏾‍♀️', 'gym'], ['Walk 20 minutes', '👟', 'day'], ['Stretch for 10 minutes', '🧘🏾‍♀️', 'day']],
+        [['10 quiet minutes each evening', '🌙', 'day'], ['Write 3 lines in my journal', '✎', 'day'], ['No phone for the first hour', '📵', 'day']],
+        [['Write down what I spend', '🧾', 'day'], ['Save £5 a day', '💷', 'day'], ['No takeaway this week', '🥗', 'day']],
+        [['One task I keep putting off', '✅', 'day'], ['30 minutes on a new skill', '💡', 'day'], ['Update my CV', '📄', 'day']],
+        [['Message someone I miss', '💌', 'day'], ['Plan a catch-up', '☕', 'day'], ['Say thank you to someone', '🌷', 'day']],
+        [['Ten minute tidy', '🧺', 'day'], ['Call home', '📞', 'day'], ['Cook one meal together', '🍲', 'day']],
+        [['Read 20 pages', '📖', 'day'], ['One short course video', '🎧', 'day'], ['Practise for 10 minutes', '🎹', 'day']]
+      ];
+      var plan = { goal: GOALS[0][0], buddy: 'Amara' };
+      var picked = { who: 'Amara', when: '8pm' };
+
+      function buildGoalPicks() {
+        var box = document.getElementById('goal-picks');
+        box.innerHTML = '';
+        GOALS[focusIndex].forEach(function (g, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('role', 'radio');
+          b.setAttribute('aria-checked', String(i === 0));
+          b.dataset.index = i;
+          b.textContent = g[1] + ' ' + g[0];
+          box.appendChild(b);
+        });
+        plan.goal = GOALS[focusIndex][0];
+        document.getElementById('setup-area').textContent = AREAS[focusIndex].name;
+        var rated = scores.filter(function (s) { return s > 0; }).length;
+        document.getElementById('setup-why').textContent = rated
+          ? 'Your lowest score, so a little goal here makes the biggest difference.'
+          : 'Rate your focus areas first and this picks your lowest one. For now, here are some ideas.';
+      }
+
+      // One handler for every row of pick-one chips (goal, buddy, who, when).
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('.pick button');
+        if (!b) return;
+        var group = b.parentNode;
+        Array.prototype.forEach.call(group.querySelectorAll('button'), function (o) { o.setAttribute('aria-checked', String(o === b)); });
+        var kind = group.dataset.pick;
+        if (kind === 'goal') plan.goal = GOALS[focusIndex][Number(b.dataset.index)];
+        else if (kind === 'buddy') plan.buddy = b.dataset.value;
+        else {
+          picked[kind] = b.dataset.value;
+          document.getElementById('phone-who').textContent = picked.who + "'s phone";
+          document.getElementById('phone-time').textContent = picked.when.replace('pm', '').replace(/^(\d+)$/, '$1:00').replace(/^(\d+):/, function (m, h) { return (Number(h) + 12) + ':'; });
+          document.getElementById('notif').hidden = true;
+        }
+      });
+
+      function celebrate() {
+        if (still) return;
+        var burst = water.querySelector('.burst');
+        for (var i = 0; i < 14; i++) {
+          var s = document.createElement('i');
+          var a = (i / 14) * Math.PI * 2;
+          s.textContent = i % 3 ? '✦' : plan.goal[1];
+          s.style.setProperty('--x', Math.cos(a) * (90 + Math.random() * 40) + 'px');
+          s.style.setProperty('--y', Math.sin(a) * (60 + Math.random() * 30) + 'px');
+          burst.appendChild(s);
+        }
+        setTimeout(function () { burst.innerHTML = ''; }, 1000);
+      }
+      function goalDone() {
+        celebrate();
+        document.getElementById('goal-cheer').textContent = '· sent you 👏';
+        document.getElementById('goal-line').textContent = 'Checked in! ' + plan.buddy + ' sees it on their Today page and can cheer you on. Now give them a little nudge too.';
+        var next = document.getElementById('to-keep');
+        next.textContent = 'Next: remind ' + plan.buddy + ' →';
+        next.hidden = false;
+      }
+
+      // The week for any goal that isn't water: past days filled, today is yours to tap.
+      function buildWeek() {
+        var week = document.getElementById('week');
+        week.innerHTML = '';
+        var names = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+        var today = (new Date().getDay() + 6) % 7;
+        names.forEach(function (n, i) {
+          var d = document.createElement('div');
+          d.className = 'day' + (i === today ? ' today' : '');
+          if (i === today) {
+            d.innerHTML = '<button type="button" aria-pressed="false" aria-label="Check in for today">' + plan.goal[1] + '</button>' + n;
+            d.querySelector('button').addEventListener('click', function () {
+              var on = this.getAttribute('aria-pressed') !== 'true';
+              this.setAttribute('aria-pressed', String(on));
+              this.setAttribute('aria-label', on ? 'Checked in today' : 'Check in for today');
+              var streak = Math.min(today, 3) + (on ? 1 : 0);
+              document.getElementById('water-count').textContent = on ? 'Done today ✦ ' + streak + ' day streak' : streak + ' day streak';
+              if (on && !finished) { finished = true; goalDone(); }
+            });
+          } else {
+            var done = i < today && i >= today - 3;
+            d.innerHTML = '<span class="dot' + (done ? ' on' : '') + '" aria-hidden="true">' + (done ? '✓' : '') + '</span>' + n;
+          }
+          week.appendChild(d);
+        });
+        document.getElementById('water-count').textContent = Math.min(today, 3) + ' day streak · tap today';
+      }
+
+      document.getElementById('start-goal').addEventListener('click', function () {
+        var isGym = plan.goal[2] === 'gym';
+        finished = false;
+        document.getElementById('goal-setup').hidden = true;
+        document.getElementById('goal-live').hidden = false;
+        document.getElementById('live-goal-name').textContent = plan.goal[1] + ' ' + plan.goal[0];
+        document.getElementById('friend-tag-text').textContent = 'See how easy it is to check in with ' + plan.buddy;
+        document.getElementById('buddy-name').textContent = plan.buddy;
+        document.getElementById('buddy-initial').textContent = plan.buddy[0];
+        document.getElementById('buddy-status').textContent = isGym ? '3 of 3 this week' : 'done today · 5 day streak';
+        document.getElementById('goal-cheer').textContent = '';
+        document.getElementById('weights').hidden = !isGym;
+        document.getElementById('water-bar-wrap').hidden = !isGym;
+        document.getElementById('week').hidden = isGym;
+        if (isGym) buildWeights(); else buildWeek();
+        document.getElementById('goal-line').textContent = isGym
+          ? 'You and ' + plan.buddy + ' are doing this together. You went on Monday: tap the next weight to check in today.'
+          : 'You and ' + plan.buddy + ' are doing this together. Tap today to check in.';
+        picked.who = plan.buddy;
+        Array.prototype.forEach.call(document.querySelectorAll('.pick[data-pick="who"] button'), function (o) {
+          o.setAttribute('aria-checked', String(o.dataset.value === plan.buddy));
+        });
+        document.getElementById('phone-who').textContent = plan.buddy + "'s phone";
+        document.getElementById('remind-text').value = plan.goal[2] === 'gym'
+          ? "Gym today? Let's go " + plan.goal[1]
+          : "Don't forget: " + plan.goal[0].charAt(0).toLowerCase() + plan.goal[0].slice(1) + ' ' + plan.goal[1];
+      });
+
+      // Gym: one weight per session this week. Monday is done; tap the next one to lift it.
+      var water = document.getElementById('water');
+      var finished = false;
+      var DUMBBELL = '<svg viewBox="0 0 80 48" aria-hidden="true">' +
+        '<rect x="22" y="21" width="36" height="6" rx="3" fill="currentColor"/>' +
+        '<rect class="plate" x="10" y="8" width="10" height="32" rx="3"/>' +
+        '<rect class="plate" x="60" y="8" width="10" height="32" rx="3"/>' +
+        '<rect class="plate" x="3" y="14" width="6" height="20" rx="2"/>' +
+        '<rect class="plate" x="71" y="14" width="6" height="20" rx="2"/>' +
+        '</svg>';
+      function buildWeights() {
+        var box = document.getElementById('weights');
+        box.innerHTML = '';
+        var lifted = 1;
+        ['Mon', 'Today', 'Next'].forEach(function (label, i) {
+          var wrap = document.createElement('div');
+          wrap.className = 'weight-day';
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'weight';
+          b.innerHTML = DUMBBELL;
+          b.setAttribute('aria-pressed', String(i < lifted));
+          b.setAttribute('aria-label', i < lifted ? 'Gym session on Monday, done' : 'Gym session ' + (i + 1) + ', tap to check in');
+          b.disabled = i !== lifted;
+          b.addEventListener('click', function () {
+            if (b.getAttribute('aria-pressed') === 'true') return;
+            b.setAttribute('aria-pressed', 'true');
+            b.classList.add('lift');
+            b.setAttribute('aria-label', 'Gym session today, done');
+            lifted += 1;
+            document.getElementById('water-count').textContent = lifted + ' of 3 this week ✦ one to go';
+            document.getElementById('water-bar').style.width = (lifted / 3 * 100) + '%';
+            if (!finished) { finished = true; goalDone(); }
+          });
+          wrap.appendChild(b);
+          var t = document.createElement('span');
+          t.textContent = label;
+          wrap.appendChild(t);
+          box.appendChild(wrap);
+        });
+        document.getElementById('water-count').textContent = '1 of 3 this week';
+        document.getElementById('water-bar').style.width = (1 / 3 * 100) + '%';
+      }
+
+      document.getElementById('send-reminder').addEventListener('click', function () {
+        var text = document.getElementById('remind-text').value.trim() || 'Time to check in ✦';
+        var notif = document.getElementById('notif');
+        notif.hidden = true;
+        void notif.offsetWidth;
+        document.getElementById('notif-body').textContent = text + ' · today at ' + picked.when;
+        notif.hidden = false;
+        document.getElementById('remind-line').textContent = 'Done. At ' + picked.when + ' this pops up on ' + picked.who + "'s phone, and they can check in with one tap.";
+        document.getElementById('to-keep-2').hidden = false;
+      });
+
+      function keep() {
+        var rated = scores.filter(function (s) { return s > 0; }).length;
+        var mini = document.getElementById('wheel-mini');
+        drawWheel(mini, scores, false);
+        var total = scores.filter(function (s) { return s > 0; });
+        var t = el('text', { x: 160, y: 176, 'text-anchor': 'middle', 'font-size': 48, 'font-family': 'Cormorant Garamond, Georgia, serif', 'font-weight': 600, fill: css('--plum') });
+        t.textContent = total.length ? Math.round(total.reduce(function (a, b) { return a + b; }, 0) / total.length * 10) : '';
+        mini.appendChild(t);
+        document.querySelector('.keep-mini').style.display = rated ? '' : 'none';
+        document.getElementById('keep-title').textContent = rated ? 'Your wheel is ready. Keep it?' : 'Love how that feels? Keep it.';
+        document.getElementById('keep-text').textContent = 'Create a free account to keep your focus wheel, start “' + plan.goal[0] + '” for real, and invite ' + plan.buddy + ' to do it with you.';
+      }
+
+      // Repaint when the page theme changes, so the demo follows the theme picker.
+      new MutationObserver(function () { render(); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    })();
+  </script>
 </body>
 </html>
