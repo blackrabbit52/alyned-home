@@ -406,6 +406,13 @@
     }
     .try-send:hover { background: var(--rose-deep); }
     .try-send:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+    .try-back {
+      margin-top: 14px; cursor: pointer; border: 0; background: none; color: var(--rose-deep); padding: 8px 12px;
+      font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+      text-decoration: underline; text-underline-offset: 4px;
+    }
+    .try-back:hover { color: var(--plum); }
+    .try-back:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 999px; }
 
     .wheel-demo { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 34px; align-items: center; }
     .wheel-box { position: relative; width: 100%; max-width: 340px; margin: 0 auto; }
@@ -838,7 +845,7 @@
           </div>
 
           <div class="goal-live" id="goal-live" hidden>
-            <p class="friend-tag"><span aria-hidden="true">👭</span> <span id="friend-tag-text">See how easy it is to check in with a friend</span></p>
+            <p class="friend-tag"><span aria-hidden="true" id="friend-tag-emoji">👭</span> <span id="friend-tag-text">See how easy it is to check in with a friend</span></p>
             <div class="water" id="water">
               <div class="water-head">
                 <p class="goal-name" id="live-goal-name">🏋🏾‍♀️ Gym 3 times a week</p>
@@ -856,6 +863,7 @@
           </div>
           <p class="try-lead center" id="goal-line" aria-live="polite"></p>
           <div class="center"><button class="try-next" type="button" data-go="3" id="to-keep" hidden>Next →</button></div>
+          <div class="center"><button class="try-back" type="button" id="change-goal" hidden>← Pick a different goal</button></div>
         </div>
 
         <div class="try-panel" role="tabpanel" id="try-3" aria-labelledby="try-tab-3" hidden>
@@ -1378,7 +1386,7 @@
         if (rated.length >= 3) {
           var low = -1;
           scores.forEach(function (s, i) { if (s > 0 && (low < 0 || s < scores[low])) low = i; });
-          focusIndex = low;
+          if (low !== focusIndex) { focusIndex = low; resetGoal(false); }
           document.getElementById('focus-area').textContent = AREAS[low].name;
           document.getElementById('to-goal').textContent = 'Set a little goal for ' + AREAS[low].name + ' →';
           document.getElementById('focus-tip').textContent = AREAS[low].tip;
@@ -1440,16 +1448,18 @@
       function buildGoalPicks() {
         var box = document.getElementById('goal-picks');
         box.innerHTML = '';
+        var keep = GOALS[focusIndex].indexOf(plan.goal);
+        if (keep < 0) keep = 0;
         GOALS[focusIndex].forEach(function (g, i) {
           var b = document.createElement('button');
           b.type = 'button';
           b.setAttribute('role', 'radio');
-          b.setAttribute('aria-checked', String(i === 0));
+          b.setAttribute('aria-checked', String(i === keep));
           b.dataset.index = i;
           b.textContent = g[1] + ' ' + g[0];
           box.appendChild(b);
         });
-        plan.goal = GOALS[focusIndex][0];
+        plan.goal = GOALS[focusIndex][keep];
         document.getElementById('setup-area').textContent = AREAS[focusIndex].name;
         var rated = scores.filter(function (s) { return s > 0; }).length;
         document.getElementById('setup-why').textContent = rated
@@ -1533,6 +1543,8 @@
         document.getElementById('goal-live').hidden = false;
         document.getElementById('live-goal-name').textContent = plan.goal[1] + ' ' + plan.goal[0];
         var bud = who(plan.buddy);
+        document.getElementById('friend-tag-emoji').textContent = bud.initial;
+        document.getElementById('change-goal').hidden = false;
         document.getElementById('friend-tag-text').textContent = plan.buddy === 'me' ? 'See how easy it is to check in' : 'See how easy it is to check in with ' + bud.with;
         document.getElementById('buddy-name').textContent = bud.name;
         document.getElementById('buddy-initial').textContent = bud.initial;
@@ -1554,6 +1566,24 @@
           ? "Gym today? Let's go " + plan.goal[1]
           : "Don't forget: " + plan.goal[0].charAt(0).toLowerCase() + plan.goal[0].slice(1) + ' ' + plan.goal[1];
       });
+
+      // Back from the check-in to the goal picker, with the last choices still picked.
+      // Also used when new ratings change the focus area, so step 2 suggests goals for it.
+      function resetGoal(moveFocus) {
+        if (document.getElementById('goal-live').hidden) return;
+        finished = false;
+        document.getElementById('goal-live').hidden = true;
+        document.getElementById('goal-setup').hidden = false;
+        document.getElementById('change-goal').hidden = true;
+        document.getElementById('to-keep').hidden = true;
+        document.getElementById('goal-line').textContent = '';
+        buildGoalPicks();
+        if (moveFocus) {
+          var chosen = document.querySelector('#goal-picks [aria-checked="true"]');
+          if (chosen) chosen.focus();
+        }
+      }
+      document.getElementById('change-goal').addEventListener('click', function () { resetGoal(true); });
 
       // Gym: one weight per session this week. Monday is done; tap the next one to lift it.
       var water = document.getElementById('water');
