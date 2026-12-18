@@ -83,6 +83,9 @@
     }
     @keyframes drift { to { transform: translate(calc(100vw + 80px), 90px) rotate(180deg); } }
     @keyframes twinkle { from { opacity: .25; } to { opacity: .8; } }
+    .no-stars .stars { display: none; }
+    .stars-toggle .star-mark { color: var(--rose); }
+    .stars-toggle[aria-pressed="false"] .star-mark { opacity: .4; }
 
     .wrap { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
     .eyebrow {
@@ -326,6 +329,7 @@
       .nav-quiet { padding: 8px 6px; font-size: 11px; letter-spacing: .12em; }
       .nav-link { padding: 9px 12px; font-size: 11px; letter-spacing: .12em; }
       .hide-small { display: none; }
+      .stars-toggle { border: 1px solid var(--rose); border-radius: 999px; padding: 6px 9px; line-height: 1; }
       .show-small { display: inline; }
       .theme-pop { position: fixed; left: 16px; right: 16px; top: 76px; width: auto; }
     }
@@ -639,6 +643,10 @@
       .crew { flex: 0 0 62%; scroll-snap-align: center; }
     }
   </style>
+  <script>
+    // Hide the stars before the page paints if someone turned them off last time.
+    try { if (localStorage.getItem("alyned-stars") === "off") document.documentElement.classList.add("no-stars"); } catch (e) {}
+  </script>
 </head>
 <body>
   <div class="stars" aria-hidden="true" id="stars"></div>
@@ -650,6 +658,7 @@
         <span class="say" title="Said like “aligned”">/uh·lynd/<span class="say-like"> · like “aligned”</span></span>
       </div>
       <nav class="nav" aria-label="Account">
+        <button class="nav-quiet stars-toggle" id="stars-toggle" type="button" aria-pressed="true" aria-label="Moving stars" title="Turn the moving stars on or off"><span class="star-mark" aria-hidden="true">✦</span><span class="hide-small"> Stars</span></button>
         <div class="themes">
           <button class="nav-quiet" id="theme-button" type="button" aria-expanded="false" aria-controls="theme-pop">Themes</button>
           <div class="theme-pop" id="theme-pop" hidden>
@@ -1164,6 +1173,20 @@
         }
         field.appendChild(s);
       }
+
+      // Stars on or off, remembered for next time (for anyone who finds movement distracting).
+      var toggle = document.getElementById("stars-toggle");
+      function showStars(on) {
+        document.documentElement.classList.toggle("no-stars", !on);
+        toggle.setAttribute("aria-pressed", on ? "true" : "false");
+        toggle.title = on ? "Turn the moving stars off" : "Turn the stars back on";
+      }
+      showStars(!document.documentElement.classList.contains("no-stars"));
+      toggle.addEventListener("click", function () {
+        var on = document.documentElement.classList.contains("no-stars");
+        showStars(on);
+        try { localStorage.setItem("alyned-stars", on ? "on" : "off"); } catch (e) {}
+      });
     })();
   </script>
 
