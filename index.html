@@ -309,6 +309,8 @@
     }
     .cta-quiet:hover { background: var(--blush); }
     body, .card, header { transition: background-color .4s ease, color .4s ease; }
+    /* The smallest phones: the buttons drop under the name instead of pushing the page sideways. */
+    @media (max-width: 380px) { header { flex-wrap: wrap; row-gap: 10px; } .nav { width: 100%; justify-content: space-between; } }
     @media (max-width: 560px) {
       .brand { font-size: 24px; }
       .say { font-size: 13px; }
@@ -375,7 +377,7 @@
 
     /* Clubs and shared goals, up front */
     @media (min-width: 761px) { #cards { grid-template-columns: repeat(3, 1fr); } }
-    .stars-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .stars-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px; margin-bottom: 18px; }
     .feature {
       background: var(--blush); border: 1px solid var(--blush-deep); border-radius: 28px; padding: 32px 30px;
       transition: transform .25s ease, box-shadow .25s ease;
@@ -502,7 +504,8 @@
       .get-body { flex-direction: column; align-items: center; gap: 18px; }
       .get-tab { font-size: 10.5px; letter-spacing: .08em; padding: 10px 4px; }
       .try-step { font-size: 10.5px; letter-spacing: .08em; padding-right: 12px; }
-      .feature { padding: 26px 22px; }
+      .feature { padding: 26px 22px; min-width: 0; }
+      .feature > * { min-width: 0; max-width: 100%; }
       .feature h3 { font-size: 32px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -829,7 +832,7 @@
             <figcaption><strong>Bible study 🕊️</strong>A chapter a day, and a study-night reminder for everyone.</figcaption>
           </figure>
           <figure class="crew">
-            <div class="phone"><img src="screens/v2/library-reminder.webp" alt="Sam reminds the Dissertation crew: library at 10am, 3rd floor quiet zone" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <div class="phone"><img src="screens/v3/dissertation.webp" alt="The Dissertation crew club in green: a library reminder for everyone at 10am, and who is showing up this week" width="900" height="1948" loading="lazy" decoding="async"></div>
             <figcaption><strong>Dissertation crew 🎓</strong>“Library 10am 📚” and 500 words a day.</figcaption>
           </figure>
         </div>
@@ -1327,7 +1330,9 @@
         });
       }
       carry();
-      document.addEventListener("click", function () { setTimeout(carry, 0); });
+      // Listen on the way down (capture), so this still runs for taps inside the theme picker, and
+      // a tap on a join link picks up the newest choice before the browser follows it.
+      document.addEventListener("click", function () { carry(); setTimeout(carry, 0); }, true);
     })();
 
     // Peek inside: the arrows scroll one screen at a time.
