@@ -757,7 +757,9 @@
       </div>
       <nav class="nav" aria-label="Account">
         <button class="nav-quiet stars-toggle" id="stars-toggle" type="button" aria-pressed="true" aria-label="Moving stars" title="Turn the moving stars on or off"><span class="star-mark" aria-hidden="true">✦</span><span class="hide-small"> Stars</span></button>
-        <div class="themes">
+        <!-- The Themes menu is switched off in the top bar. It stays in the page (hidden) because the
+             "Try another colour" button in the accessibility section uses the same colours. -->
+        <div class="themes" hidden style="display: none">
           <button class="nav-quiet" id="theme-button" type="button" aria-expanded="false" aria-controls="theme-pop">Themes</button>
           <div class="theme-pop" id="theme-pop" hidden>
             <p>Try the colours you can pick in the app. Tap one to see this page in it.</p>
