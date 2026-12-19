@@ -288,6 +288,8 @@
       box-shadow: 0 18px 40px rgba(61, 42, 47, .14);
     }
     .theme-pop[hidden] { display: none; }
+    /* With 23 themes the menu can be taller than a small phone: let it scroll inside itself. */
+    .theme-pop { max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px); overflow-y: auto; overscroll-behavior: contain; }
     .theme-pop p { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
     .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 10px; }
     .theme-swatch {
@@ -649,6 +651,50 @@
       .ease-list { grid-template-columns: 1fr; }
       .quiet { grid-template-columns: 1fr; gap: 22px; text-align: center; } .quiet .phone { width: 230px; margin: 0 auto; } .quiet-words .eyebrow { text-align: center; }
     }
+    /* Swipe rows: one line of phones you can swipe, with arrows on bigger screens. */
+    .swipe { position: relative; max-width: 860px; margin: 0 auto; }
+    .swipe .crew-track { display: flex; gap: 26px; max-width: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 10px 40px 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .swipe .crew-track::-webkit-scrollbar { display: none; }
+    .swipe .crew-track:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; border-radius: 12px; }
+    .swipe .crew { flex: 0 0 230px; scroll-snap-align: center; }
+    .swipe-arrow {
+      position: absolute; top: 34%; z-index: 2; width: 48px; height: 48px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--paper); color: var(--plum); font-size: 26px; line-height: 1;
+      cursor: pointer; box-shadow: 0 8px 22px rgba(61, 42, 47, .14);
+    }
+    .swipe-arrow:hover { background: var(--blush); }
+    .swipe-arrow:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+    .swipe-arrow[disabled] { opacity: .3; cursor: default; }
+    .swipe-prev { left: -14px; }
+    .swipe-next { right: -14px; }
+    /* Tabs: pick one thing to look at instead of scrolling past all of them. */
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 22px; }
+    .tab { font: inherit; font-size: 15px; min-height: 44px; padding: 8px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--plum); cursor: pointer; }
+    .tab[aria-selected="true"] { background: var(--plum); border-color: var(--plum); color: var(--paper); }
+    .tab:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+    .look { margin: 0 auto; max-width: 250px; text-align: center; }
+    .look figcaption { margin-top: 14px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+    .look figcaption strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 23px; color: var(--plum); }
+    .more-templates { max-width: 760px; margin: 18px auto 0; text-align: center; }
+    .more-templates summary { display: inline-block; cursor: pointer; min-height: 44px; line-height: 44px; padding: 0 18px; color: var(--rose-deep); font-size: 15px; text-decoration: underline; list-style: none; }
+    .more-templates summary::-webkit-details-marker { display: none; }
+    .more-templates summary:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 999px; }
+    .more-templates .planner-list { margin-top: 12px; }
+    @media (max-width: 640px) {
+      .swipe-arrow { display: none; }
+      .swipe .crew-track { margin: 0 -24px; padding: 6px 24px 18px; gap: 18px; }
+      .swipe .crew { flex: 0 0 62%; }
+      .ease-list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-left: -24px; margin-right: -24px; padding: 4px 24px 12px; scrollbar-width: none; }
+      .ease-list::-webkit-scrollbar { display: none; }
+      .ease-list li { flex: 0 0 72%; scroll-snap-align: center; }
+    }
+    @media (max-width: 640px) {
+      /* On a phone the three big feature cards and the two idea cards swipe instead of stacking. */
+      .stars-two, .idea-pair { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-left: -24px; margin-right: -24px; padding: 4px 24px 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .stars-two::-webkit-scrollbar, .idea-pair::-webkit-scrollbar { display: none; }
+      .stars-two > *, .idea-pair > * { flex: 0 0 84%; scroll-snap-align: center; margin: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .swipe .crew-track { scroll-behavior: auto; } }
     .planners { padding-top: 20px; }
     .planner-group { font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 3.6vw, 30px); color: var(--plum); text-align: center; margin: 34px 0 20px; }
     .planner-list { list-style: none; padding: 0; margin: 34px auto 0; max-width: 760px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -814,7 +860,9 @@
           <h2 id="crews-title">A club for every crew</h2>
           <p class="peek-note">Each club has its own colours, goals, group chat and reminders that reach everyone.</p>
         </div>
-        <div class="crew-track" tabindex="0" aria-label="Example clubs, scroll sideways on a phone">
+        <div class="swipe">
+        <button class="swipe-arrow swipe-prev" type="button" aria-label="Previous">‹</button>
+        <div class="crew-track" tabindex="0" aria-label="Example clubs, scroll sideways for more">
           <figure class="crew">
             <div class="phone"><img src="screens/v3/gym-fajr.webp" alt="The Gym and Fajr club in a dark blue theme: 5 members, reminders for everyone, and who is showing up this week" width="900" height="1948" loading="lazy" decoding="async"></div>
             <figcaption><strong>Gym &amp; Fajr 🌅</strong>Up before sunrise, a page a day, then the gym.</figcaption>
@@ -839,6 +887,8 @@
             <div class="phone"><img src="screens/v3/dissertation.webp" alt="The Dissertation crew club in green: a library reminder for everyone at 10am, and who is showing up this week" width="900" height="1948" loading="lazy" decoding="async"></div>
             <figcaption><strong>Dissertation crew 🎓</strong>“Library 10am 📚” and 500 words a day.</figcaption>
           </figure>
+        </div>
+        <button class="swipe-arrow swipe-next" type="button" aria-label="Next">›</button>
         </div>
       </section>
 
@@ -977,6 +1027,11 @@
           <h2 id="peek-title">Take a peek</h2>
           <p class="peek-note">Real screens from the app, in the order of a day: plan it, check in, capture the moment, build your community, keep on track.</p>
         </div>
+        <div class="tabs" role="tablist" aria-label="See Alyned on a laptop or an iPad">
+          <button class="tab" id="tab-dev-laptop" type="button" role="tab" aria-selected="true" aria-controls="device-laptop">💻 Laptop and phone</button>
+          <button class="tab" id="tab-dev-ipad" type="button" role="tab" aria-selected="false" aria-controls="device-ipad" tabindex="-1">📓 iPad</button>
+        </div>
+        <div id="device-laptop" role="tabpanel" aria-labelledby="tab-dev-laptop">
         <div class="showcase">
           <div class="laptop">
             <div class="laptop-screen">
@@ -989,11 +1044,14 @@
           </div>
         </div>
         <p class="showcase-note">Tap to check in, write your day, cheer your people on. <em>On your phone, iPad or laptop.</em></p>
+        </div>
 
+        <div id="device-ipad" role="tabpanel" aria-labelledby="tab-dev-ipad" hidden>
         <div class="ipad">
           <img src="screens/ipad-notebook.webp" alt="A maintenance calendar on an iPad, open like a notebook: the month on the left page, products and notes on the right, on grid paper" width="1770" height="1230" loading="lazy" decoding="async">
         </div>
         <p class="showcase-note">On an iPad, pages open like a notebook. <em>Lined, dotted, grid or plain paper.</em></p>
+        </div>
 
         <div class="peek">
           <button class="peek-arrow peek-prev" type="button" aria-label="Previous screen">‹</button>
@@ -1075,8 +1133,13 @@
           <p class="peek-note">Over 40 templates come with Alyned. Pick one, start typing, and it does the adding up. These are real pages from the app, filled in with made-up details.</p>
         </div>
 
-        <h3 class="planner-group">For your money</h3>
-        <div class="crew-track" tabindex="0" aria-label="Money planners, scroll sideways on a phone">
+        <div class="tabs" role="tablist" aria-label="Kinds of planner">
+          <button class="tab" id="tab-money" type="button" role="tab" aria-selected="true" aria-controls="planners-money">💷 Money</button>
+          <button class="tab" id="tab-career" type="button" role="tab" aria-selected="false" aria-controls="planners-career" tabindex="-1">💼 Career</button>
+        </div>
+        <div class="swipe" id="planners-money" role="tabpanel" aria-labelledby="tab-money">
+        <button class="swipe-arrow swipe-prev" type="button" aria-label="Previous">‹</button>
+        <div class="crew-track" tabindex="0" aria-label="Money planners, scroll sideways for more">
           <figure class="crew">
             <div class="phone"><img src="screens/v3/plan-salary.webp" alt="A Salary breakdown page in the Alyned app: take-home pay worked out from a yearly salary, then split into rent, bills, food, savings and fun" width="900" height="1948" loading="lazy" decoding="async"></div>
             <figcaption><strong>Salary breakdown</strong>Type your salary. It estimates your take-home pay, then you split it into pots.</figcaption>
@@ -1090,9 +1153,11 @@
             <figcaption><strong>Monthly budget</strong>Money in, money out, bills ticked off as they’re paid.</figcaption>
           </figure>
         </div>
-
-        <h3 class="planner-group">For your career</h3>
-        <div class="crew-track" tabindex="0" aria-label="Career planners, scroll sideways on a phone">
+        <button class="swipe-arrow swipe-next" type="button" aria-label="Next">›</button>
+        </div>
+        <div class="swipe" id="planners-career" role="tabpanel" aria-labelledby="tab-career" hidden>
+        <button class="swipe-arrow swipe-prev" type="button" aria-label="Previous">‹</button>
+        <div class="crew-track" tabindex="0" aria-label="Career planners, scroll sideways for more">
           <figure class="crew">
             <div class="phone"><img src="screens/v3/plan-workday.webp" alt="A Work day page in the Alyned app: top three for today and the day laid out hour by hour" width="900" height="1948" loading="lazy" decoding="async"></div>
             <figcaption><strong>Work day</strong>Your top three, the day in hours, and a list for before you log off.</figcaption>
@@ -1106,10 +1171,14 @@
             <figcaption><strong>Project planner</strong>The goal, the people, milestones, key dates and the budget.</figcaption>
           </figure>
         </div>
-
+        <button class="swipe-arrow swipe-next" type="button" aria-label="Next">›</button>
+        </div>
+        <details class="more-templates">
+          <summary>See more of the templates</summary>
         <ul class="planner-list" aria-label="More templates">
           <li>Work week</li><li>Meeting notes</li><li>Weekly budget</li><li>Direct debits</li><li>Content week</li><li>Content month</li><li>Video planner</li><li>Ideas bank</li><li>Results tracker</li><li>Uni week</li><li>Habit tracker</li><li>Gym week</li><li>Grocery list</li><li>Book review</li><li>Daily planner</li><li>and more</li>
         </ul>
+        </details>
         <p class="showcase-note">Or make your own template and share it with your club.</p>
       </section>
 
@@ -1117,19 +1186,25 @@
         <div class="section-head">
           <p class="eyebrow">Accessibility</p>
           <h2 id="ease-title">Made to be easy on you</h2>
-          <p class="peek-note">Same app, same day. Flip a few switches and it gets calmer, clearer and easier to read.</p>
+          <p class="peek-note">Same app, same day. Tap to see it three ways.</p>
         </div>
-        <div class="ease-pair">
-          <figure class="ease-shot">
-            <div class="phone"><img src="screens/v3/a11y-before.webp" alt="Today in the Alyned app as it normally looks: soft pink, script lettering and small capital labels" width="900" height="1948" loading="lazy" decoding="async"></div>
-            <figcaption><strong>Before</strong>How Alyned looks out of the box.</figcaption>
-          </figure>
-          <p class="ease-arrow" aria-hidden="true">→</p>
-          <figure class="ease-shot">
-            <div class="phone"><img src="screens/v3/a11y-after.webp" alt="The same Today screen with accessibility on: bold plain lettering, darker text, stronger outlines, a warm cream background and no floating stars" width="900" height="1948" loading="lazy" decoding="async"></div>
-            <figcaption><strong>After</strong>Calm mode, high contrast, easy read and soft cream pages.</figcaption>
-          </figure>
+        <div class="tabs" role="tablist" aria-label="Three ways Alyned can look">
+          <button class="tab" id="tab-before" type="button" role="tab" aria-selected="true" aria-controls="look-before">Out of the box</button>
+          <button class="tab" id="tab-after" type="button" role="tab" aria-selected="false" aria-controls="look-after" tabindex="-1">Easier to read</button>
+          <button class="tab" id="tab-quiet" type="button" role="tab" aria-selected="false" aria-controls="look-quiet" tabindex="-1">Quiet</button>
         </div>
+        <figure class="look" id="look-before" role="tabpanel" aria-labelledby="tab-before">
+          <div class="phone"><img src="screens/v3/a11y-before.webp" alt="Today in the Alyned app as it normally looks: soft pink, script lettering and small capital labels" width="900" height="1948" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Out of the box</strong>Soft colour, script lettering and a few floating stars.</figcaption>
+        </figure>
+        <figure class="look" id="look-after" role="tabpanel" aria-labelledby="tab-after" hidden>
+          <div class="phone"><img src="screens/v3/a11y-after.webp" alt="The same Today screen with accessibility on: bold plain lettering, darker text, stronger outlines, a warm cream background and no floating stars" width="900" height="1948" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Easier to read</strong>Calm mode, high contrast, easy read and soft cream pages, all switched on.</figcaption>
+        </figure>
+        <figure class="look" id="look-quiet" role="tabpanel" aria-labelledby="tab-quiet" hidden>
+          <div class="phone"><img src="screens/v3/mono-calm.webp" alt="Today in the Mono theme with calm mode on: black, white and grey, with nothing moving" width="900" height="1948" loading="lazy" decoding="async"></div>
+          <figcaption><strong>For the days you need it quiet</strong>Mono strips Alyned back to black, white and grey, and calm mode stops everything moving.</figcaption>
+        </figure>
         <ul class="ease-list">
           <li><strong>Calm mode</strong> No floating stars, sparkles or bouncing.</li>
           <li><strong>High contrast</strong> Stronger text and clearer outlines.</li>
@@ -1140,14 +1215,6 @@
         </ul>
         <p class="showcase-note">It can follow your phone's own settings too. <em>Set it once, in Me → Edit profile → Accessibility.</em></p>
 
-        <div class="quiet">
-          <div class="phone"><img src="screens/v3/mono-calm.webp" alt="Today in the Mono theme with calm mode on: black, white and grey, with nothing moving" width="900" height="1948" loading="lazy" decoding="async"></div>
-          <div class="quiet-words">
-            <p class="eyebrow">Mono + calm mode</p>
-            <h3>For the days you need it quiet</h3>
-            <p>Some days colour is a lot. Mono strips Alyned back to black, white and grey, and calm mode stops everything moving. Just you, your plan and a blank page.</p>
-          </div>
-        </div>
       </section>
 
       <section aria-labelledby="family-title">
@@ -1382,6 +1449,62 @@
       // Listen on the way down (capture), so this still runs for taps inside the theme picker, and
       // a tap on a join link picks up the newest choice before the browser follows it.
       document.addEventListener("click", function () { carry(); setTimeout(carry, 0); }, true);
+    })();
+
+    // Swipe rows: the arrows move one phone along, and fade out at each end.
+    (function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.swipe'), function (box) {
+        var track = box.querySelector('.crew-track');
+        var prev = box.querySelector('.swipe-prev');
+        var next = box.querySelector('.swipe-next');
+        if (!track || !prev || !next) return;
+        function step(direction) {
+          var item = track.querySelector('.crew');
+          var amount = item ? item.getBoundingClientRect().width + 26 : 260;
+          track.scrollBy({ left: direction * amount, behavior: 'smooth' });
+        }
+        function ends() {
+          prev.disabled = track.scrollLeft < 8;
+          next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+        }
+        prev.addEventListener('click', function () { step(-1); });
+        next.addEventListener('click', function () { step(1); });
+        track.addEventListener('scroll', ends, { passive: true });
+        track.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+        });
+        window.addEventListener('resize', ends);
+        box.addEventListener('shown', ends);
+        ends();
+      });
+    })();
+
+    // Tabs: tap one (or use the arrow keys) to swap what's shown underneath.
+    (function () {
+      // Only the ".tabs" rows: the "Put Alyned on your phone" tabs further up have their own script.
+      Array.prototype.forEach.call(document.querySelectorAll('.tabs[role="tablist"]'), function (list) {
+        var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+        function pick(tab, focus) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', String(on));
+            t.tabIndex = on ? 0 : -1;
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) { panel.hidden = !on; if (on) panel.dispatchEvent(new Event('shown')); }
+          });
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { pick(tab, false); });
+          tab.addEventListener('keydown', function (e) {
+            var to = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+            if (to === null) return;
+            e.preventDefault();
+            pick(tabs[(to + tabs.length) % tabs.length], true);
+          });
+        });
+      });
     })();
 
     // Peek inside: the arrows scroll one screen at a time.
