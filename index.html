@@ -677,6 +677,26 @@
     .look { margin: 0 auto; max-width: 250px; text-align: center; }
     .look figcaption { margin-top: 14px; font-size: 15px; color: var(--muted); line-height: 1.5; }
     .look figcaption strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 23px; color: var(--plum); }
+    /* Try the accessibility features on the homepage itself. */
+    .ease-try { max-width: 760px; margin: 26px auto 0; text-align: center; }
+    .ease-try-title { font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--plum); margin: 0 0 12px; }
+    .ease-try-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .ease-btn { font: inherit; font-size: 15px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--plum); background: var(--paper); color: var(--plum); cursor: pointer; }
+    .ease-btn[aria-pressed="true"] { background: var(--plum); color: var(--paper); }
+    .ease-btn[aria-pressed="true"]::before { content: "✓ "; }
+    .ease-btn:focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 3px; }
+    .ease-try-note { font-size: 14px; color: var(--muted); margin: 12px 0 0; min-height: 2.6em; }
+    /* High contrast: quieter greys become full-strength text, outlines become solid. Beats the theme's own colours. */
+    html.high-contrast { --muted: var(--ink) !important; --line: var(--plum) !important; --rose: var(--plum) !important; --rose-deep: var(--plum) !important; }
+    html.high-contrast .phone, html.high-contrast .ease-btn, html.high-contrast .tab { border-width: 2px; }
+    /* Easy read: one plain font everywhere, no italics, a little more room between lines. */
+    html.easy-read { --serif: var(--sans); }
+    html.easy-read body { line-height: 1.75; letter-spacing: .01em; }
+    /* The plain font is wider than the script one, so let the top bar wrap rather than spill. */
+    html.easy-read header { flex-wrap: wrap; row-gap: 8px; }
+    html.easy-read .brand { font-size: 24px; }
+    html.easy-read em, html.easy-read i, html.easy-read .tagline, html.easy-read .say, html.easy-read .signature { font-style: normal; }
+    html.easy-read h1, html.easy-read h2, html.easy-read h3 { font-weight: 600; letter-spacing: 0; }
     .more-templates { max-width: 760px; margin: 18px auto 0; text-align: center; }
     .more-templates summary { display: inline-block; cursor: pointer; min-height: 44px; line-height: 44px; padding: 0 18px; color: var(--rose-deep); font-size: 15px; text-decoration: underline; list-style: none; }
     .more-templates summary::-webkit-details-marker { display: none; }
@@ -836,6 +856,16 @@
           <div class="phone"><img src="screens/v3/mono-night.webp" alt="Today in the Mono Night theme: a pure black background, white words and a soft white glow around the buttons" width="1170" height="2532" loading="lazy" decoding="async"></div>
           <figcaption><strong>Black and white, high contrast</strong>Mono Night is pure black with white words and a soft white shine. Easy on tired eyes and sharp to read.</figcaption>
         </figure>
+        <div class="ease-try" role="group" aria-labelledby="ease-try-title">
+          <p class="ease-try-title" id="ease-try-title">Try it on this page</p>
+          <div class="ease-try-row">
+            <button class="ease-btn" type="button" id="try-colours">🎨 Try another colour</button>
+            <button class="ease-btn" type="button" id="try-calm" aria-pressed="false">Calm mode</button>
+            <button class="ease-btn" type="button" id="try-contrast" aria-pressed="false">High contrast</button>
+            <button class="ease-btn" type="button" id="try-easy" aria-pressed="false">Easy read</button>
+          </div>
+          <p class="ease-try-note" id="ease-try-note" aria-live="polite">Tap one and this whole page changes, so you can feel the difference before you join.</p>
+        </div>
         <ul class="ease-list">
           <li><strong>Calm mode</strong> No floating stars, sparkles or bouncing.</li>
           <li><strong>High contrast</strong> Stronger text and clearer outlines.</li>
@@ -925,7 +955,7 @@
             <figcaption><strong>Lads gym 💪🏾</strong>4 sessions a week, PBs and no skipping leg day.</figcaption>
           </figure>
           <figure class="crew">
-            <div class="phone"><img src="screens/v2/trip-chat.webp" alt="The Lisbon girls' trip club chat: booking flights and sending shares to the savings pot" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <div class="phone"><img src="screens/v2/trip-chat.webp" alt="The Lisbon girls' trip club chat: booking flights and sending shares to the savings pot" width="1170" height="2532" loading="lazy" decoding="async"></div>
             <figcaption><strong>Girls' trip ✈️</strong>Plan it in the chat, save for it in one pot.</figcaption>
           </figure>
           <figure class="crew">
@@ -1154,19 +1184,19 @@
               <figcaption><strong>Your colours, your way</strong>24 themes, from soft blush to Rainbow Halo and black-and-white Mono Night.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/trip-chat.webp" alt="Plan it in the club in the Alyned app: flights, the apartment and who's in." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v2/trip-chat.webp" alt="Plan it in the club in the Alyned app: flights, the apartment and who's in." width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>Plan it in the club</strong>Flights, the apartment and who's in.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/dissertation-chat.webp" alt="Get through it together in the Alyned app: Word counts, library sessions, snacks." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v2/dissertation-chat.webp" alt="Get through it together in the Alyned app: Word counts, library sessions, snacks." width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>Get through it together</strong>Word counts, library sessions, snacks.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/focus.webp" alt="Your focus wheel in the Alyned app: Rate each area, then one small step for the week." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v2/focus.webp" alt="Your focus wheel in the Alyned app: Rate each area, then one small step for the week." width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>Your focus wheel</strong>Rate each area, then one small step for the week.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/goals.webp" alt="Every goal, a ring in the Alyned app: Habits, weekly goals and savings, all filling up." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v2/goals.webp" alt="Every goal, a ring in the Alyned app: Habits, weekly goals and savings, all filling up." width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>Every goal, a ring</strong>Habits, weekly goals and savings, all filling up.</figcaption>
             </figure>
             <figure class="peek-slide">
@@ -1424,6 +1454,14 @@
         try { localStorage.setItem("alyned-home-theme", id); } catch (e) {}
       }
 
+      // The accessibility section's "Try another colour" button steps through the same themes.
+      window.alynedThemes = {
+        ids: Object.keys(themes),
+        name: function (id) { return themes[id].name; },
+        current: function () { return document.documentElement.dataset.theme || "blush"; },
+        apply: apply
+      };
+
       Object.keys(themes).forEach(function (id) {
         var t = themes[id];
         var b = document.createElement("button");
@@ -1450,6 +1488,40 @@
       apply(saved && themes[saved] ? saved : "blush");
     })();
   
+    // Try the accessibility features on this page.
+    (function () {
+      var root = document.documentElement;
+      var note = document.getElementById("ease-try-note");
+      var say = function (text) { if (note) note.textContent = text; };
+      var colours = document.getElementById("try-colours");
+      if (colours && window.alynedThemes) colours.addEventListener("click", function () {
+        var t = window.alynedThemes, i = t.ids.indexOf(t.current());
+        var next = t.ids[(i + 1) % t.ids.length];
+        t.apply(next);
+        say("Now showing " + t.name(next) + ". Tap again for the next of " + t.ids.length + " themes. Your pick comes with you when you join.");
+      });
+      function flip(id, cls, on, off) {
+        var b = document.getElementById(id);
+        if (!b) return;
+        b.addEventListener("click", function () {
+          var now = b.getAttribute("aria-pressed") !== "true";
+          b.setAttribute("aria-pressed", String(now));
+          root.classList.toggle(cls, now);
+          say(now ? on : off);
+        });
+      }
+      flip("try-contrast", "high-contrast", "High contrast is on: stronger words and solid outlines.", "High contrast is off.");
+      flip("try-easy", "easy-read", "Easy read is on: one plain font and no slanted letters.", "Easy read is off.");
+      // Calm mode here is the same switch as the stars button at the top, so the two stay in step.
+      var calm = document.getElementById("try-calm"), stars = document.getElementById("stars-toggle");
+      if (calm && stars) {
+        var sync = function () { calm.setAttribute("aria-pressed", String(stars.getAttribute("aria-pressed") === "false")); };
+        sync();
+        calm.addEventListener("click", function () { stars.click(); sync(); say(calm.getAttribute("aria-pressed") === "true" ? "Calm mode is on: the stars have stopped. It stays on when you join." : "Calm mode is off."); });
+        stars.addEventListener("click", function () { setTimeout(sync, 0); });
+      }
+    })();
+
     // Joining keeps the look you picked here: the theme, and calm mode if you turned the stars off.
     (function () {
       function carry() {
