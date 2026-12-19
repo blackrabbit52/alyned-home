@@ -699,6 +699,13 @@
     .planner-group { font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 3.6vw, 30px); color: var(--plum); text-align: center; margin: 34px 0 20px; }
     .planner-list { list-style: none; padding: 0; margin: 34px auto 0; max-width: 760px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .planner-list li { font-size: 14px; color: var(--plum); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
+    /* Chips that are links: the whole pill is the tap area (44px tall), so the padding moves onto the link. */
+    .planner-list li:has(> a) { padding: 0; }
+    .planner-list li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: var(--plum); text-decoration: none; }
+    .planner-list li a::after { content: "→"; margin-left: 6px; color: var(--rose-deep); font-size: 13px; }
+    .planner-list li a:hover { background: var(--blush); }
+    .planner-list li a:focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 2px; }
+    .planner-hint { margin: 12px 0 0; font-size: 13px; color: var(--plum); }
     .crews { padding-top: 20px; }
     .crew-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 26px; max-width: 760px; margin: 0 auto; }
     .crew { margin: 0; text-align: center; }
@@ -1175,9 +1182,10 @@
         </div>
         <details class="more-templates">
           <summary>See more of the templates</summary>
-        <ul class="planner-list" aria-label="More templates">
-          <li>Work week</li><li>Meeting notes</li><li>Weekly budget</li><li>Direct debits</li><li>Content week</li><li>Content month</li><li>Video planner</li><li>Ideas bank</li><li>Results tracker</li><li>Uni week</li><li>Habit tracker</li><li>Gym week</li><li>Grocery list</li><li>Book review</li><li>Daily planner</li><li>and more</li>
+        <ul class="planner-list" aria-label="More templates. Each one takes you to create a free account">
+          <li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Work week: create a free account to use it">Work week</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Meeting notes: create a free account to use it">Meeting notes</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Weekly budget: create a free account to use it">Weekly budget</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Direct debits: create a free account to use it">Direct debits</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Content week: create a free account to use it">Content week</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Content month: create a free account to use it">Content month</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Video planner: create a free account to use it">Video planner</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Ideas bank: create a free account to use it">Ideas bank</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Results tracker: create a free account to use it">Results tracker</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Uni week: create a free account to use it">Uni week</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Habit tracker: create a free account to use it">Habit tracker</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Gym week: create a free account to use it">Gym week</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Grocery list: create a free account to use it">Grocery list</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Book review: create a free account to use it">Book review</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="Daily planner: create a free account to use it">Daily planner</a></li><li><a href="https://journal.alynedclub.com/sign-in?mode=sign-up" aria-label="And more: create a free account to see them all">and more</a></li>
         </ul>
+          <p class="planner-hint">Tap one to use it. You’ll make your free account first.</p>
         </details>
         <p class="showcase-note">Or make your own template and share it with your club.</p>
       </section>
