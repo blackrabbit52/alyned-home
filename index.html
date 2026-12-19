@@ -649,6 +649,10 @@
       .ease-list { grid-template-columns: 1fr; }
       .quiet { grid-template-columns: 1fr; gap: 22px; text-align: center; } .quiet .phone { width: 230px; margin: 0 auto; } .quiet-words .eyebrow { text-align: center; }
     }
+    .planners { padding-top: 20px; }
+    .planner-group { font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 3.6vw, 30px); color: var(--plum); text-align: center; margin: 34px 0 20px; }
+    .planner-list { list-style: none; padding: 0; margin: 34px auto 0; max-width: 760px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .planner-list li { font-size: 14px; color: var(--plum); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
     .crews { padding-top: 20px; }
     .crew-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 26px; max-width: 760px; margin: 0 auto; }
     .crew { margin: 0; text-align: center; }
@@ -1062,6 +1066,51 @@
           <button class="peek-arrow peek-next" type="button" aria-label="Next screen">›</button>
         </div>
         <p class="peek-swipe" aria-hidden="true">swipe to see more →</p>
+      </section>
+
+      <section class="planners" aria-labelledby="planners-title">
+        <div class="section-head">
+          <p class="eyebrow">Ready-made planners</p>
+          <h2 id="planners-title">Open a page, the planner’s already there</h2>
+          <p class="peek-note">Over 40 templates come with Alyned. Pick one, start typing, and it does the adding up. These are real pages from the app, filled in with made-up details.</p>
+        </div>
+
+        <h3 class="planner-group">For your money</h3>
+        <div class="crew-track" tabindex="0" aria-label="Money planners, scroll sideways on a phone">
+          <figure class="crew">
+            <div class="phone"><img src="screens/v3/plan-salary.webp" alt="A Salary breakdown page in the Alyned app: take-home pay worked out from a yearly salary, then split into rent, bills, food, savings and fun" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Salary breakdown</strong>Type your salary. It estimates your take-home pay, then you split it into pots.</figcaption>
+          </figure>
+          <figure class="crew">
+            <div class="phone"><img src="screens/v3/plan-salary-sums.webp" alt="The foot of the Salary breakdown: planned 1,670 pounds, left over 423.30, and a bar for each pot showing its share of pay" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>What’s left over</strong>See what’s planned, what’s left, and each pot as a share of your pay.</figcaption>
+          </figure>
+          <figure class="crew">
+            <div class="phone"><img src="screens/v3/plan-budget.webp" alt="A Monthly budget page in the Alyned app: money in from salary and tutoring, then money out against a budget" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Monthly budget</strong>Money in, money out, bills ticked off as they’re paid.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="planner-group">For your career</h3>
+        <div class="crew-track" tabindex="0" aria-label="Career planners, scroll sideways on a phone">
+          <figure class="crew">
+            <div class="phone"><img src="screens/v3/plan-workday.webp" alt="A Work day page in the Alyned app: top three for today and the day laid out hour by hour" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Work day</strong>Your top three, the day in hours, and a list for before you log off.</figcaption>
+          </figure>
+          <figure class="crew">
+            <div class="phone"><img src="screens/v3/plan-analyst.webp" alt="A Data analyst day page in the Alyned app: top three, requests and tickets, and queries and dashboards to build" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Data analyst day</strong>Requests, reports to build, and checks to run before you send anything.</figcaption>
+          </figure>
+          <figure class="crew">
+            <div class="phone"><img src="screens/v3/plan-project.webp" alt="A Project planner page in the Alyned app: the goal, who is involved and milestones to tick off" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Project planner</strong>The goal, the people, milestones, key dates and the budget.</figcaption>
+          </figure>
+        </div>
+
+        <ul class="planner-list" aria-label="More templates">
+          <li>Work week</li><li>Meeting notes</li><li>Weekly budget</li><li>Direct debits</li><li>Content week</li><li>Content month</li><li>Video planner</li><li>Ideas bank</li><li>Results tracker</li><li>Uni week</li><li>Habit tracker</li><li>Gym week</li><li>Grocery list</li><li>Book review</li><li>Daily planner</li><li>and more</li>
+        </ul>
+        <p class="showcase-note">Or make your own template and share it with your club.</p>
       </section>
 
       <section class="ease" aria-labelledby="ease-title">
