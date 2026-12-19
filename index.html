@@ -630,8 +630,24 @@
     .feature-wrapped h3 { color: #FFF4EA; }
     .feature-wrapped p { color: #F4E3EC; }
     .feature-wrapped .chips li { background: rgba(255, 255, 255, .08); border-color: rgba(255, 95, 162, .5); color: #FF9CC6; }
+    .ease-pair { display: flex; align-items: flex-start; justify-content: center; gap: 22px; }
+    .ease-shot { margin: 0; text-align: center; flex: 1 1 0; min-width: 0; max-width: 250px; }
+    .ease-shot figcaption, .quiet-words p:not(.eyebrow) { margin-top: 14px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+    .ease-shot figcaption strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 23px; color: var(--plum); }
+    .ease-arrow { font-size: 30px; color: var(--rose-deep); align-self: center; margin-bottom: 90px; flex: none; }
+    .ease-list { list-style: none; padding: 0; margin: 38px auto 0; max-width: 720px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 26px; font-size: 15px; color: var(--ink); }
+    .ease-list li { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; }
+    .ease-list strong { display: block; color: var(--plum); font-weight: 500; }
+    .quiet { display: grid; grid-template-columns: 230px 1fr; gap: 44px; align-items: center; max-width: 720px; margin: 20px auto 0; }
+    .quiet-words h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 4.4vw, 38px); color: var(--plum); line-height: 1.15; margin-top: 8px; }
+    .quiet-words .eyebrow { text-align: left; }
+    @media (max-width: 640px) {
+      .ease-pair { gap: 8px; } .ease-arrow { font-size: 20px; } .ease-shot figcaption { font-size: 13px; }
+      .ease-list { grid-template-columns: 1fr; }
+      .quiet { grid-template-columns: 1fr; gap: 22px; text-align: center; } .quiet .phone { width: 230px; margin: 0 auto; } .quiet-words .eyebrow { text-align: center; }
+    }
     .crews { padding-top: 20px; }
-    .crew-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .crew-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 26px; max-width: 760px; margin: 0 auto; }
     .crew { margin: 0; text-align: center; }
     .crew .phone { transition: transform .3s ease; }
     .crew:hover .phone { transform: translateY(-6px) rotate(-1deg); }
@@ -793,6 +809,14 @@
         </div>
         <div class="crew-track" tabindex="0" aria-label="Example clubs, scroll sideways on a phone">
           <figure class="crew">
+            <div class="phone"><img src="screens/v3/gym-fajr.webp" alt="The Gym and Fajr club in a dark sunrise theme: 5 members, reminders for everyone, and who is showing up this week" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Gym &amp; Fajr 🌅</strong>Up before sunrise, a page a day, then the gym.</figcaption>
+          </figure>
+          <figure class="crew">
+            <div class="phone"><img src="screens/v3/her-strength-top.webp" alt="The Her Strength club in pink: 5 members, brunch and leg day reminders, and who is showing up this week" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Her Strength 🏋🏾‍♀️</strong>Lifting heavy, saving smart and cheering each other on.</figcaption>
+          </figure>
+          <figure class="crew">
             <div class="phone"><img src="screens/v2/lads-gym.webp" alt="A green Lads gym club: 4 sessions a week, who's showing up this week, and a check-in button" width="900" height="1948" loading="lazy" decoding="async"></div>
             <figcaption><strong>Lads gym 💪🏾</strong>4 sessions a week, PBs and no skipping leg day.</figcaption>
           </figure>
@@ -801,8 +825,8 @@
             <figcaption><strong>Girls' trip ✈️</strong>Plan it in the chat, save for it in one pot.</figcaption>
           </figure>
           <figure class="crew">
-            <div class="phone"><img src="screens/v2/bible-study.webp" alt="The Thursday Bible study club: prayer requests and replies" width="900" height="1948" loading="lazy" decoding="async"></div>
-            <figcaption><strong>Bible study 🕊️</strong>Prayer requests, and “Time to pray 🙏” reminders for everyone.</figcaption>
+            <div class="phone"><img src="screens/v3/bible-study.webp" alt="The Bible study club: Thursdays at 7, a study night reminder for everyone, and who is showing up this week" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Bible study 🕊️</strong>A chapter a day, and a study-night reminder for everyone.</figcaption>
           </figure>
           <figure class="crew">
             <div class="phone"><img src="screens/v2/library-reminder.webp" alt="Sam reminds the Dissertation crew: library at 10am, 3rd floor quiet zone" width="900" height="1948" loading="lazy" decoding="async"></div>
@@ -944,17 +968,17 @@
         <div class="section-head">
           <p class="eyebrow"><span class="num">(04)</span>Inside the app</p>
           <h2 id="peek-title">Take a peek</h2>
-          <p class="peek-note">Real screens from the app, the way you'd use it with your friends and family.</p>
+          <p class="peek-note">Real screens from the app, in the order of a day: plan it, check in, capture the moment, build your community, keep on track.</p>
         </div>
         <div class="showcase">
           <div class="laptop">
             <div class="laptop-screen">
-              <img src="screens/v2/laptop-today.webp" alt="Today on a laptop: the side menu, today's entry, and goals to tap and check in, like a glass of water and a book" width="2400" height="1500" loading="lazy" decoding="async">
+              <img src="screens/v3/laptop-today.webp" alt="Today on a laptop: the side menu, this week's focus score of 91, and today's plan on a yellow sticky note" width="2400" height="1500" loading="lazy" decoding="async">
             </div>
             <div class="laptop-base" aria-hidden="true"></div>
           </div>
           <div class="phone phone-float">
-            <img src="screens/v2/today.webp" alt="Today on a phone: tap a goal's icon to check in" width="900" height="1948" loading="lazy" decoding="async">
+            <img src="screens/v3/focus-today.webp" alt="Today on a phone: this week's focus score and today's plan" width="900" height="1948" loading="lazy" decoding="async">
           </div>
         </div>
         <p class="showcase-note">Tap to check in, write your day, cheer your people on. <em>On your phone, iPad or laptop.</em></p>
@@ -968,28 +992,52 @@
           <button class="peek-arrow peek-prev" type="button" aria-label="Previous screen">‹</button>
           <div class="peek-track" id="peek-track" tabindex="0" aria-label="App screenshots, scroll sideways">
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/today.webp" alt="Check in in one tap in the Alyned app: Lift the dumbbell, fill the glass, +1 a book." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Check in in one tap</strong>Lift the dumbbell, fill the glass, +1 a book.</figcaption>
+              <div class="phone"><img src="screens/v3/sticky.webp" alt="Today's plan on a yellow sticky note in the Alyned app, with to-dos ticked off and goals to tap" width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>1. Plan your day</strong>A sticky note for today. Yellow, white or your theme colour.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/house-deposit.webp" alt="Goals with your partner in the Alyned app: Saving for a house together: £12,400 of £20,000." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Goals with your partner</strong>Saving for a house together: £12,400 of £20,000.</figcaption>
+              <div class="phone"><img src="screens/v3/today-goals.webp" alt="Goals at a glance in the Alyned app: a glass of water, gym sessions, books and a house deposit, each one tap to check in" width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>2. Check in in one tap</strong>Fill the glass, lift the dumbbell, +1 a book.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/trip-fund.webp" alt="Save together in the Alyned app: One pot for the trip. Everyone chips in." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Save together</strong>One pot for the trip. Everyone chips in.</figcaption>
+              <div class="phone"><img src="screens/v3/moment.webp" alt="A journal entry in the Alyned app showing the time it was created, a mood, the words and a sunset photo" width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>3. Capture the moment</strong>A photo, a mood and a few words, stamped with the time you wrote it.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="screens/v3/her-strength.webp" alt="A post in the Her Strength club: a new deadlift best, with friends cheering in the comments" width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>4. Build your community</strong>Share the win. Your people cheer you on.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="screens/v3/gym-fajr-posts.webp" alt="A post in the Gym and Fajr club: up before sunrise six days straight, with friends replying" width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Show up for each other</strong>Six days straight, and the group chat noticed.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="screens/v3/money-shares.webp" alt="A shared house deposit goal in the Alyned app showing how much each person is putting in and what they commit each week or month" width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Save together, fairly</strong>See who is putting in what, and what each of you commits.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="screens/v3/focus-today.webp" alt="This week's focus score of 91 in the Alyned app, with each goal's check-ins" width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>5. Keep on track</strong>A focus score for your week, so you know where you stand.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="screens/v3/tomorrow.webp" alt="The Tomorrow tab in a dark blue theme: this week's focus score and four reminders coming up tomorrow" width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Know what’s coming</strong>Tomorrow’s reminders, lined up the night before.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="screens/v3/wrapped-times.webp" alt="Weekly wrapped in the Alyned app: the usual time you sit down to write and how many days you wrote" width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>6. Your week, wrapped</strong>When you wrote, how you felt and what you got done.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="screens/v3/wrapped-songs.webp" alt="Weekly wrapped in the Alyned app: the songs you added to your entries this week" width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Your soundtrack</strong>A song of the day, played back at the end of the week.</figcaption>
+            </figure>
+            <figure class="peek-slide">
+              <div class="phone"><img src="screens/v3/rainbow.webp" alt="Today in the dark Rainbow Halo theme, with a soft rainbow glow around the buttons" width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Your colours, your way</strong>21 themes, from soft blush to Rainbow Halo.</figcaption>
             </figure>
             <figure class="peek-slide">
               <div class="phone"><img src="screens/v2/trip-chat.webp" alt="Plan it in the group chat in the Alyned app: Flights, the apartment and who's in." width="900" height="1948" loading="lazy" decoding="async"></div>
               <figcaption><strong>Plan it in the group chat</strong>Flights, the apartment and who's in.</figcaption>
-            </figure>
-            <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/bible-study.webp" alt="Pray for each other in the Alyned app: Prayer requests, and reminders that reach everyone." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Pray for each other</strong>Prayer requests, and reminders that reach everyone.</figcaption>
-            </figure>
-            <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/lads-chat.webp" alt="PBs and banter in the Alyned app: Cheer the lads on. New font: Roboto." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>PBs and banter</strong>Cheer the lads on. New font: Roboto.</figcaption>
             </figure>
             <figure class="peek-slide">
               <div class="phone"><img src="screens/v2/dissertation-chat.webp" alt="Get through it together in the Alyned app: Word counts, library sessions, snacks." width="900" height="1948" loading="lazy" decoding="async"></div>
@@ -1004,21 +1052,50 @@
               <figcaption><strong>Every goal, a ring</strong>Habits, weekly goals and savings, all filling up.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/themes-fonts.webp" alt="Your colours, your font in the Alyned app: 19 themes, 4 fonts and bigger text if you like." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Your colours, your font</strong>19 themes, 4 fonts and bigger text if you like.</figcaption>
-            </figure>
-            <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/faith-templates.webp" alt="Templates for every faith in the Alyned app: Bible study, Salah, Ramadan, meditation, puja, Shabbat, Nitnem." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Templates for every faith</strong>Bible study, Salah, Ramadan, meditation, puja, Shabbat, Nitnem.</figcaption>
-            </figure>
-            <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/wrapped.webp" alt="Your week, wrapped in the Alyned app: Words, moods, goals and your aura." width="900" height="1948" loading="lazy" decoding="async"></div>
-              <figcaption><strong>Your week, wrapped</strong>Words, moods, goals and your aura.</figcaption>
+              <div class="phone"><img src="screens/v2/faith-templates.webp" alt="Templates for every faith in the Alyned app: Ready-made trackers, whatever you practise." width="900" height="1948" loading="lazy" decoding="async"></div>
+              <figcaption><strong>Templates for every faith</strong>Ready-made trackers, whatever you practise.</figcaption>
             </figure>
           </div>
           <button class="peek-arrow peek-next" type="button" aria-label="Next screen">›</button>
         </div>
         <p class="peek-swipe" aria-hidden="true">swipe to see more →</p>
+      </section>
+
+      <section class="ease" aria-labelledby="ease-title">
+        <div class="section-head">
+          <p class="eyebrow">Accessibility</p>
+          <h2 id="ease-title">Made to be easy on you</h2>
+          <p class="peek-note">Same app, same day. Flip a few switches and it gets calmer, clearer and easier to read.</p>
+        </div>
+        <div class="ease-pair">
+          <figure class="ease-shot">
+            <div class="phone"><img src="screens/v3/a11y-before.webp" alt="Today in the Alyned app as it normally looks: soft pink, script lettering and small capital labels" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Before</strong>How Alyned looks out of the box.</figcaption>
+          </figure>
+          <p class="ease-arrow" aria-hidden="true">→</p>
+          <figure class="ease-shot">
+            <div class="phone"><img src="screens/v3/a11y-after.webp" alt="The same Today screen with accessibility on: bold plain lettering, darker text, stronger outlines, a warm cream background and no floating stars" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>After</strong>Calm mode, high contrast, easy read and soft cream pages.</figcaption>
+          </figure>
+        </div>
+        <ul class="ease-list">
+          <li><strong>Calm mode</strong> No floating stars, sparkles or bouncing.</li>
+          <li><strong>High contrast</strong> Stronger text and clearer outlines.</li>
+          <li><strong>Easy read</strong> A font with every letter easy to tell apart.</li>
+          <li><strong>Soft cream pages</strong> Warm paper instead of bright white.</li>
+          <li><strong>Read aloud</strong> Have an entry or a post read to you.</li>
+          <li><strong>Speak to type</strong> Tap the mic and say it instead.</li>
+        </ul>
+        <p class="showcase-note">It can follow your phone's own settings too. <em>Set it once, in Me → Edit profile → Accessibility.</em></p>
+
+        <div class="quiet">
+          <div class="phone"><img src="screens/v3/mono-calm.webp" alt="Today in the Mono theme with calm mode on: black, white and grey, with nothing moving" width="900" height="1948" loading="lazy" decoding="async"></div>
+          <div class="quiet-words">
+            <p class="eyebrow">Mono + calm mode</p>
+            <h3>For the days you need it quiet</h3>
+            <p>Some days colour is a lot. Mono strips Alyned back to black, white and grey, and calm mode stops everything moving. Just you, your plan and a blank page.</p>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="family-title">
@@ -1236,6 +1313,23 @@
       apply(saved && themes[saved] ? saved : "blush");
     })();
   
+    // Joining keeps the look you picked here: the theme, and calm mode if you turned the stars off.
+    (function () {
+      function carry() {
+        var theme = null, calm = false;
+        try { theme = localStorage.getItem("alyned-home-theme"); calm = localStorage.getItem("alyned-stars") === "off"; } catch (e) {}
+        var links = document.querySelectorAll('a[href^="https://journal.alynedclub.com/sign-in"]');
+        Array.prototype.forEach.call(links, function (a) {
+          var url = new URL(a.href);
+          if (theme && /^[a-z]+$/.test(theme)) url.searchParams.set("theme", theme); else url.searchParams.delete("theme");
+          if (calm) url.searchParams.set("calm", "on"); else url.searchParams.delete("calm");
+          a.href = url.toString();
+        });
+      }
+      carry();
+      document.addEventListener("click", function () { setTimeout(carry, 0); });
+    })();
+
     // Peek inside: the arrows scroll one screen at a time.
     (function () {
       var track = document.getElementById('peek-track');
