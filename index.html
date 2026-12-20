@@ -674,6 +674,23 @@
     .swipe-next { right: -14px; }
     /* Tabs: pick one thing to look at instead of scrolling past all of them. */
     .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 22px; }
+    /* Three ways to use Alyned: for you, for your club, for organisations. */
+    .ways-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1080px; margin: 0 auto; align-items: stretch; }
+    .way { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 28px; color: var(--plum); display: flex; flex-direction: column; }
+    .way-main { background: var(--plum); border-color: var(--plum); color: var(--paper); }
+    .way-for { font-size: 14px; font-weight: 500; color: var(--rose-deep); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .way-main .way-for { color: var(--blush); }
+    .way-soon { font-size: 12px; padding: 3px 9px; border-radius: 8px; background: var(--blush); color: var(--plum); }
+    .way h3 { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.1; margin: 8px 0 8px; }
+    .way > p { font-size: 16px; line-height: 1.5; }
+    .way-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+    .way-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.4; }
+    .way-list svg { flex: none; margin-top: 3px; color: var(--rose-deep); }
+    .way-main .way-list svg { color: var(--blush); }
+    .way-link { margin-top: auto; padding-top: 18px; }
+    .way-link a { color: var(--rose-deep); text-decoration: underline; font-weight: 500; }
+    @media (max-width: 900px) { .ways-grid { grid-template-columns: 1fr; } }
+    html.high-contrast .way { border-width: 2px; }
     /* The picture under the hero, the flower mark, and the "for groups" cards. */
     .brand { display: inline-flex; align-items: center; gap: 8px; }
     .flower { color: var(--rose-deep); flex: none; }
@@ -828,6 +845,35 @@
         <figure class="hero-shot">
           <img src="screens/v4/alyned-devices.webp" width="2400" height="1350" alt="Alyned on a laptop and two phones: a greeting with today's check-ins, quick actions, your clubs, and goals with progress rings." loading="eager" decoding="async">
         </figure>
+      </section>
+
+      <section class="ways" aria-labelledby="ways-title">
+        <div class="section-head">
+          <p class="eyebrow">What Alyned is for</p>
+          <h2 id="ways-title">One space, three ways to use it</h2>
+          <p class="why-lead">It's the same app each time. Start on your own, bring your people in, or host a whole community.</p>
+        </div>
+        <div class="ways-grid">
+          <article class="way">
+            <p class="way-for">For you</p>
+            <h3>Organise your own life</h3>
+            <p>Your goals, routines and plans in one calm place.</p>
+            <ul class="way-list"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>A private journal with prompts</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Planner pages and ready-made templates</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Goals with one-tap check-ins</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Vision boards</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Reminders</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>A weekly look back</span></li></ul>
+          </article>
+          <article class="way way-main">
+            <p class="way-for">For your club</p>
+            <h3>Grow with your people</h3>
+            <p>Friends, run clubs, study groups and faith groups, keeping each other going.</p>
+            <ul class="way-list"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Shared goals everyone checks in on</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>See who is showing up each week</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Journals and pages written together</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Group vision boards</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Reminders that reach everyone</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Posts and encouragement, no followers</span></li></ul>
+          </article>
+          <article class="way">
+            <p class="way-for">For organisations <span class="way-soon">In the works</span></p>
+            <h3>Host your community</h3>
+            <p>For groups with many members. This part is being built with early communities.</p>
+            <ul class="way-list"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>A home for a large group</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Your own templates and challenges</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Participation at a glance, in numbers only</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Members' writing stays private</span></li></ul>
+            <p class="way-link"><a href="mailto:hello@alynedclub.com?subject=Hosting%20our%20community%20on%20Alyned">Tell us about your community</a></p>
+          </article>
+        </div>
       </section>
 
       <section class="groups" aria-labelledby="groups-title">
