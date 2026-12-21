@@ -735,6 +735,12 @@
     .hero h1.hero-big .line, .hero h1.hero-big .mark { white-space: nowrap; display: inline; } /* each short sentence stays on one line */
     .hero h1.hero-big .mark { padding: 0 .14em; background: linear-gradient(transparent 14%, var(--accent, var(--blush)) 14%, var(--accent, var(--blush)) 94%, transparent 94%); border-radius: 0; }
     .hero .tagline { margin-top: 14px; margin-bottom: 10px; }
+    /* 21 Dec, afternoon: the app picture is a fixed light image, so on dark themes it gets a soft
+       frame and rounded corners and reads as a framed screenshot, not a stray light block */
+    .hero-shot img { border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 18px 44px rgba(0,0,0,.18); background: #FAF8F3; }
+    .brand { white-space: nowrap; }
+    @media (max-width: 760px) { .say { display: none; } }
+    .get-tab { min-height: 44px; }
     /* ---- 21 Dec: bold headline, video phone, things that fly in ---- */
     .hero h1.hero-big { font-size: clamp(38px, 6.4vw, 72px); line-height: 1.08; letter-spacing: -.01em; max-width: 980px; margin-left: auto; margin-right: auto; }
     .mark { white-space: nowrap; background: var(--accent, var(--blush)); color: var(--plum); padding: 0 .16em; border-radius: 12px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -971,8 +977,7 @@
         <h1 id="hero-title" class="hero-big fly" data-fly="up"><span class="line">Your life.</span> <span class="line">Your goals.</span> <span class="mark">Your people.</span></h1>
         <p class="tagline fly" data-fly="up">Keep your own goals. Start a club. Check in together.</p>
         <p class="lead fly" data-fly="up">
-          A calm, private space for friends, wellness groups, study groups and teams.
-          Build your community here.
+          A calm space for friends, wellness groups, study groups and teams.
         </p>
         <div class="hero-actions fly" data-fly="up">
           <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a>
@@ -980,11 +985,12 @@
         </div>
         <p class="small-note">Free · no ads · private unless you share · works on any phone, iPad or computer · <a href="#get-title">how to add it to your phone</a></p>
         <div class="hero-ease" role="group" aria-labelledby="hero-ease-title">
-          <p class="hero-ease-title" id="hero-ease-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14m0 0-3 6.5M12 14l3 6.5"/></svg>Comfortable for everyone. Try it here:</p>
+          <p class="hero-ease-title" id="hero-ease-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14m0 0-3 6.5M12 14l3 6.5"/></svg>Make this page work for you</p>
           <div class="hero-ease-row">
             <button class="ease-btn" type="button" data-ease="calm" aria-pressed="false">Calm mode</button>
             <button class="ease-btn" type="button" data-ease="contrast" aria-pressed="false">High contrast</button>
             <button class="ease-btn" type="button" data-ease="easy" aria-pressed="false">Easy read</button>
+            <button class="ease-btn" type="button" id="try-colours">Try another colour</button>
           </div>
           <p class="hero-ease-note" id="hero-ease-note" aria-live="polite"><a href="#ease-title">See every accessibility feature</a></p>
         </div>
@@ -1044,7 +1050,8 @@
             <li>Checks in, and the club sees it</li>
           </ol>
         </div>
-        <p class="cta-row fly" data-fly="up"><span>Start with your own space. Bring your people in when you are ready.</span> <a class="cta cta-small" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a></p>
+        <!-- 21 Dec: one of three repeated Start free rows. Kept, not shown. -->
+        <p class="cta-row" hidden style="display:none"><span>Start with your own space. Bring your people in when you are ready.</span> <a class="cta cta-small" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a></p>
       </section>
 
 
@@ -1071,7 +1078,8 @@
           </div>
         </div>
         <p class="stage-note story-note">Made-up people, real app. <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Pause the videos</button></p>
-        <p class="cta-row fly" data-fly="up"><span>Got a group already?</span> <a class="cta cta-small" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a> <a class="cta-text" href="mailto:hello@alynedclub.com?subject=Hosting%20our%20community%20on%20Alyned">Running a studio or organisation? Talk to us</a></p>
+        <!-- 21 Dec: one of three repeated Start free rows. Kept, not shown. -->
+        <p class="cta-row" hidden style="display:none"><span>Got a group already?</span> <a class="cta cta-small" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a> <a class="cta-text" href="mailto:hello@alynedclub.com?subject=Hosting%20our%20community%20on%20Alyned">Running a studio or organisation? Talk to us</a></p>
       </section>
 
 
@@ -1081,13 +1089,14 @@
           <h2 id="ease-title">Comfortable for everyone</h2>
           <p class="ease-lead">Built in from the start, not hidden away. Switch on what helps you, and Alyned remembers.</p>
         </div>
-        <div class="ease-try" role="group" aria-labelledby="ease-try-title">
+        <!-- 21 Dec: these four buttons now live once, in the panel at the top of the page. Kept here, not shown, so they can come back. -->
+        <div class="ease-try" hidden style="display:none" role="group" aria-labelledby="ease-try-title">
           <p class="ease-try-title" id="ease-try-title">Try it on this page</p>
           <div class="ease-try-row">
-            <button class="ease-btn" type="button" id="try-colours">Try another colour</button>
-            <button class="ease-btn" type="button" id="try-calm" data-ease="calm" aria-pressed="false">Calm mode</button>
-            <button class="ease-btn" type="button" id="try-contrast" data-ease="contrast" aria-pressed="false">High contrast</button>
-            <button class="ease-btn" type="button" id="try-easy" data-ease="easy" aria-pressed="false">Easy read</button>
+            <button class="ease-btn" type="button" id="try-colours-old">Try another colour</button>
+            <button class="ease-btn" type="button" id="try-calm" data-ease-old="calm" aria-pressed="false">Calm mode</button>
+            <button class="ease-btn" type="button" id="try-contrast" data-ease-old="contrast" aria-pressed="false">High contrast</button>
+            <button class="ease-btn" type="button" id="try-easy" data-ease-old="easy" aria-pressed="false">Easy read</button>
           </div>
           <p class="ease-try-note" id="ease-try-note" aria-live="polite">Tap one and this whole page changes, so you can feel the difference before you join.</p>
         </div>
@@ -1168,13 +1177,14 @@
           </div>
         </div>
         <p class="why-care">Studies describe what happened across groups of people. They aren't a promise for any one person, and Alyned isn't a replacement for professional care.</p>
-        <p class="cta-row fly" data-fly="up"><span>Try it with one goal and one friend.</span> <a class="cta cta-small" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a></p>
+        <!-- 21 Dec: one of three repeated Start free rows. Kept, not shown. -->
+        <p class="cta-row" hidden style="display:none"><span>Try it with one goal and one friend.</span> <a class="cta cta-small" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a></p>
       </section>
 
 
       <section class="try" aria-labelledby="try-title">
         <div class="section-head fly" data-fly="up">
-          <p class="eyebrow">Try it here</p>
+          <p class="eyebrow">Hands on</p>
           <h2 id="try-title">Have a go, no account needed</h2>
           <p class="peek-note">This is how Alyned feels. Nothing you do here is saved or sent anywhere.</p>
         </div>
@@ -1908,9 +1918,10 @@
         var t = window.alynedThemes, i = t.ids.indexOf(t.current());
         var next = t.ids[(i + 1) % t.ids.length];
         t.apply(next);
-        say("Now showing " + t.name(next) + ". Tap again for the next of " + t.ids.length + " themes. Your pick comes with you when you join.");
+        tell(colours, "Now showing " + t.name(next) + ". Tap again for the next of " + t.ids.length + " themes.");
       });
-      // The calm, contrast and easy-read buttons appear twice (top of the page and the
+      // The calm, contrast and easy-read buttons can appear more than once (they did until 21 Dec:
+      // top of the page and the
       // accessibility section). Every button with the same data-ease stays in step, the
       // choice is remembered for next visit, and the message shows beside the button pressed.
       var heroNote = document.getElementById("hero-ease-note");
