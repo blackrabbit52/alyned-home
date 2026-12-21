@@ -894,6 +894,13 @@
       .idea-small p { font-size: 14px; }
       .idea-small .mail { padding-left: 12px; padding-right: 12px; font-size: 12px; white-space: normal; text-align: center; }
     }
+    .hero { padding-top: 44px; }
+    .hero-shot { margin: 16px auto 0; max-width: 1000px; }
+    .groups-cta .cta { margin-top: 0; }
+    .groups-cta .cta, .groups-cta .cta-quiet { min-height: 58px; }
+    .hero-shot img { display: block; width: 100%; height: auto; }
+    .hero-shot figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+    @media (max-width: 520px) { .say { display: none; } .brand { font-size: 23px; } .hero { padding-top: 24px; } .hero-shot { margin-top: 28px; } }
     /* Skip link: hidden until a keyboard user tabs to it, then it jumps past the header. */
     .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--plum); color: var(--paper); padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 500; }
     .skip:focus { top: 12px; outline: 3px solid var(--rose-deep); outline-offset: 2px; }
@@ -926,7 +933,7 @@
   <div class="wrap">
     <header>
       <div class="brand-wrap">
-        <a class="brand" href="/"><svg class="flower" width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><path transform="rotate(0 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(72 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(144 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(216 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(288 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/></g><circle cx="50" cy="50" r="6" fill="var(--background, #FAF8F3)"/><circle cx="50" cy="50" r="2.6" fill="currentColor"/></svg><span>Alyned</span></a>
+        <a class="brand" href="/"><svg class="flower" width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><path transform="rotate(0 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(72 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(144 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(216 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(288 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/></g><circle cx="50" cy="50" r="6" fill="var(--background, #FAF8F3)"/><circle cx="50" cy="50" r="2.6" fill="currentColor"/></svg><span>Alyned Club</span></a>
         <span class="say" title="Said like “aligned”">/uh·lynd/<span class="say-like"> · like “aligned”</span></span>
       </div>
       <nav class="nav" aria-label="Account">
@@ -947,7 +954,6 @@
 
     <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
-        <p class="eyebrow fly" data-fly="up">Alyned Club</p>
         <h1 id="hero-title" class="hero-big fly" data-fly="up"><span class="line">Your life.</span> <span class="line">Your goals.</span> <span class="mark">Your people.</span></h1>
         <p class="tagline fly" data-fly="up">Keep your own goals. Start a club. Check in together.</p>
         <p class="lead fly" data-fly="up">
@@ -968,6 +974,10 @@
           </div>
           <p class="hero-ease-note" id="hero-ease-note" aria-live="polite"><a href="#ease-title">See every accessibility feature</a></p>
         </div>
+        <figure class="hero-shot">
+          <img src="screens/v5/alyned-devices-1200.webp" srcset="screens/v5/alyned-devices-1200.webp 1200w, screens/v5/alyned-devices.webp 2400w" sizes="(max-width: 1040px) 100vw, 1000px" alt="Alyned on a laptop and two phones: the Today page with check-ins and clubs, and the Goals page with daily goals to check in on" width="2400" height="1350" fetchpriority="high" decoding="async">
+          <figcaption>The real app, used by friends, clubs and groups in the UK, Canada and the USA.</figcaption>
+        </figure>
         <div class="stage fly" data-fly="zoom" hidden style="display:none">
           <div class="chip chip-a" aria-hidden="true"><span class="chip-dot"></span>Maya checked in</div>
           <div class="chip chip-b" aria-hidden="true">Her Strength · showing up this week</div>
@@ -1301,8 +1311,8 @@
             <p>Plan a trip, save together or keep a shared vision board. Everyone adds to it, and everyone sees the progress.</p>
           </article>
         </div>
-        <!-- These two buttons are kept here but not shown (taken off the page 21 Dec 2026). -->
-        <p class="groups-cta" hidden style="display:none"><a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a> <a class="cta-quiet" href="mailto:hello@alynedclub.com?subject=Hosting%20our%20group%20on%20Alyned">Talk to us about a bigger group</a></p>
+        <!-- Taken off 21 Dec 2026, brought back the same day so groups can ask about hosting. -->
+        <p class="groups-cta"><a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a> <a class="cta-quiet" href="mailto:hello@alynedclub.com?subject=Hosting%20our%20group%20on%20Alyned">Talk to us about a bigger group</a></p>
       </section>
 
 
