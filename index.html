@@ -718,6 +718,17 @@
     .hero .tagline, .say, .peek-swipe, .showcase-note em { font-style: normal; }
     .hero .tagline { font-size: clamp(18px, 2.6vw, 24px); font-weight: 400; }
     .way h3 { font-size: 26px; } .step strong { font-size: 20px; } .fits-title { font-size: 19px; font-weight: 500; }
+    /* 21 Dec, morning: buttons in sentence case like the app (no spaced-out capitals), and the
+       "Your people." highlight sits inside its own line so it never covers the "g" of "goals" above. */
+    .cta, .cta-quiet, .nav-link, .nav-quiet, .idea a.mail, .idea a.insta, .feedback-card a.mail, .feedback-card a.insta, .stick .cta {
+      text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 500;
+    }
+    .nav-link, .nav-quiet { font-size: 15px; }
+    .feedback-card a.mail, .feedback-card a.insta, .idea a.mail, .idea a.insta { white-space: nowrap; }
+    .hero h1.hero-big { line-height: 1.16; }
+    .hero h1.hero-big .line, .hero h1.hero-big .mark { white-space: nowrap; display: inline; } /* each short sentence stays on one line */
+    .hero h1.hero-big .mark { padding: 0 .14em; background: linear-gradient(transparent 14%, var(--accent, var(--blush)) 14%, var(--accent, var(--blush)) 94%, transparent 94%); border-radius: 0; }
+    .hero .tagline { margin-top: 14px; margin-bottom: 10px; }
     /* ---- 21 Dec: bold headline, video phone, things that fly in ---- */
     .hero h1.hero-big { font-size: clamp(38px, 6.4vw, 72px); line-height: 1.08; letter-spacing: -.01em; max-width: 980px; margin-left: auto; margin-right: auto; }
     .mark { white-space: nowrap; background: var(--accent, var(--blush)); color: var(--plum); padding: 0 .16em; border-radius: 12px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -916,7 +927,7 @@
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <p class="eyebrow fly" data-fly="up">Alyned Club</p>
-        <h1 id="hero-title" class="hero-big fly" data-fly="up">Your life. Your goals. <span class="mark">Your people.</span></h1>
+        <h1 id="hero-title" class="hero-big fly" data-fly="up"><span class="line">Your life.</span> <span class="line">Your goals.</span> <span class="mark">Your people.</span></h1>
         <p class="tagline fly" data-fly="up">One connected space for personal growth and shared progress.</p>
         <p class="lead fly" data-fly="up">
           Plan your own days, then bring your people in. Host a club, share goals,
@@ -969,7 +980,7 @@
             <p class="way-link"><a href="mailto:hello@alynedclub.com?subject=Hosting%20our%20community%20on%20Alyned">Tell us about your community</a></p>
           </article>
         </div>
-        <div class="fits fly" data-fly="up">
+        <div class="fits fly" data-fly="up" hidden style="display:none">
           <p class="fits-title">How it fits together: one member of a Pilates studio</p>
           <ol class="fits-steps">
             <li>Plans her own week</li>
@@ -2456,8 +2467,8 @@
     }
     var stick = document.getElementById("stick"), shut = false;
     if (stick && "IntersectionObserver" in window) {
-      var seen = {}; var places = [document.querySelector(".hero-actions"), document.querySelector(".closing")];
-      var bar = new IntersectionObserver(function (items) { items.forEach(function (it) { seen[places.indexOf(it.target)] = it.isIntersecting; }); var on = !shut && !seen[0] && !seen[1] && scrollY > 200; stick.classList.toggle("show", on); document.body.classList.toggle("has-stick", on); });
+      var seen = {}; var places = [document.querySelector(".hero-actions"), document.querySelector(".closing")].concat([].slice.call(document.querySelectorAll(".cta-row")));
+      var bar = new IntersectionObserver(function (items) { items.forEach(function (it) { seen[places.indexOf(it.target)] = it.isIntersecting; }); var on = !shut && !places.some(function (el, i) { return seen[i]; }) && scrollY > 200; stick.classList.toggle("show", on); document.body.classList.toggle("has-stick", on); });
       places.forEach(function (el) { if (el) bar.observe(el); });
       document.getElementById("stick-close").addEventListener("click", function () { shut = true; stick.classList.remove("show"); document.body.classList.remove("has-stick"); });
     }
