@@ -1708,7 +1708,9 @@
     (function () {
       function carry() {
         var theme = null, calm = false;
-        try { theme = localStorage.getItem("alyned-home-theme"); calm = localStorage.getItem("alyned-stars") === "off"; } catch (e) {}
+        // Only a colour the visitor chose themselves is carried over. A colour left behind by an older
+        // version of this page (when pink was the starting look) is not, so the app opens in Sage.
+        try { theme = localStorage.getItem("alyned-home-theme-picked") === "yes" ? localStorage.getItem("alyned-home-theme") : null; calm = localStorage.getItem("alyned-stars") === "off"; } catch (e) {}
         var links = document.querySelectorAll('a[href^="https://journal.alynedclub.com/sign-in"]');
         Array.prototype.forEach.call(links, function (a) {
           var url = new URL(a.href);
