@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alyned Club · clubs, shared goals and journals for your community</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Alyned">
   <meta name="description" content="Alyned Club is a free, calm space to host a club with your friends or community: share goals, check in together and keep journals side by side.">
@@ -61,7 +61,8 @@
       --ink: #283027;
       --muted: #5E6C58;
       --line: #E4E2D8;
-      --serif: "Cormorant Garamond", Georgia, serif;
+      --logo: "Cormorant Garamond", Georgia, serif; /* the Alyned wordmark only */
+      --serif: "Jost", system-ui, -apple-system, sans-serif; /* headings are sans serif on this page (21 Dec) */
       --sans: "Jost", system-ui, -apple-system, sans-serif;
       --accent: #F8E1E6; /* baby pink, beside the sage and dark green */
       --accent-deep: #EBC3CC;
@@ -99,7 +100,7 @@
 
     header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
     .brand-wrap { display: flex; align-items: baseline; gap: 12px; }
-    .brand { font-family: var(--serif); font-size: 28px; color: var(--plum); text-decoration: none; letter-spacing: .02em; }
+    .brand { font-family: var(--logo); font-size: 28px; color: var(--plum); text-decoration: none; letter-spacing: .02em; }
     .say { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--muted); white-space: nowrap; }
     .nav-link {
       font-weight: 500; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none;
@@ -676,6 +677,11 @@
     .swipe-next { right: -14px; }
     /* Tabs: pick one thing to look at instead of scrolling past all of them. */
     .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 22px; }
+    /* Two small boxes, side by side, at the foot of the page. */
+    .idea-small { padding: 22px; border-radius: 20px; text-align: left; }
+    .idea-small h2 { font-size: 24px; line-height: 1.15; margin-bottom: 6px; }
+    .idea-small p { font-size: 15px; line-height: 1.5; }
+    .idea-small .idea-actions { justify-content: flex-start; margin-top: 12px; }
     /* Three ways to use Alyned: for you, for your club, for organisations. */
     .ways-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1080px; margin: 0 auto; align-items: stretch; }
     .way:first-child { border-top: 4px solid var(--accent-deep, var(--blush-deep)); }
@@ -694,6 +700,72 @@
     .way-link { margin-top: auto; padding-top: 18px; }
     .way-link a { color: var(--rose-deep); text-decoration: underline; font-weight: 500; }
     @media (max-width: 900px) { .ways-grid { grid-template-columns: 1fr; } }
+    .cta-row { max-width: 1080px; margin: 28px auto 0; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: center; text-align: center; font-size: 17px; color: var(--plum); }
+    .cta.cta-small { margin-top: 0; padding: 12px 22px; min-height: 44px; display: inline-flex; align-items: center; }
+    .cta-text { color: var(--rose-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; padding: 10px 4px; }
+    .small-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    /* phones: a slim bar that keeps "Start free" within reach once the top has scrolled away */
+    .stick { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: none; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(44,66,52,.10); }
+    .stick span { font-size: 14px; color: var(--plum); line-height: 1.3; }
+    .stick .cta { margin-top: 0; padding: 12px 18px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+    .stick button { font: inherit; width: 44px; height: 44px; flex: none; background: none; border: 0; color: var(--plum); font-size: 22px; cursor: pointer; border-radius: 10px; }
+    .stick button:focus-visible { outline: 3px solid var(--plum); }
+    @media (max-width: 760px) { .stick.show { display: flex; } body.has-stick { padding-bottom: 76px; } }
+    /* sans-serif headings: a touch smaller and tighter than the old serif ones, and upright rather than faux-italic */
+    h1, h2, h3, .fits-title, .step strong { letter-spacing: -.015em; }
+    .section-head h2 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.15; }
+    .hero h1.hero-big { font-weight: 500; }
+    .hero .tagline, .say, .peek-swipe, .showcase-note em { font-style: normal; }
+    .hero .tagline { font-size: clamp(18px, 2.6vw, 24px); font-weight: 400; }
+    .way h3 { font-size: 26px; } .step strong { font-size: 20px; } .fits-title { font-size: 19px; font-weight: 500; }
+    /* ---- 21 Dec: bold headline, video phone, things that fly in ---- */
+    .hero h1.hero-big { font-size: clamp(38px, 6.4vw, 72px); line-height: 1.08; letter-spacing: -.01em; max-width: 980px; margin-left: auto; margin-right: auto; }
+    .mark { white-space: nowrap; background: var(--accent, var(--blush)); color: var(--plum); padding: 0 .16em; border-radius: 12px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .stage { position: relative; max-width: 900px; margin: 44px auto 0; perspective: 1400px; display: flex; justify-content: center; }
+    .phone { width: min(300px, 68vw); aspect-ratio: 540 / 1168; background: #1f1f1f; border-radius: 40px; padding: 9px; box-shadow: 0 34px 70px rgba(44,66,52,.24); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
+    .phone video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 32px; background: #FAF8F3; }
+    .chip { position: absolute; z-index: 2; background: var(--paper); color: var(--plum); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 14px; font-weight: 500; box-shadow: 0 14px 30px rgba(44,66,52,.14); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .chip-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rose-deep); }
+    .chip-a { left: 0; top: 16%; } .chip-b { right: 0; top: 40%; background: var(--plum); color: var(--paper); border-color: var(--plum); } .chip-c { left: 2%; bottom: 14%; background: var(--accent, var(--blush)); }
+    html.js-motion .chip { animation: bob 6s ease-in-out infinite; } html.js-motion .chip-b { animation-delay: -2s; } html.js-motion .chip-c { animation-delay: -4s; }
+    html.js-motion.videos-paused .chip { animation-play-state: paused; }
+    @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+    @media (max-width: 720px) { .chip { display: none; } }
+    .stage-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
+    .motion-toggle { font: inherit; color: var(--plum); background: none; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-height: 44px; margin-left: 8px; cursor: pointer; }
+    .motion-toggle:focus-visible, .step:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+    /* fly in: only hidden once the script has said motion is welcome, so nothing is lost without it */
+    html.js-motion .fly { opacity: 0; transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+    html.js-motion .fly[data-fly="up"] { transform: translateY(36px); }
+    html.js-motion .fly[data-fly="left"] { transform: translateX(-60px) rotate(-2deg); }
+    html.js-motion .fly[data-fly="right"] { transform: translateX(60px) rotate(2deg); }
+    html.js-motion .fly[data-fly="zoom"] { transform: scale(.82); }
+    html.js-motion .fly.in { opacity: 1; transform: none; }
+    html.js-motion .way.tilt.in { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out, box-shadow .25s, opacity .7s; }
+    html.js-motion .way.tilt.in:hover { box-shadow: 0 24px 50px rgba(44,66,52,.16); }
+    .fits { max-width: 1080px; margin: 22px auto 0; background: var(--accent, var(--blush)); border-radius: 26px; padding: 22px 26px; color: var(--plum); text-align: left; }
+    .fits-title { font-family: var(--serif); font-size: 22px; margin-bottom: 12px; }
+    .fits-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; counter-reset: fit; }
+    .fits-steps li { counter-increment: fit; background: var(--paper); border-radius: 999px; padding: 8px 14px 8px 10px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .fits-steps li::before { content: counter(fit); width: 22px; height: 22px; border-radius: 50%; background: var(--plum); color: var(--paper); font-size: 12px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+    .story { padding-left: 20px; padding-right: 20px; }
+    main { overflow-x: clip; } /* cards fly in from the sides without making the page scroll sideways */
+    .story-grid { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1fr minmax(240px, 320px); gap: 40px; align-items: center; }
+    .story-steps { display: grid; gap: 12px; }
+    .step { font: inherit; text-align: left; display: flex; gap: 14px; align-items: flex-start; background: var(--paper); color: var(--plum); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; cursor: pointer; min-height: 44px; transition: transform .2s, background .2s; }
+    .step strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.15; }
+    .step-sub { display: block; font-size: 15px; margin-top: 2px; }
+    .step-n { flex: none; width: 30px; height: 30px; border-radius: 10px; background: var(--accent, var(--blush)); color: var(--plum); display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; margin-top: 2px; }
+    .step.on { background: var(--plum); color: var(--paper); border-color: var(--plum); }
+    .step { position: relative; overflow: hidden; }
+    .step-bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--accent-deep, var(--blush-deep)); }
+    .step:not(.on) .step-bar { width: 0 !important; }
+    html.js-motion .step.on { transform: translateX(8px); }
+    .story-phone { perspective: 1400px; display: flex; justify-content: center; }
+    @media (max-width: 760px) { .story-grid { grid-template-columns: 1fr; gap: 26px; } .story-phone { order: -1; } html.js-motion .step.on { transform: none; } }
+    html.high-contrast .step, html.high-contrast .chip { border-width: 2px; border-color: var(--plum); }
+    @media (prefers-reduced-motion: reduce) { .phone { transform: none !important; transition: none; } }
+
     html.high-contrast .way { border-width: 2px; }
     /* The picture under the hero, the flower mark, and the "for groups" cards. */
     .brand { display: inline-flex; align-items: center; gap: 8px; }
@@ -802,6 +874,14 @@
       .crew-track::-webkit-scrollbar { display: none; }
       .crew { flex: 0 0 62%; scroll-snap-align: center; }
     }
+      /* On a phone the two small boxes stay side by side instead of becoming a swipe row. */
+    @media (max-width: 782px) {
+      .idea-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; overflow: visible; margin: 40px 0 0; padding: 0; }
+      .idea-small { padding: 16px; min-width: 0; }
+      .idea-small h2 { font-size: 19px; }
+      .idea-small p { font-size: 14px; }
+      .idea-small .mail { padding-left: 12px; padding-right: 12px; font-size: 12px; white-space: normal; text-align: center; }
+    }
   </style>
   <script>
     // Hide the stars before the page paints if someone turned them off last time.
@@ -829,87 +909,109 @@
           </div>
         </div>
         <a class="nav-quiet" href="https://journal.alynedclub.com/sign-in">Sign in</a>
-        <a class="nav-link nav-solid" href="https://journal.alynedclub.com/sign-in?mode=sign-up"><span class="hide-small">Create an account</span><span class="show-small">Join</span></a>
+        <a class="nav-link nav-solid" href="https://journal.alynedclub.com/sign-in?mode=sign-up"><span class="hide-small">Start free</span><span class="show-small">Start</span></a>
       </nav>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <p class="eyebrow">Clubs, shared goals and journals</p>
-        <h1 id="hero-title">Alyned</h1>
-        <p class="tagline">grow together, in one easy space</p>
-        <div class="rule"><svg class="flower" width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><path transform="rotate(0 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(72 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(144 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(216 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(288 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/></g><circle cx="50" cy="50" r="6" fill="var(--background, #FAF8F3)"/><circle cx="50" cy="50" r="2.6" fill="currentColor"/></svg></div>
-        <p class="lead">
-          A digital space for you and your community. Host a club with your friends,
-          share goals and journals, check in together and cheer each other on.
+        <p class="eyebrow fly" data-fly="up">Alyned Club</p>
+        <h1 id="hero-title" class="hero-big fly" data-fly="up">Your life. Your goals. <span class="mark">Your people.</span></h1>
+        <p class="tagline fly" data-fly="up">One connected space for personal growth and shared progress.</p>
+        <p class="lead fly" data-fly="up">
+          Plan your own days, then bring your people in. Host a club, share goals,
+          check in together. Build your community here.
         </p>
-        <div class="hero-actions">
-          <a class="cta" href="#get-title">Get the app</a>
-          <a class="cta-quiet" href="#try-title">Try it here first</a>
+        <div class="hero-actions fly" data-fly="up">
+          <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a>
+          <a class="cta-quiet" href="#story-title">See it move</a>
         </div>
-        <p class="small-note">Free · works on any phone, iPad or computer</p>
-        <figure class="hero-shot">
-          <img src="screens/v4/alyned-devices.webp" width="2400" height="1350" alt="Alyned on a laptop and two phones: a greeting with today's check-ins, quick actions, your clubs, and goals with progress rings." loading="eager" decoding="async">
-        </figure>
+        <p class="small-note">Free · private unless you share · works on any phone, iPad or computer · <a href="#get-title">how to add it to your phone</a></p>
+        <div class="stage fly" data-fly="zoom">
+          <div class="chip chip-a" aria-hidden="true"><span class="chip-dot"></span>Maya checked in</div>
+          <div class="chip chip-b" aria-hidden="true">Her Strength · showing up this week</div>
+          <div class="phone tilt">
+            <video class="clip" muted playsinline loop preload="none" poster="video/checkin.webp" width="540" height="1168"
+              aria-label="A short recording of Alyned on a phone: the Today page, then a tap on Check in for a daily goal.">
+              <source src="video/checkin.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="chip chip-c" aria-hidden="true">Dissertation crew · 500 words a day</div>
+        </div>
+        <p class="stage-note">Made-up people, real app. <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Pause the videos</button></p>
       </section>
+
 
       <section class="ways" aria-labelledby="ways-title">
         <div class="section-head">
-          <p class="eyebrow">What Alyned is for</p>
-          <h2 id="ways-title">One space, three ways to use it</h2>
-          <p class="why-lead">It's the same app each time. Start on your own, bring your people in, or host a whole community.</p>
+          <p class="eyebrow">Three spaces, joined up</p>
+          <h2 id="ways-title">Organise your life, together</h2>
+          <p class="why-lead">You don't leave your own space to take part in a community, and a club isn't cut off from its members' everyday goals.</p>
         </div>
         <div class="ways-grid">
-          <article class="way">
-            <p class="way-for">For you</p>
-            <h3>Organise your own life</h3>
-            <p>Your goals, routines and plans in one calm place.</p>
-            <ul class="way-list"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>A private journal with prompts</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Planner pages and ready-made templates</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Goals with one-tap check-ins</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Vision boards</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Reminders</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>A weekly look back</span></li></ul>
+          <article class="way tilt fly" data-fly="left">
+            <p class="way-for">Your personal world</p>
+            <h3>Your life</h3>
+            <p>Plan, journal, organise and set goals.</p>
+            <ul class="way-list"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A journal that stays private unless you share it</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Planners and templates for your week</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Vision boards and goals you check in on</span></li></ul>
           </article>
-          <article class="way way-main">
-            <p class="way-for">For your club</p>
-            <h3>Grow with your people</h3>
-            <p>Friends, run clubs, study groups and faith groups, keeping each other going.</p>
-            <ul class="way-list"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Shared goals everyone checks in on</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>See who is showing up each week</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Journals and pages written together</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Group vision boards</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Reminders that reach everyone</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Posts and encouragement, no followers</span></li></ul>
+          <article class="way way-main tilt fly" data-fly="up">
+            <p class="way-for">Your shared world</p>
+            <h3>Your people</h3>
+            <p>Create clubs, share goals and grow together.</p>
+            <ul class="way-list"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Clubs for friends, studios, study and faith groups</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Shared goals with check-ins everyone can see</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Group vision boards, posts and reminders</span></li></ul>
           </article>
-          <article class="way">
-            <p class="way-for">For organisations <span class="way-soon">In the works</span></p>
-            <h3>Host your community</h3>
-            <p>For groups with many members. This part is being built with early communities.</p>
-            <ul class="way-list"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>A home for a large group</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Your own templates and challenges</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Participation at a glance, in numbers only</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg><span>Members' writing stays private</span></li></ul>
+          <article class="way tilt fly" data-fly="right">
+            <p class="way-for">Your organisation <span class="way-soon">In the works</span></p>
+            <h3>Your community</h3>
+            <p>Manage members, activities, resources and participation.</p>
+            <ul class="way-list"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>See whether your community is active</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Never see inside a member's private journal</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Being built with early communities</span></li></ul>
             <p class="way-link"><a href="mailto:hello@alynedclub.com?subject=Hosting%20our%20community%20on%20Alyned">Tell us about your community</a></p>
           </article>
         </div>
+        <div class="fits fly" data-fly="up">
+          <p class="fits-title">How it fits together: one member of a Pilates studio</p>
+          <ol class="fits-steps">
+            <li>Plans her own week</li>
+            <li>Keeps a private wellness journal</li>
+            <li>Joins her studio's club</li>
+            <li>Adds to a shared 30-day movement goal</li>
+            <li>Puts pictures on the club's vision board</li>
+            <li>Checks in, and the club sees it</li>
+          </ol>
+        </div>
+        <p class="cta-row fly" data-fly="up"><span>Start with your own space. Bring your people in when you are ready.</span> <a class="cta cta-small" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a></p>
       </section>
 
-      <section class="groups" aria-labelledby="groups-title">
+
+      <section class="story" aria-labelledby="story-title">
         <div class="section-head">
-          <p class="eyebrow">For groups</p>
-          <h2 id="groups-title">Be a support for your group</h2>
-          <p class="why-lead">Create an account, start a club and invite your people. Somewhere calm to stay in touch and encourage each other between meet-ups, away from social media.</p>
+          <p class="eyebrow">See it move</p>
+          <h2 id="story-title">Build your community here</h2>
+          <p class="why-lead">Six small things people do on Alyned. It plays through by itself, or tap one to jump to it.</p>
         </div>
-        <div class="groups-grid">
-          <article class="group-card">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
-            <h3>Wellness and fitness groups</h3>
-            <p>Run clubs, gyms and wellbeing circles. Set a shared goal, check in with one tap, and see who is showing up each week.</p>
-          </article>
-          <article class="group-card">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10.3 5.2 7.8 4.6 4 4.800V18c3.8-.2 6.3.4 8 1.700M12 6.500c1.7-1.3 4.2-1.9 8-1.700V18c-3.8-.2-6.3.4-8 1.700M12 6.500v13.2"/></svg>
-            <h3>Faith and study groups</h3>
-            <p>Reading plans, reflection journals and reminders for when you meet. Use your own templates and your own words.</p>
-          </article>
-          <article class="group-card">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20v-1.500A4.5 4.5 0 0 1 7.5 14h3a4.5 4.5 0 0 1 4.5 4.500V20M16 4.300a3.5 3.5 0 0 1 0 6.900M17.5 14.200A4.5 4.5 0 0 1 21 18.500V20"/><circle cx="9" cy="7.8" r="3.5"/></svg>
-            <h3>Teams, friends and families</h3>
-            <p>Plan a trip, save together or keep a shared vision board. Everyone adds to it, and everyone sees the progress.</p>
-          </article>
+        <div class="story-grid">
+          <div class="story-steps" role="group" aria-label="Choose a recording to watch">
+            <button type="button" class="step on" aria-pressed="true" data-clip="checkin"><span class="step-bar" aria-hidden="true"></span><span class="step-n" aria-hidden="true">1</span><span><strong>Check in</strong><span class="step-sub">One tap says you showed up today.</span></span></button>
+            <button type="button" class="step" aria-pressed="false" data-clip="write"><span class="step-bar" aria-hidden="true"></span><span class="step-n" aria-hidden="true">2</span><span><strong>Write it down</strong><span class="step-sub">A mood, a few lines, yours unless you share.</span></span></button>
+            <button type="button" class="step" aria-pressed="false" data-clip="club"><span class="step-bar" aria-hidden="true"></span><span class="step-n" aria-hidden="true">3</span><span><strong>Meet in your club</strong><span class="step-sub">Shared goals, who showed up, and posts.</span></span></button>
+            <button type="button" class="step" aria-pressed="false" data-clip="goals"><span class="step-bar" aria-hidden="true"></span><span class="step-n" aria-hidden="true">4</span><span><strong>See every goal</strong><span class="step-sub">Daily, weekly and savings goals in one list.</span></span></button>
+            <button type="button" class="step" aria-pressed="false" data-clip="plan"><span class="step-bar" aria-hidden="true"></span><span class="step-n" aria-hidden="true">5</span><span><strong>Plan your week</strong><span class="step-sub">Planners for meals, gym, uni, money and more.</span></span></button>
+            <button type="button" class="step" aria-pressed="false" data-clip="board"><span class="step-bar" aria-hidden="true"></span><span class="step-n" aria-hidden="true">6</span><span><strong>Share a vision</strong><span class="step-sub">Pin the vision. Add your own photo when it comes true.</span></span></button>
+          </div>
+          <div class="story-phone">
+            <div class="phone tilt">
+              <video class="clip" id="story-clip" muted playsinline preload="none" poster="video/checkin.webp" width="540" height="1168"
+                aria-label="A short recording of Alyned on a phone showing the step you chose." src="video/checkin.mp4"></video>
+            </div>
+          </div>
         </div>
-        <p class="groups-cta"><a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create an account</a> <a class="cta-quiet" href="mailto:hello@alynedclub.com?subject=Hosting%20our%20group%20on%20Alyned">Talk to us about a bigger group</a></p>
+        <p class="cta-row fly" data-fly="up"><span>Got a group already?</span> <a class="cta cta-small" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a> <a class="cta-text" href="mailto:hello@alynedclub.com?subject=Hosting%20our%20community%20on%20Alyned">Running a studio or organisation? Talk to us</a></p>
       </section>
+
 
       <section class="why" aria-labelledby="why-title">
-        <div class="section-head">
+        <div class="section-head fly" data-fly="up">
           <p class="eyebrow">What the research says</p>
           <h2 id="why-title">Why doing it together works</h2>
           <p class="why-lead">Three things you do in an Alyned club, and what studies have found about each. Tap one.</p>
@@ -947,201 +1049,13 @@
           </div>
         </div>
         <p class="why-care">Studies describe what happened across groups of people. They aren't a promise for any one person, and Alyned isn't a replacement for professional care.</p>
+        <p class="cta-row fly" data-fly="up"><span>Try it with one goal and one friend.</span> <a class="cta cta-small" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a></p>
       </section>
 
-      <section class="get" aria-labelledby="get-title">
-        <div class="section-head">
-          <p class="eyebrow"><span class="num">(01)</span>Get the app</p>
-          <h2 id="get-title">Put Alyned on your phone</h2>
-          <p class="peek-note">It installs straight from your browser in a few taps, opens in its own window like any other app, and that's how your reminders reach you.</p>
-        </div>
-        <div class="get-card">
-          <div class="get-tabs" role="tablist" aria-label="Your device">
-            <button class="get-tab" role="tab" type="button" id="tab-ios" aria-controls="panel-ios" data-device="ios">iPhone &amp; iPad</button>
-            <button class="get-tab" role="tab" type="button" id="tab-android" aria-controls="panel-android" data-device="android">Android</button>
-            <button class="get-tab" role="tab" type="button" id="tab-laptop" aria-controls="panel-laptop" data-device="laptop">Laptop</button>
-          </div>
-          <div class="get-body">
-            <img class="get-icon" src="apple-touch-icon.png" alt="" width="84" height="84">
-            <div class="get-panels">
-              <div class="get-panel" role="tabpanel" id="panel-ios" aria-labelledby="tab-ios">
-                <ol class="get-steps">
-                  <li><span>1</span>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in <strong>Safari</strong></li>
-                  <li><span>2</span>Tap the <strong>Share</strong> button <span class="glyph" aria-hidden="true">□↑</span></li>
-                  <li><span>3</span>Choose <strong>Add to Home Screen</strong>, then <strong>Add</strong></li>
-                </ol>
-              </div>
-              <div class="get-panel" role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden>
-                <ol class="get-steps">
-                  <li><span>1</span>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in <strong>Chrome</strong></li>
-                  <li><span>2</span>Tap the menu <span class="glyph" aria-hidden="true">⋮</span></li>
-                  <li><span>3</span>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong></li>
-                </ol>
-                <p class="get-soon">✦ Coming to Google Play soon</p>
-              </div>
-              <div class="get-panel" role="tabpanel" id="panel-laptop" aria-labelledby="tab-laptop" hidden>
-                <ol class="get-steps">
-                  <li><span>1</span>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in <strong>Chrome</strong> or <strong>Edge</strong></li>
-                  <li><span>2</span>Click the install icon at the end of the address bar</li>
-                  <li><span>3</span>Click <strong>Install</strong>, and Alyned joins your other apps</li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="ease" aria-labelledby="ease-title">
-        <div class="section-head">
-          <p class="eyebrow">Accessibility</p>
-          <h2 id="ease-title">Comfortable for everyone</h2>
-          <p class="peek-note">Same app, same day. Tap to see it four ways.</p>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Four ways Alyned can look">
-          <button class="tab" id="tab-before" type="button" role="tab" aria-selected="true" aria-controls="look-before">Out of the box</button>
-          <button class="tab" id="tab-after" type="button" role="tab" aria-selected="false" aria-controls="look-after" tabindex="-1">Easier to read</button>
-          <button class="tab" id="tab-quiet" type="button" role="tab" aria-selected="false" aria-controls="look-quiet" tabindex="-1">Quiet</button>
-          <button class="tab" id="tab-night" type="button" role="tab" aria-selected="false" aria-controls="look-night" tabindex="-1">Black and white</button>
-        </div>
-        <figure class="look" id="look-before" role="tabpanel" aria-labelledby="tab-before">
-          <div class="phone"><img src="screens/v3/a11y-before.webp" alt="Today in the Alyned app as it normally looks: soft pink, script lettering and small capital labels" width="1170" height="2532" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Out of the box</strong>Soft colour, script lettering and a few floating stars.</figcaption>
-        </figure>
-        <figure class="look" id="look-after" role="tabpanel" aria-labelledby="tab-after" hidden>
-          <div class="phone"><img src="screens/v3/a11y-after.webp" alt="The same Today screen with accessibility on: bold plain lettering, darker text, stronger outlines, a warm cream background and no floating stars" width="1170" height="2532" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Easier to read</strong>Calm mode, high contrast, easy read and soft cream pages, all switched on.</figcaption>
-        </figure>
-        <figure class="look" id="look-quiet" role="tabpanel" aria-labelledby="tab-quiet" hidden>
-          <div class="phone"><img src="screens/v3/mono-calm.webp" alt="Today in the Mono theme with calm mode on: black, white and grey, with nothing moving" width="1170" height="2532" loading="lazy" decoding="async"></div>
-          <figcaption><strong>For the days you need it quiet</strong>Mono strips Alyned back to black, white and grey, and calm mode stops everything moving.</figcaption>
-        </figure>
-        <figure class="look" id="look-night" role="tabpanel" aria-labelledby="tab-night" hidden>
-          <div class="phone"><img src="screens/v3/mono-night.webp" alt="Today in the Mono Night theme: a pure black background, white words and a soft white glow around the buttons" width="1170" height="2532" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Black and white, high contrast</strong>Mono Night is pure black with white words and a soft white shine. Easy on tired eyes and sharp to read.</figcaption>
-        </figure>
-        <div class="ease-try" role="group" aria-labelledby="ease-try-title">
-          <p class="ease-try-title" id="ease-try-title">Try it on this page</p>
-          <div class="ease-try-row">
-            <button class="ease-btn" type="button" id="try-colours">🎨 Try another colour</button>
-            <button class="ease-btn" type="button" id="try-calm" aria-pressed="false">Calm mode</button>
-            <button class="ease-btn" type="button" id="try-contrast" aria-pressed="false">High contrast</button>
-            <button class="ease-btn" type="button" id="try-easy" aria-pressed="false">Easy read</button>
-          </div>
-          <p class="ease-try-note" id="ease-try-note" aria-live="polite">Tap one and this whole page changes, so you can feel the difference before you join.</p>
-        </div>
-        <ul class="ease-list">
-          <li><strong>Calm mode</strong> No floating stars, sparkles or bouncing.</li>
-          <li><strong>High contrast</strong> Stronger text and clearer outlines.</li>
-          <li><strong>Easy read</strong> A font with every letter easy to tell apart.</li>
-          <li><strong>Soft cream pages</strong> Warm paper instead of bright white.</li>
-          <li><strong>Read aloud</strong> Have an entry or a post read to you.</li>
-          <li><strong>Speak to type</strong> Tap the mic and say it instead.</li>
-        </ul>
-        <p class="showcase-note">It can follow your phone's own settings too. <em>Set it once, in Me → Edit profile → Accessibility.</em></p>
-
-      </section>
-
-      <section aria-labelledby="what-title">
-        <div class="section-head">
-          <p class="eyebrow"><span class="num">(02)</span>What's inside</p>
-          <h2 id="what-title">Better with your people</h2>
-        </div>
-        <div class="stars-two">
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">❀</div>
-            <h3>Clubs</h3>
-            <p>A little home for your group: your run club, study group, gym buddies, book club, family or the girls. Check in with your community in one tap, and see who's showing up each week. Share goals, post updates, plan a trip and set reminders for everyone.</p>
-            <ul class="chips"><li>one-tap check-ins</li><li>who's showing up</li><li>group goals</li><li>club Wrapped</li></ul>
-          </article>
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">♡</div>
-            <h3>Shared goals</h3>
-            <p>Read 12 books, save for Lisbon, gym three times a week. Set it together, check in each day, and watch everyone's ring fill up. One tap says “I did it”.</p>
-            <ul class="chips"><li>habits &amp; streaks</li><li>savings goals</li><li>“remind us”</li><li>celebrate when it's done</li></ul>
-          </article>
-          <article class="feature feature-wrapped">
-            <div class="feature-icon" aria-hidden="true">✦</div>
-            <h3>Your week, wrapped</h3>
-            <p>Every week, a little story of your words, moods, check-ins and your aura, like your favourite music app's Wrapped. Play it with your club and see who showed up most.</p>
-            <ul class="chips"><li>weekly &amp; monthly</li><li>club Wrapped</li><li>share as a picture</li></ul>
-          </article>
-        </div>
-        <div class="cards" id="cards" tabindex="0" aria-label="More of what's inside Alyned. On a phone, swipe sideways for more.">
-          <article class="card">
-            <div class="icon" aria-hidden="true">❦</div>
-            <h3>A private journal</h3>
-            <p>Write about your day, choose a mood and list three things you're grateful for. Only you can ever read it.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">✺</div>
-            <h3>Your focus wheel</h3>
-            <p>Rate each part of life each month, pick one small step for the week, and tap off your habits.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">▦</div>
-            <h3>Planners &amp; templates</h3>
-            <p>Daily planners, budgets, grocery lists, book club notes and a maintenance calendar. Or design your own.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">✎</div>
-            <h3>Journals written together</h3>
-            <p>A private notebook for you and the people you invite: your best friend, your sister, your study group.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">✧</div>
-            <h3>Vision boards</h3>
-            <p>Pin what you're dreaming of. When it happens, add your own photo beside the dream.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">❋</div>
-            <h3>A digital support system</h3>
-            <p>More than a journal: a calm wellness space where you and your people look out for each other. Soon, a home for communities too. <a class="card-link" href="mailto:hello@alynedclub.com?subject=Hosting%20our%20community%20on%20Alyned%20%E2%9C%A6">Tell us about yours</a></p>
-          </article>
-        </div>
-        <div class="card-dots" id="card-dots" aria-hidden="true"></div>
-      </section>
-
-      <section class="crews" aria-labelledby="crews-title">
-        <div class="section-head">
-          <p class="eyebrow">Clubs</p>
-          <h2 id="crews-title">A club for every crew</h2>
-          <p class="peek-note">Each club has its own colours, goals, group chat and reminders that reach everyone.</p>
-        </div>
-        <div class="swipe">
-        <button class="swipe-arrow swipe-prev" type="button" aria-label="Previous">‹</button>
-        <div class="crew-track" tabindex="0" aria-label="Example clubs, scroll sideways for more">
-          <figure class="crew">
-            <div class="phone"><img src="screens/v3/gym-fajr.webp" alt="The Gym and Fajr club in a dark blue theme: 5 members, reminders for everyone, and who is showing up this week" width="1170" height="2532" loading="lazy" decoding="async"></div>
-            <figcaption><strong>Gym &amp; Fajr 🌅</strong>Up before sunrise, a page a day, then the gym.</figcaption>
-          </figure>
-          <figure class="crew">
-            <div class="phone"><img src="screens/v3/her-strength-top.webp" alt="The Her Strength club in pink: 5 members, brunch and leg day reminders, and who is showing up this week" width="1170" height="2532" loading="lazy" decoding="async"></div>
-            <figcaption><strong>Her Strength 🏋🏾‍♀️</strong>Lifting heavy, saving smart and cheering each other on.</figcaption>
-          </figure>
-          <figure class="crew">
-            <div class="phone"><img src="screens/v2/lads-gym.webp" alt="A green Lads gym club: 4 sessions a week, who's showing up this week, and a check-in button" width="900" height="1948" loading="lazy" decoding="async"></div>
-            <figcaption><strong>Lads gym 💪🏾</strong>4 sessions a week, PBs and no skipping leg day.</figcaption>
-          </figure>
-          <figure class="crew">
-            <div class="phone"><img src="screens/v2/trip-chat.webp" alt="The Lisbon girls' trip club chat: booking flights and sending shares to the savings pot" width="1170" height="2532" loading="lazy" decoding="async"></div>
-            <figcaption><strong>Girls' trip ✈️</strong>Plan it in the chat, save for it in one pot.</figcaption>
-          </figure>
-          <figure class="crew">
-            <div class="phone"><img src="screens/v3/bible-study.webp" alt="The Bible study club: Thursdays at 7, a study night reminder for everyone, and who is showing up this week" width="1170" height="2532" loading="lazy" decoding="async"></div>
-            <figcaption><strong>Bible study 🕊️</strong>A chapter a day, and a study-night reminder for everyone.</figcaption>
-          </figure>
-          <figure class="crew">
-            <div class="phone"><img src="screens/v3/dissertation.webp" alt="The Dissertation crew club in green: a library reminder for everyone at 10am, and who is showing up this week" width="1170" height="2532" loading="lazy" decoding="async"></div>
-            <figcaption><strong>Dissertation crew 🎓</strong>“Library 10am 📚” and 500 words a day.</figcaption>
-          </figure>
-        </div>
-        <button class="swipe-arrow swipe-next" type="button" aria-label="Next">›</button>
-        </div>
-      </section>
 
       <section class="try" aria-labelledby="try-title">
-        <div class="section-head">
-          <p class="eyebrow"><span class="num">(03)</span>Try it here</p>
+        <div class="section-head fly" data-fly="up">
+          <p class="eyebrow">Try it here</p>
           <h2 id="try-title">Have a go, no account needed</h2>
           <p class="peek-note">This is how Alyned feels. Nothing you do here is saved or sent anywhere.</p>
         </div>
@@ -1259,7 +1173,7 @@
               <h3 id="keep-title">Love how that feels? Keep it.</h3>
               <p id="keep-text">Create a free account to save your focus wheel, see how it changes each month, and invite a friend to your first shared goal.</p>
               <div class="hero-actions keep-actions">
-                <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create my account ✦</a>
+                <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a>
                 <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
               </div>
               <p class="small-note">Free, private, and no ads. It takes a minute.</p>
@@ -1268,9 +1182,138 @@
         </div>
       </section>
 
-      <section aria-labelledby="peek-title">
-        <div class="section-head">
-          <p class="eyebrow"><span class="num">(04)</span>Inside the app</p>
+
+      <section class="groups" aria-labelledby="groups-title">
+        <div class="section-head fly" data-fly="up">
+          <p class="eyebrow">For groups</p>
+          <h2 id="groups-title">Be a support for your group</h2>
+          <p class="why-lead">Create an account, start a club and invite your people. Somewhere calm to stay in touch and encourage each other between meet-ups, away from social media.</p>
+        </div>
+        <div class="groups-grid">
+          <article class="group-card">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
+            <h3>Wellness and fitness groups</h3>
+            <p>Run clubs, gyms and wellbeing circles. Set a shared goal, check in with one tap, and see who is showing up each week.</p>
+          </article>
+          <article class="group-card">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10.3 5.2 7.8 4.6 4 4.800V18c3.8-.2 6.3.4 8 1.700M12 6.500c1.7-1.3 4.2-1.9 8-1.700V18c-3.8-.2-6.3.4-8 1.700M12 6.500v13.2"/></svg>
+            <h3>Faith and study groups</h3>
+            <p>Reading plans, reflection journals and reminders for when you meet. Use your own templates and your own words.</p>
+          </article>
+          <article class="group-card">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20v-1.500A4.5 4.5 0 0 1 7.5 14h3a4.5 4.5 0 0 1 4.5 4.500V20M16 4.300a3.5 3.5 0 0 1 0 6.900M17.5 14.200A4.5 4.5 0 0 1 21 18.500V20"/><circle cx="9" cy="7.8" r="3.5"/></svg>
+            <h3>Teams, friends and families</h3>
+            <p>Plan a trip, save together or keep a shared vision board. Everyone adds to it, and everyone sees the progress.</p>
+          </article>
+        </div>
+        <!-- These two buttons are kept here but not shown (taken off the page 21 Dec 2026). -->
+        <p class="groups-cta" hidden style="display:none"><a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a> <a class="cta-quiet" href="mailto:hello@alynedclub.com?subject=Hosting%20our%20group%20on%20Alyned">Talk to us about a bigger group</a></p>
+      </section>
+
+
+      <section aria-labelledby="what-title" hidden style="display:none">
+        <div class="section-head fly" data-fly="up">
+          <p class="eyebrow">What's inside</p>
+          <h2 id="what-title">Better with your people</h2>
+        </div>
+        <div class="stars-two">
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">❀</div>
+            <h3>Clubs</h3>
+            <p>A little home for your group: your run club, study group, gym buddies, book club, family or the girls. Check in with your community in one tap, and see who's showing up each week. Share goals, post updates, plan a trip and set reminders for everyone.</p>
+            <ul class="chips"><li>one-tap check-ins</li><li>who's showing up</li><li>group goals</li><li>club Wrapped</li></ul>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">♡</div>
+            <h3>Shared goals</h3>
+            <p>Read 12 books, save for Lisbon, gym three times a week. Set it together, check in each day, and watch everyone's ring fill up. One tap says “I did it”.</p>
+            <ul class="chips"><li>habits &amp; streaks</li><li>savings goals</li><li>“remind us”</li><li>celebrate when it's done</li></ul>
+          </article>
+          <article class="feature feature-wrapped">
+            <div class="feature-icon" aria-hidden="true">✦</div>
+            <h3>Your week, wrapped</h3>
+            <p>Every week, a little story of your words, moods, check-ins and your aura, like your favourite music app's Wrapped. Play it with your club and see who showed up most.</p>
+            <ul class="chips"><li>weekly &amp; monthly</li><li>club Wrapped</li><li>share as a picture</li></ul>
+          </article>
+        </div>
+        <div class="cards" id="cards" tabindex="0" aria-label="More of what's inside Alyned. On a phone, swipe sideways for more.">
+          <article class="card">
+            <div class="icon" aria-hidden="true">❦</div>
+            <h3>A private journal</h3>
+            <p>Write about your day, choose a mood and list three things you're grateful for. Only you can ever read it.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">✺</div>
+            <h3>Your focus wheel</h3>
+            <p>Rate each part of life each month, pick one small step for the week, and tap off your habits.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">▦</div>
+            <h3>Planners &amp; templates</h3>
+            <p>Daily planners, budgets, grocery lists, book club notes and a maintenance calendar. Or design your own.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">✎</div>
+            <h3>Journals written together</h3>
+            <p>A private notebook for you and the people you invite: your best friend, your sister, your study group.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">✧</div>
+            <h3>Vision boards</h3>
+            <p>Pin what you're dreaming of. When it happens, add your own photo beside the dream.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">❋</div>
+            <h3>A digital support system</h3>
+            <p>More than a journal: a calm wellness space where you and your people look out for each other. Soon, a home for communities too. <a class="card-link" href="mailto:hello@alynedclub.com?subject=Hosting%20our%20community%20on%20Alyned%20%E2%9C%A6">Tell us about yours</a></p>
+          </article>
+        </div>
+        <div class="card-dots" id="card-dots" aria-hidden="true"></div>
+      </section>
+
+
+      <section class="crews" aria-labelledby="crews-title" hidden style="display:none">
+        <div class="section-head fly" data-fly="up">
+          <p class="eyebrow">Clubs</p>
+          <h2 id="crews-title">A club for every crew</h2>
+          <p class="peek-note">Each club has its own colours, goals, group chat and reminders that reach everyone.</p>
+        </div>
+        <div class="swipe">
+        <button class="swipe-arrow swipe-prev" type="button" aria-label="Previous">‹</button>
+        <div class="crew-track" tabindex="0" aria-label="Example clubs, scroll sideways for more">
+          <figure class="crew">
+            <div class="phone"><img src="screens/v5/gym-fajr.webp" alt="The Gym and Fajr club in a dark blue theme: 5 members, reminders for everyone, and who is showing up this week" width="1170" height="2532" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Gym &amp; Fajr 🌅</strong>Up before sunrise, a page a day, then the gym.</figcaption>
+          </figure>
+          <figure class="crew">
+            <div class="phone"><img src="screens/v5/her-strength-top.webp" alt="The Her Strength club in pink: 5 members, brunch and leg day reminders, and who is showing up this week" width="1170" height="2532" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Her Strength 🏋🏾‍♀️</strong>Lifting heavy, saving smart and cheering each other on.</figcaption>
+          </figure>
+          <figure class="crew">
+            <div class="phone"><img src="screens/v2/lads-gym.webp" alt="A green Lads gym club: 4 sessions a week, who's showing up this week, and a check-in button" width="900" height="1948" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Lads gym 💪🏾</strong>4 sessions a week, PBs and no skipping leg day.</figcaption>
+          </figure>
+          <figure class="crew">
+            <div class="phone"><img src="screens/v5/v2-trip-chat.webp" alt="The Lisbon girls' trip club chat: booking flights and sending shares to the savings pot" width="1170" height="2532" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Girls' trip ✈️</strong>Plan it in the chat, save for it in one pot.</figcaption>
+          </figure>
+          <figure class="crew">
+            <div class="phone"><img src="screens/v5/bible-study.webp" alt="The Bible study club: Thursdays at 7, a study night reminder for everyone, and who is showing up this week" width="1170" height="2532" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Bible study 🕊️</strong>A chapter a day, and a study-night reminder for everyone.</figcaption>
+          </figure>
+          <figure class="crew">
+            <div class="phone"><img src="screens/v5/dissertation.webp" alt="The Dissertation crew club in green: a library reminder for everyone at 10am, and who is showing up this week" width="1170" height="2532" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Dissertation crew 🎓</strong>“Library 10am 📚” and 500 words a day.</figcaption>
+          </figure>
+        </div>
+        <button class="swipe-arrow swipe-next" type="button" aria-label="Next">›</button>
+        </div>
+      </section>
+
+
+      <section aria-labelledby="peek-title" hidden style="display:none">
+        <div class="section-head fly" data-fly="up">
+          <p class="eyebrow">Inside the app</p>
           <h2 id="peek-title">Take a peek</h2>
           <p class="peek-note">Real screens from the app, in the order of a day: plan it, check in, capture the moment, build your community, keep on track.</p>
         </div>
@@ -1282,12 +1325,12 @@
         <div class="showcase">
           <div class="laptop">
             <div class="laptop-screen">
-              <img src="screens/v3/laptop-today.webp" alt="Today on a laptop: the side menu, this week's focus score of 91, and three square sticky notes side by side, the plan for today and two notes" width="2880" height="1800" loading="lazy" decoding="async">
+              <img src="screens/v5/laptop-today.webp" alt="Today on a laptop: the side menu, this week's focus score of 91, and three square sticky notes side by side, the plan for today and two notes" width="2880" height="1800" loading="lazy" decoding="async">
             </div>
             <div class="laptop-base" aria-hidden="true"></div>
           </div>
           <div class="phone phone-float">
-            <img src="screens/v3/focus-today.webp" alt="Today on a phone: this week's focus score and today's plan" width="1170" height="2532" loading="lazy" decoding="async">
+            <img src="screens/v5/focus-today.webp" alt="Today on a phone: this week's focus score and today's plan" width="1170" height="2532" loading="lazy" decoding="async">
           </div>
         </div>
         <p class="showcase-note">Tap to check in, write your day, cheer your people on. <em>On your phone, iPad or laptop.</em></p>
@@ -1308,31 +1351,31 @@
               <figcaption><strong>1. Plan your day</strong>A sticky note for today, and more beside it for anything on your mind.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v3/today-goals.webp" alt="Goals at a glance in the Alyned app: a glass of water, gym sessions, books and a house deposit, each one tap to check in" width="1170" height="2532" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v5/today-goals.webp" alt="Goals at a glance in the Alyned app: a glass of water, gym sessions, books and a house deposit, each one tap to check in" width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>2. Check in in one tap</strong>Fill the glass, lift the dumbbell, +1 a book.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v3/moment.webp" alt="A journal entry in the Alyned app showing the time it was created, a mood, the words and a sunset photo" width="1170" height="2532" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v5/moment.webp" alt="A journal entry in the Alyned app showing the time it was created, a mood, the words and a sunset photo" width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>3. Capture the moment</strong>A photo, a mood and a few words, stamped with the time you wrote it.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v3/her-strength.webp" alt="A post in the Her Strength club: a new deadlift best, with friends cheering in the comments" width="1170" height="2532" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v5/her-strength.webp" alt="A post in the Her Strength club: a new deadlift best, with friends cheering in the comments" width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>4. Build your community</strong>Share the win. Your people cheer you on.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v3/gym-fajr-posts.webp" alt="A post in the Gym and Fajr club: up before sunrise six days straight, with friends replying" width="1170" height="2532" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v5/gym-fajr-posts.webp" alt="A post in the Gym and Fajr club: up before sunrise six days straight, with friends replying" width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>Show up for each other</strong>Six days straight, and the group chat noticed.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v3/money-shares.webp" alt="A shared house deposit goal in the Alyned app showing how much each person is putting in and what they commit each week or month" width="1170" height="2532" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v5/money-shares.webp" alt="A shared house deposit goal in the Alyned app showing how much each person is putting in and what they commit each week or month" width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>Save together, fairly</strong>See who is putting in what, and what each of you commits.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v3/focus-today.webp" alt="This week's focus score of 91 in the Alyned app, with each goal's check-ins" width="1170" height="2532" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v5/focus-today.webp" alt="This week's focus score of 91 in the Alyned app, with each goal's check-ins" width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>5. Keep on track</strong>A focus score for your week, so you know where you stand.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v3/tomorrow.webp" alt="The Tomorrow tab in a dark blue theme: this week's focus score and four reminders coming up tomorrow" width="1170" height="2532" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v5/tomorrow.webp" alt="The Tomorrow tab in a dark blue theme: this week's focus score and four reminders coming up tomorrow" width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>Know what’s coming</strong>Tomorrow’s reminders, lined up the night before.</figcaption>
             </figure>
             <figure class="peek-slide">
@@ -1348,23 +1391,23 @@
               <figcaption><strong>Your soundtrack</strong>A song of the day, played back at the end of the week.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v3/rainbow.webp" alt="Today in the dark Rainbow Halo theme, with a soft rainbow glow around the buttons" width="1170" height="2532" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v5/rainbow.webp" alt="Today in the dark Rainbow Halo theme, with a soft rainbow glow around the buttons" width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>Your colours, your way</strong>24 themes, from soft blush to Rainbow Halo and black-and-white Mono Night.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/trip-chat.webp" alt="Plan it in the club in the Alyned app: flights, the apartment and who's in." width="1170" height="2532" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v5/v2-trip-chat.webp" alt="Plan it in the club in the Alyned app: flights, the apartment and who's in." width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>Plan it in the club</strong>Flights, the apartment and who's in.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/dissertation-chat.webp" alt="Get through it together in the Alyned app: Word counts, library sessions, snacks." width="1170" height="2532" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v5/v2-dissertation-chat.webp" alt="Get through it together in the Alyned app: Word counts, library sessions, snacks." width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>Get through it together</strong>Word counts, library sessions, snacks.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/focus.webp" alt="Your focus wheel in the Alyned app: Rate each area, then one small step for the week." width="1170" height="2532" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v5/v2-focus.webp" alt="Your focus wheel in the Alyned app: Rate each area, then one small step for the week." width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>Your focus wheel</strong>Rate each area, then one small step for the week.</figcaption>
             </figure>
             <figure class="peek-slide">
-              <div class="phone"><img src="screens/v2/goals.webp" alt="Every goal, a ring in the Alyned app: Habits, weekly goals and savings, all filling up." width="1170" height="2532" loading="lazy" decoding="async"></div>
+              <div class="phone"><img src="screens/v5/v2-goals.webp" alt="Every goal, a ring in the Alyned app: Habits, weekly goals and savings, all filling up." width="1170" height="2532" loading="lazy" decoding="async"></div>
               <figcaption><strong>Every goal, a ring</strong>Habits, weekly goals and savings, all filling up.</figcaption>
             </figure>
             <figure class="peek-slide">
@@ -1377,8 +1420,9 @@
         <p class="peek-swipe" aria-hidden="true">swipe to see more →</p>
       </section>
 
+
       <section class="planners" aria-labelledby="planners-title">
-        <div class="section-head">
+        <div class="section-head fly" data-fly="up">
           <p class="eyebrow">Ready-made planners</p>
           <h2 id="planners-title">Open a page, the planner’s already there</h2>
           <p class="peek-note">Over 40 templates come with Alyned. Pick one, start typing, and it does the adding up. These are real pages from the app, filled in with made-up details.</p>
@@ -1435,6 +1479,58 @@
       </section>
 
 
+      <section class="ease" aria-labelledby="ease-title">
+        <div class="section-head fly" data-fly="up">
+          <p class="eyebrow">Accessibility</p>
+          <h2 id="ease-title">Comfortable for everyone</h2>
+          <p class="peek-note">Same app, same day. Tap to see it four ways.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Four ways Alyned can look">
+          <button class="tab" id="tab-before" type="button" role="tab" aria-selected="true" aria-controls="look-before">Out of the box</button>
+          <button class="tab" id="tab-after" type="button" role="tab" aria-selected="false" aria-controls="look-after" tabindex="-1">Easier to read</button>
+          <button class="tab" id="tab-quiet" type="button" role="tab" aria-selected="false" aria-controls="look-quiet" tabindex="-1">Quiet</button>
+          <button class="tab" id="tab-night" type="button" role="tab" aria-selected="false" aria-controls="look-night" tabindex="-1">Black and white</button>
+        </div>
+        <figure class="look" id="look-before" role="tabpanel" aria-labelledby="tab-before">
+          <div class="phone"><img src="screens/v5/a11y-before.webp" alt="Today in the Alyned app as it normally looks: soft pink, script lettering and small capital labels" width="1170" height="2532" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Out of the box</strong>Soft colour, script lettering and a few floating stars.</figcaption>
+        </figure>
+        <figure class="look" id="look-after" role="tabpanel" aria-labelledby="tab-after" hidden>
+          <div class="phone"><img src="screens/v5/a11y-after.webp" alt="The same Today screen with accessibility on: bold plain lettering, darker text, stronger outlines, a warm cream background and no floating stars" width="1170" height="2532" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Easier to read</strong>Calm mode, high contrast, easy read and soft cream pages, all switched on.</figcaption>
+        </figure>
+        <figure class="look" id="look-quiet" role="tabpanel" aria-labelledby="tab-quiet" hidden>
+          <div class="phone"><img src="screens/v5/mono-calm.webp" alt="Today in the Mono theme with calm mode on: black, white and grey, with nothing moving" width="1170" height="2532" loading="lazy" decoding="async"></div>
+          <figcaption><strong>For the days you need it quiet</strong>Mono strips Alyned back to black, white and grey, and calm mode stops everything moving.</figcaption>
+        </figure>
+        <figure class="look" id="look-night" role="tabpanel" aria-labelledby="tab-night" hidden>
+          <div class="phone"><img src="screens/v5/mono-night.webp" alt="Today in the Mono Night theme: a pure black background, white words and a soft white glow around the buttons" width="1170" height="2532" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Black and white, high contrast</strong>Mono Night is pure black with white words and a soft white shine. Easy on tired eyes and sharp to read.</figcaption>
+        </figure>
+        <div class="ease-try" role="group" aria-labelledby="ease-try-title">
+          <p class="ease-try-title" id="ease-try-title">Try it on this page</p>
+          <div class="ease-try-row">
+            <button class="ease-btn" type="button" id="try-colours">🎨 Try another colour</button>
+            <button class="ease-btn" type="button" id="try-calm" aria-pressed="false">Calm mode</button>
+            <button class="ease-btn" type="button" id="try-contrast" aria-pressed="false">High contrast</button>
+            <button class="ease-btn" type="button" id="try-easy" aria-pressed="false">Easy read</button>
+          </div>
+          <p class="ease-try-note" id="ease-try-note" aria-live="polite">Tap one and this whole page changes, so you can feel the difference before you join.</p>
+        </div>
+        <ul class="ease-list">
+          <li><strong>Calm mode</strong> No floating stars, sparkles or bouncing.</li>
+          <li><strong>High contrast</strong> Stronger text and clearer outlines.</li>
+          <li><strong>Easy read</strong> A font with every letter easy to tell apart.</li>
+          <li><strong>Soft cream pages</strong> Warm paper instead of bright white.</li>
+          <li><strong>Read aloud</strong> Have an entry or a post read to you.</li>
+          <li><strong>Speak to type</strong> Tap the mic and say it instead.</li>
+        </ul>
+        <p class="showcase-note">It can follow your phone's own settings too. <em>Set it once, in Me → Edit profile → Accessibility.</em></p>
+
+      </section>
+
+
+
       <section aria-labelledby="family-title">
         <div class="family">
           <p class="eyebrow">Made for your people</p>
@@ -1446,8 +1542,9 @@
         </div>
       </section>
 
-      <section aria-labelledby="who-title">
-        <div class="section-head">
+
+      <section aria-labelledby="who-title" hidden style="display:none">
+        <div class="section-head fly" data-fly="up">
           <p class="eyebrow">Who can use Alyned?</p>
           <h2 id="who-title">Anyone growing alongside someone</h2>
         </div>
@@ -1468,11 +1565,55 @@
         <p class="small-note" style="text-align:center;margin-top:22px">If you want to grow and you'd love someone cheering you on, Alyned is for you.</p>
       </section>
 
+
+      <section class="get" aria-labelledby="get-title">
+        <div class="section-head fly" data-fly="up">
+          <p class="eyebrow">Get the app</p>
+          <h2 id="get-title">Put Alyned on your phone</h2>
+          <p class="peek-note">It installs straight from your browser in a few taps, opens in its own window like any other app, and that's how your reminders reach you.</p>
+        </div>
+        <div class="get-card">
+          <div class="get-tabs" role="tablist" aria-label="Your device">
+            <button class="get-tab" role="tab" type="button" id="tab-ios" aria-controls="panel-ios" data-device="ios">iPhone &amp; iPad</button>
+            <button class="get-tab" role="tab" type="button" id="tab-android" aria-controls="panel-android" data-device="android">Android</button>
+            <button class="get-tab" role="tab" type="button" id="tab-laptop" aria-controls="panel-laptop" data-device="laptop">Laptop</button>
+          </div>
+          <div class="get-body">
+            <img class="get-icon" src="apple-touch-icon.png" alt="" width="84" height="84">
+            <div class="get-panels">
+              <div class="get-panel" role="tabpanel" id="panel-ios" aria-labelledby="tab-ios">
+                <ol class="get-steps">
+                  <li><span>1</span>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in <strong>Safari</strong></li>
+                  <li><span>2</span>Tap the <strong>Share</strong> button <span class="glyph" aria-hidden="true">□↑</span></li>
+                  <li><span>3</span>Choose <strong>Add to Home Screen</strong>, then <strong>Add</strong></li>
+                </ol>
+              </div>
+              <div class="get-panel" role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden>
+                <ol class="get-steps">
+                  <li><span>1</span>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in <strong>Chrome</strong></li>
+                  <li><span>2</span>Tap the menu <span class="glyph" aria-hidden="true">⋮</span></li>
+                  <li><span>3</span>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong></li>
+                </ol>
+                <p class="get-soon">✦ Coming to Google Play soon</p>
+              </div>
+              <div class="get-panel" role="tabpanel" id="panel-laptop" aria-labelledby="tab-laptop" hidden>
+                <ol class="get-steps">
+                  <li><span>1</span>Open <a href="https://journal.alynedclub.com">journal.alynedclub.com</a> in <strong>Chrome</strong> or <strong>Edge</strong></li>
+                  <li><span>2</span>Click the install icon at the end of the address bar</li>
+                  <li><span>3</span>Click <strong>Install</strong>, and Alyned joins your other apps</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
       <section class="closing" aria-labelledby="closing-title">
         <div class="rule">✦</div>
         <h2 id="closing-title">Your little space is waiting.</h2>
         <div class="hero-actions">
-          <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Create an account ✦</a>
+          <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a>
           <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
         </div>
         <div class="idea-pair">
@@ -1490,15 +1631,24 @@
               <a class="insta" href="https://www.linkedin.com/company/alyned/" target="_blank" rel="noopener">Follow on LinkedIn</a>
             </div>
           </div>
-          <div class="idea">
-            <h2>Got an idea, a problem, or some love to share?</h2>
-            <p>A feature you want to see, something not working, or just a kind word. Every message gets read.</p>
+          <div class="idea idea-small">
+            <h2>Something not working?</h2>
+            <p>Tell us what happened and we'll look into it.</p>
             <div class="idea-actions">
-              <a class="mail" href="mailto:hello@alynedclub.com?subject=Hello%20Alyned%20%E2%9C%A6">Send us a message ✦</a>
+              <a class="mail" href="mailto:hello@alynedclub.com?subject=Something%20isn%27t%20working%20on%20Alyned">Report a problem</a>
             </div>
+          </div>
+          <div class="idea idea-small">
+            <h2>Got an idea?</h2>
+            <p>Lots of what's in Alyned started as someone's feedback. Every message gets read.</p>
+            <div class="idea-actions">
+              <a class="mail" href="mailto:hello@alynedclub.com?subject=My%20Alyned%20feedback">Send feedback</a>
+            </div>
+          </div>
           </div>
         </div>
       </section>
+
 
       <!-- The founder's note is kept here but not shown (taken off the page 20 Dec 2026). -->
       <section aria-labelledby="note-title" hidden style="display:none">
@@ -1533,7 +1683,9 @@
         </div>
       </section>
 
-      <section class="feedback" aria-labelledby="feedback-title">
+
+      <!-- The big feedback card is kept here but not shown: its job is done by the two small boxes above. -->
+      <section class="feedback" aria-labelledby="feedback-title" hidden style="display:none">
         <div class="feedback-card">
           <span class="demo-tag">Early version</span>
           <p class="eyebrow">Help build Alyned</p>
@@ -1550,6 +1702,12 @@
         </div>
       </section>
     </main>
+    <div class="stick" id="stick" role="region" aria-label="Start using Alyned">
+      <span>Free, and yours in a minute.</span>
+      <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a>
+      <button type="button" id="stick-close" aria-label="Hide this bar">×</button>
+    </div>
+
 
     <footer>
       <p>© <span id="year">2026</span> Alyned Club · Independently built by Jaynie ·
@@ -2270,5 +2428,52 @@
     });
   })();
 </script>
+  <script>
+  /* Fly-ins, 3D tilt and the video phones. All of it steps aside for people who ask for less motion. */
+  (function () {
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var root = document.documentElement, clips = [].slice.call(document.querySelectorAll("video.clip"));
+    var paused = still, toggle = document.getElementById("motion-toggle");
+    function label() { root.classList.toggle("videos-paused", paused); if (toggle) { toggle.textContent = paused ? "Play the videos" : "Pause the videos"; toggle.setAttribute("aria-pressed", paused ? "true" : "false"); } }
+    function sync(v) { if (!paused && v.dataset.seen === "yes") { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }
+    if ("IntersectionObserver" in window) {
+      var watch = new IntersectionObserver(function (items) { items.forEach(function (it) { it.target.dataset.seen = it.isIntersecting ? "yes" : "no"; sync(it.target); }); }, { threshold: 0.35 });
+      clips.forEach(function (v) { watch.observe(v); });
+      if (!still) {
+        root.classList.add("js-motion");
+        var fly = new IntersectionObserver(function (items) { items.forEach(function (it) { if (it.isIntersecting) { it.target.classList.add("in"); fly.unobserve(it.target); } }); }, { threshold: 0.12 });
+        [].slice.call(document.querySelectorAll(".fly")).forEach(function (el, i) { el.style.setProperty("--d", (i % 3) * 90 + "ms"); fly.observe(el); });
+      }
+    } else { clips.forEach(function (v) { v.controls = true; }); }
+    if (toggle) toggle.addEventListener("click", function () { paused = !paused; label(); clips.forEach(sync); });
+    label();
+    if (!still && window.matchMedia("(pointer: fine)").matches) {
+      [].slice.call(document.querySelectorAll(".tilt")).forEach(function (el) {
+        var max = el.classList.contains("phone") ? 10 : 4;
+        el.addEventListener("pointermove", function (e) { var r = el.getBoundingClientRect(); var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.setProperty("--ry", (x * max * 2).toFixed(1) + "deg"); el.style.setProperty("--rx", (-y * max * 2).toFixed(1) + "deg"); });
+        el.addEventListener("pointerleave", function () { el.style.setProperty("--ry", "0deg"); el.style.setProperty("--rx", "0deg"); });
+      });
+    }
+    var stick = document.getElementById("stick"), shut = false;
+    if (stick && "IntersectionObserver" in window) {
+      var seen = {}; var places = [document.querySelector(".hero-actions"), document.querySelector(".closing")];
+      var bar = new IntersectionObserver(function (items) { items.forEach(function (it) { seen[places.indexOf(it.target)] = it.isIntersecting; }); var on = !shut && !seen[0] && !seen[1] && scrollY > 200; stick.classList.toggle("show", on); document.body.classList.toggle("has-stick", on); });
+      places.forEach(function (el) { if (el) bar.observe(el); });
+      document.getElementById("stick-close").addEventListener("click", function () { shut = true; stick.classList.remove("show"); document.body.classList.remove("has-stick"); });
+    }
+    var story = document.getElementById("story-clip"), steps = [].slice.call(document.querySelectorAll(".step"));
+    function choose(b, byHand) {
+      steps.forEach(function (o) { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      story.poster = "video/" + b.dataset.clip + ".webp"; story.src = "video/" + b.dataset.clip + ".mp4"; story.load();
+      if (byHand) { var box = story.getBoundingClientRect(); if (box.top < 0 || box.bottom > innerHeight) story.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }); }
+      sync(story);
+    }
+    steps.forEach(function (b) { b.addEventListener("click", function () { choose(b, true); }); });
+    /* like a product tour: when one recording ends the next begins, and a thin bar shows how far along it is */
+    story.addEventListener("ended", function () { if (paused) return; var i = steps.findIndex(function (o) { return o.classList.contains("on"); }); choose(steps[(i + 1) % steps.length], false); });
+    story.addEventListener("timeupdate", function () { var on = document.querySelector(".step.on .step-bar"); if (on && story.duration) on.style.width = (story.currentTime / story.duration * 100).toFixed(1) + "%"; });
+  })();
+  </script>
+
 </body>
 </html>
