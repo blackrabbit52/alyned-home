@@ -742,6 +742,7 @@
     html.js-motion.videos-paused .chip { animation-play-state: paused; }
     @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
     @media (max-width: 720px) { .chip { display: none; } }
+    .story-note { text-align: center; }
     .stage-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
     .motion-toggle { font: inherit; color: var(--plum); background: none; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-height: 44px; margin-left: 8px; cursor: pointer; }
     .motion-toggle:focus-visible, .step:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
@@ -938,7 +939,7 @@
           <a class="cta-quiet" href="#story-title">See it move</a>
         </div>
         <p class="small-note">Free · private unless you share · works on any phone, iPad or computer · <a href="#get-title">how to add it to your phone</a></p>
-        <div class="stage fly" data-fly="zoom">
+        <div class="stage fly" data-fly="zoom" hidden style="display:none">
           <div class="chip chip-a" aria-hidden="true"><span class="chip-dot"></span>Maya checked in</div>
           <div class="chip chip-b" aria-hidden="true">Her Strength · showing up this week</div>
           <div class="phone tilt">
@@ -949,7 +950,6 @@
           </div>
           <div class="chip chip-c" aria-hidden="true">Dissertation crew · 500 words a day</div>
         </div>
-        <p class="stage-note">Made-up people, real app. <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Pause the videos</button></p>
       </section>
 
 
@@ -1017,6 +1017,7 @@
             </div>
           </div>
         </div>
+        <p class="stage-note story-note">Made-up people, real app. <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Pause the videos</button></p>
         <p class="cta-row fly" data-fly="up"><span>Got a group already?</span> <a class="cta cta-small" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a> <a class="cta-text" href="mailto:hello@alynedclub.com?subject=Hosting%20our%20community%20on%20Alyned">Running a studio or organisation? Talk to us</a></p>
       </section>
 
