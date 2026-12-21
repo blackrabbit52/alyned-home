@@ -894,13 +894,33 @@
       .idea-small p { font-size: 14px; }
       .idea-small .mail { padding-left: 12px; padding-right: 12px; font-size: 12px; white-space: normal; text-align: center; }
     }
+    /* Skip link: hidden until a keyboard user tabs to it, then it jumps past the header. */
+    .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--plum); color: var(--paper); padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 500; }
+    .skip:focus { top: 12px; outline: 3px solid var(--rose-deep); outline-offset: 2px; }
+    main:focus { outline: none; }
+    /* Accessibility on the first screen: three switches people can try before they scroll. */
+    .hero-ease { margin: 30px auto 0; max-width: 620px; padding: 18px 20px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+    .hero-ease-title { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 12px; font-size: 15px; font-weight: 500; color: var(--plum); }
+    .hero-ease-title svg { flex: none; color: var(--rose-deep); }
+    .hero-ease-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .hero-ease-note { margin: 10px 0 0; font-size: 14px; color: var(--muted); min-height: 1.5em; }
+    .hero-ease-note a { color: var(--rose-deep); text-underline-offset: 3px; }
+    .ease-lead { max-width: 560px; margin: 10px auto 0; font-size: 17px; color: var(--ink); }
+    .ease .ease-try { margin: 6px auto 30px; }
+    .ease .ease-peek { text-align: center; margin: 0 0 12px; }
+    /* Sentence case for the step and device tabs: easier to read than spaced-out capitals. */
+    .try-step, .get-tab { text-transform: none; letter-spacing: 0; font-size: 14px; }
+    @media (max-width: 520px) { .hero-ease { padding: 16px 12px 14px; } .hero-ease .ease-btn { padding: 0 14px; } }
   </style>
   <script>
     // Hide the stars before the page paints if someone turned them off last time.
     try { if (localStorage.getItem("alyned-stars") === "off") document.documentElement.classList.add("no-stars"); } catch (e) {}
+    // Bring back high contrast and easy read too, so a visitor who needs them doesn't have to switch them on again.
+    try { if (localStorage.getItem("alyned-contrast") === "on") document.documentElement.classList.add("high-contrast"); if (localStorage.getItem("alyned-easy-read") === "on") document.documentElement.classList.add("easy-read"); } catch (e) {}
   </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to main content</a>
   <div class="stars" aria-hidden="true" id="stars"></div>
 
   <div class="wrap">
@@ -925,20 +945,29 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
         <p class="eyebrow fly" data-fly="up">Alyned Club</p>
         <h1 id="hero-title" class="hero-big fly" data-fly="up"><span class="line">Your life.</span> <span class="line">Your goals.</span> <span class="mark">Your people.</span></h1>
-        <p class="tagline fly" data-fly="up">One connected space for personal growth and shared progress.</p>
+        <p class="tagline fly" data-fly="up">Keep your own goals. Start a club. Check in together.</p>
         <p class="lead fly" data-fly="up">
-          Plan your own days, then bring your people in. Host a club, share goals,
-          check in together. Build your community here.
+          A calm, private space for friends, wellness groups, study groups and teams.
+          Build your community here.
         </p>
         <div class="hero-actions fly" data-fly="up">
           <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a>
           <a class="cta-quiet" href="#story-title">See it move</a>
         </div>
-        <p class="small-note">Free · private unless you share · works on any phone, iPad or computer · <a href="#get-title">how to add it to your phone</a></p>
+        <p class="small-note">Free · no ads · private unless you share · works on any phone, iPad or computer · <a href="#get-title">how to add it to your phone</a></p>
+        <div class="hero-ease" role="group" aria-labelledby="hero-ease-title">
+          <p class="hero-ease-title" id="hero-ease-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14m0 0-3 6.5M12 14l3 6.5"/></svg>Comfortable for everyone. Try it here:</p>
+          <div class="hero-ease-row">
+            <button class="ease-btn" type="button" data-ease="calm" aria-pressed="false">Calm mode</button>
+            <button class="ease-btn" type="button" data-ease="contrast" aria-pressed="false">High contrast</button>
+            <button class="ease-btn" type="button" data-ease="easy" aria-pressed="false">Easy read</button>
+          </div>
+          <p class="hero-ease-note" id="hero-ease-note" aria-live="polite"><a href="#ease-title">See every accessibility feature</a></p>
+        </div>
         <div class="stage fly" data-fly="zoom" hidden style="display:none">
           <div class="chip chip-a" aria-hidden="true"><span class="chip-dot"></span>Maya checked in</div>
           <div class="chip chip-b" aria-hidden="true">Her Strength · showing up this week</div>
@@ -1019,6 +1048,60 @@
         </div>
         <p class="stage-note story-note">Made-up people, real app. <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Pause the videos</button></p>
         <p class="cta-row fly" data-fly="up"><span>Got a group already?</span> <a class="cta cta-small" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a> <a class="cta-text" href="mailto:hello@alynedclub.com?subject=Hosting%20our%20community%20on%20Alyned">Running a studio or organisation? Talk to us</a></p>
+      </section>
+
+
+      <section class="ease" aria-labelledby="ease-title">
+        <div class="section-head fly" data-fly="up">
+          <p class="eyebrow">Accessibility</p>
+          <h2 id="ease-title">Comfortable for everyone</h2>
+          <p class="ease-lead">Built in from the start, not hidden away. Switch on what helps you, and Alyned remembers.</p>
+        </div>
+        <div class="ease-try" role="group" aria-labelledby="ease-try-title">
+          <p class="ease-try-title" id="ease-try-title">Try it on this page</p>
+          <div class="ease-try-row">
+            <button class="ease-btn" type="button" id="try-colours">Try another colour</button>
+            <button class="ease-btn" type="button" id="try-calm" data-ease="calm" aria-pressed="false">Calm mode</button>
+            <button class="ease-btn" type="button" id="try-contrast" data-ease="contrast" aria-pressed="false">High contrast</button>
+            <button class="ease-btn" type="button" id="try-easy" data-ease="easy" aria-pressed="false">Easy read</button>
+          </div>
+          <p class="ease-try-note" id="ease-try-note" aria-live="polite">Tap one and this whole page changes, so you can feel the difference before you join.</p>
+        </div>
+        <p class="peek-note ease-peek">Same app, same day. Tap to see it four ways.</p>
+        <div class="tabs" role="tablist" aria-label="Four ways Alyned can look">
+          <button class="tab" id="tab-before" type="button" role="tab" aria-selected="true" aria-controls="look-before">Out of the box</button>
+          <button class="tab" id="tab-after" type="button" role="tab" aria-selected="false" aria-controls="look-after" tabindex="-1">Easier to read</button>
+          <button class="tab" id="tab-quiet" type="button" role="tab" aria-selected="false" aria-controls="look-quiet" tabindex="-1">Quiet</button>
+          <button class="tab" id="tab-night" type="button" role="tab" aria-selected="false" aria-controls="look-night" tabindex="-1">Black and white</button>
+        </div>
+        <figure class="look" id="look-before" role="tabpanel" aria-labelledby="tab-before">
+          <div class="phone"><img src="screens/v5/a11y-before.webp" alt="Today in the Alyned app as it normally looks: sage green and cream, with serif headings" width="1170" height="2532" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Out of the box</strong>Calm sage and cream, with nothing moving unless you want it.</figcaption>
+        </figure>
+        <figure class="look" id="look-after" role="tabpanel" aria-labelledby="tab-after" hidden>
+          <div class="phone"><img src="screens/v5/a11y-after.webp" alt="The same Today screen with accessibility on: bold plain lettering, darker text, stronger outlines, a warm cream background and no floating stars" width="1170" height="2532" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Easier to read</strong>Calm mode, high contrast, easy read and soft cream pages, all switched on.</figcaption>
+        </figure>
+        <figure class="look" id="look-quiet" role="tabpanel" aria-labelledby="tab-quiet" hidden>
+          <div class="phone"><img src="screens/v5/mono-calm.webp" alt="Today in the Mono theme with calm mode on: black, white and grey, with nothing moving" width="1170" height="2532" loading="lazy" decoding="async"></div>
+          <figcaption><strong>For the days you need it quiet</strong>Mono strips Alyned back to black, white and grey, and calm mode stops everything moving.</figcaption>
+        </figure>
+        <figure class="look" id="look-night" role="tabpanel" aria-labelledby="tab-night" hidden>
+          <div class="phone"><img src="screens/v5/mono-night.webp" alt="Today in the Mono Night theme: a pure black background, white words and a soft white glow around the buttons" width="1170" height="2532" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Black and white, high contrast</strong>Mono Night is pure black with white words and a soft white shine. Easy on tired eyes and sharp to read.</figcaption>
+        </figure>
+        <ul class="ease-list">
+          <li><strong>Calm mode</strong> No floating stars, sparkles or bouncing.</li>
+          <li><strong>High contrast</strong> Stronger text and clearer outlines.</li>
+          <li><strong>Easy read</strong> A font with every letter easy to tell apart.</li>
+          <li><strong>Soft cream pages</strong> Warm paper instead of bright white.</li>
+          <li><strong>Read aloud</strong> Have an entry or a post read to you.</li>
+          <li><strong>Speak to type</strong> Tap the mic and say it instead.</li>
+          <li><strong>Screen reader labels</strong> Buttons and icons say what they do.</li>
+          <li><strong>Big tap areas</strong> Every button is easy to hit, even with shaky hands.</li>
+        </ul>
+        <p class="showcase-note">It can follow your phone's own settings too. <em>Set it once, in Me → Edit profile → Accessibility.</em></p>
+
       </section>
 
 
@@ -1491,55 +1574,6 @@
       </section>
 
 
-      <section class="ease" aria-labelledby="ease-title">
-        <div class="section-head fly" data-fly="up">
-          <p class="eyebrow">Accessibility</p>
-          <h2 id="ease-title">Comfortable for everyone</h2>
-          <p class="peek-note">Same app, same day. Tap to see it four ways.</p>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Four ways Alyned can look">
-          <button class="tab" id="tab-before" type="button" role="tab" aria-selected="true" aria-controls="look-before">Out of the box</button>
-          <button class="tab" id="tab-after" type="button" role="tab" aria-selected="false" aria-controls="look-after" tabindex="-1">Easier to read</button>
-          <button class="tab" id="tab-quiet" type="button" role="tab" aria-selected="false" aria-controls="look-quiet" tabindex="-1">Quiet</button>
-          <button class="tab" id="tab-night" type="button" role="tab" aria-selected="false" aria-controls="look-night" tabindex="-1">Black and white</button>
-        </div>
-        <figure class="look" id="look-before" role="tabpanel" aria-labelledby="tab-before">
-          <div class="phone"><img src="screens/v5/a11y-before.webp" alt="Today in the Alyned app as it normally looks: soft pink, script lettering and small capital labels" width="1170" height="2532" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Out of the box</strong>Soft colour, script lettering and a few floating stars.</figcaption>
-        </figure>
-        <figure class="look" id="look-after" role="tabpanel" aria-labelledby="tab-after" hidden>
-          <div class="phone"><img src="screens/v5/a11y-after.webp" alt="The same Today screen with accessibility on: bold plain lettering, darker text, stronger outlines, a warm cream background and no floating stars" width="1170" height="2532" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Easier to read</strong>Calm mode, high contrast, easy read and soft cream pages, all switched on.</figcaption>
-        </figure>
-        <figure class="look" id="look-quiet" role="tabpanel" aria-labelledby="tab-quiet" hidden>
-          <div class="phone"><img src="screens/v5/mono-calm.webp" alt="Today in the Mono theme with calm mode on: black, white and grey, with nothing moving" width="1170" height="2532" loading="lazy" decoding="async"></div>
-          <figcaption><strong>For the days you need it quiet</strong>Mono strips Alyned back to black, white and grey, and calm mode stops everything moving.</figcaption>
-        </figure>
-        <figure class="look" id="look-night" role="tabpanel" aria-labelledby="tab-night" hidden>
-          <div class="phone"><img src="screens/v5/mono-night.webp" alt="Today in the Mono Night theme: a pure black background, white words and a soft white glow around the buttons" width="1170" height="2532" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Black and white, high contrast</strong>Mono Night is pure black with white words and a soft white shine. Easy on tired eyes and sharp to read.</figcaption>
-        </figure>
-        <div class="ease-try" role="group" aria-labelledby="ease-try-title">
-          <p class="ease-try-title" id="ease-try-title">Try it on this page</p>
-          <div class="ease-try-row">
-            <button class="ease-btn" type="button" id="try-colours">🎨 Try another colour</button>
-            <button class="ease-btn" type="button" id="try-calm" aria-pressed="false">Calm mode</button>
-            <button class="ease-btn" type="button" id="try-contrast" aria-pressed="false">High contrast</button>
-            <button class="ease-btn" type="button" id="try-easy" aria-pressed="false">Easy read</button>
-          </div>
-          <p class="ease-try-note" id="ease-try-note" aria-live="polite">Tap one and this whole page changes, so you can feel the difference before you join.</p>
-        </div>
-        <ul class="ease-list">
-          <li><strong>Calm mode</strong> No floating stars, sparkles or bouncing.</li>
-          <li><strong>High contrast</strong> Stronger text and clearer outlines.</li>
-          <li><strong>Easy read</strong> A font with every letter easy to tell apart.</li>
-          <li><strong>Soft cream pages</strong> Warm paper instead of bright white.</li>
-          <li><strong>Read aloud</strong> Have an entry or a post read to you.</li>
-          <li><strong>Speak to type</strong> Tap the mic and say it instead.</li>
-        </ul>
-        <p class="showcase-note">It can follow your phone's own settings too. <em>Set it once, in Me → Edit profile → Accessibility.</em></p>
-
-      </section>
 
 
 
@@ -1852,24 +1886,42 @@
         t.apply(next);
         say("Now showing " + t.name(next) + ". Tap again for the next of " + t.ids.length + " themes. Your pick comes with you when you join.");
       });
-      function flip(id, cls, on, off) {
-        var b = document.getElementById(id);
-        if (!b) return;
-        b.addEventListener("click", function () {
-          var now = b.getAttribute("aria-pressed") !== "true";
-          b.setAttribute("aria-pressed", String(now));
-          root.classList.toggle(cls, now);
-          say(now ? on : off);
+      // The calm, contrast and easy-read buttons appear twice (top of the page and the
+      // accessibility section). Every button with the same data-ease stays in step, the
+      // choice is remembered for next visit, and the message shows beside the button pressed.
+      var heroNote = document.getElementById("hero-ease-note");
+      var heroLink = heroNote ? heroNote.innerHTML : "";
+      function tell(button, text) {
+        if (heroNote && button.closest(".hero-ease")) { heroNote.textContent = text + " "; heroNote.insertAdjacentHTML("beforeend", heroLink); }
+        else say(text);
+      }
+      function buttons(kind) { return Array.prototype.slice.call(document.querySelectorAll('[data-ease="' + kind + '"]')); }
+      function mark(kind, on) { buttons(kind).forEach(function (b) { b.setAttribute("aria-pressed", String(on)); }); }
+      function flip(kind, cls, key, on, off) {
+        mark(kind, root.classList.contains(cls));
+        buttons(kind).forEach(function (b) {
+          b.addEventListener("click", function () {
+            var now = !root.classList.contains(cls);
+            root.classList.toggle(cls, now);
+            try { localStorage.setItem(key, now ? "on" : "off"); } catch (e) {}
+            mark(kind, now);
+            tell(b, now ? on : off);
+          });
         });
       }
-      flip("try-contrast", "high-contrast", "High contrast is on: stronger words and solid outlines.", "High contrast is off.");
-      flip("try-easy", "easy-read", "Easy read is on: one plain font and no slanted letters.", "Easy read is off.");
-      // Calm mode here is the same switch as the stars button at the top, so the two stay in step.
-      var calm = document.getElementById("try-calm"), stars = document.getElementById("stars-toggle");
-      if (calm && stars) {
-        var sync = function () { calm.setAttribute("aria-pressed", String(stars.getAttribute("aria-pressed") === "false")); };
+      flip("contrast", "high-contrast", "alyned-contrast", "High contrast is on: stronger words and solid outlines.", "High contrast is off.");
+      flip("easy", "easy-read", "alyned-easy-read", "Easy read is on: one plain font and no slanted letters.", "Easy read is off.");
+      // Calm mode is the same switch as the stars button at the top, so they all stay in step.
+      var stars = document.getElementById("stars-toggle");
+      if (stars) {
+        var sync = function () { mark("calm", stars.getAttribute("aria-pressed") === "false"); };
         sync();
-        calm.addEventListener("click", function () { stars.click(); sync(); say(calm.getAttribute("aria-pressed") === "true" ? "Calm mode is on: the stars have stopped. It stays on when you join." : "Calm mode is off."); });
+        buttons("calm").forEach(function (b) {
+          b.addEventListener("click", function () {
+            stars.click(); sync();
+            tell(b, b.getAttribute("aria-pressed") === "true" ? "Calm mode is on: nothing moves. It stays on when you join." : "Calm mode is off.");
+          });
+        });
         stars.addEventListener("click", function () { setTimeout(sync, 0); });
       }
     })();
