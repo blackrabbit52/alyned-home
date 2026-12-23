@@ -91,6 +91,10 @@
     .stars-toggle[aria-pressed="false"] .star-mark { opacity: .4; }
 
     .wrap { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    /* 23 Dec 2026: the small capital labels above each section heading ("SEE IT MOVE", "HANDS ON") are
+       hidden, not removed. Capitals that small are hard to read and the heading under them already says it.
+       Screen readers skip them too, so nothing is announced twice. Labels inside cards are untouched. */
+    .section-head > .eyebrow { display: none; }
     .eyebrow {
       font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .24em;
       text-transform: uppercase; color: var(--muted);
@@ -1055,6 +1059,33 @@
       </section>
 
 
+      <section class="groups" aria-labelledby="groups-title">
+        <div class="section-head fly" data-fly="up">
+          <p class="eyebrow">For groups</p>
+          <h2 id="groups-title">Be a support for your group</h2>
+          <p class="why-lead">Create an account, start a club and invite your people. Somewhere calm to stay in touch and encourage each other between meet-ups, away from social media.</p>
+        </div>
+        <div class="groups-grid">
+          <article class="group-card fly" data-fly="swipe-left">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
+            <h3>Wellness and fitness groups</h3>
+            <p>Run clubs, gyms and wellbeing circles. Set a shared goal, check in with one tap, and see who is showing up each week.</p>
+          </article>
+          <article class="group-card fly" data-fly="up">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10.3 5.2 7.8 4.6 4 4.800V18c3.8-.2 6.3.4 8 1.700M12 6.500c1.7-1.3 4.2-1.9 8-1.700V18c-3.8-.2-6.3.4-8 1.700M12 6.500v13.2"/></svg>
+            <h3>Faith and study groups</h3>
+            <p>Reading plans, reflection journals and reminders for when you meet. Use your own templates and your own words.</p>
+          </article>
+          <article class="group-card fly" data-fly="swipe-right">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20v-1.500A4.5 4.5 0 0 1 7.5 14h3a4.5 4.5 0 0 1 4.5 4.500V20M16 4.300a3.5 3.5 0 0 1 0 6.900M17.5 14.200A4.5 4.5 0 0 1 21 18.500V20"/><circle cx="9" cy="7.8" r="3.5"/></svg>
+            <h3>Teams, friends and families</h3>
+            <p>Plan a trip, save together or keep a shared vision board. Everyone adds to it, and everyone sees the progress.</p>
+          </article>
+        </div>
+        <!-- Taken off 21 Dec 2026, brought back the same day so groups can ask about hosting. -->
+        <p class="groups-cta"><a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a> <a class="cta-quiet" href="mailto:hello@alynedclub.com?subject=Hosting%20our%20group%20on%20Alyned">Talk to us about a bigger group</a></p>
+      </section>
+
       <section class="story" aria-labelledby="story-title">
         <div class="section-head">
           <p class="eyebrow">See it move</p>
@@ -1312,32 +1343,7 @@
       </section>
 
 
-      <section class="groups" aria-labelledby="groups-title">
-        <div class="section-head fly" data-fly="up">
-          <p class="eyebrow">For groups</p>
-          <h2 id="groups-title">Be a support for your group</h2>
-          <p class="why-lead">Create an account, start a club and invite your people. Somewhere calm to stay in touch and encourage each other between meet-ups, away from social media.</p>
-        </div>
-        <div class="groups-grid">
-          <article class="group-card fly" data-fly="swipe-left">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
-            <h3>Wellness and fitness groups</h3>
-            <p>Run clubs, gyms and wellbeing circles. Set a shared goal, check in with one tap, and see who is showing up each week.</p>
-          </article>
-          <article class="group-card fly" data-fly="up">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10.3 5.2 7.8 4.6 4 4.800V18c3.8-.2 6.3.4 8 1.700M12 6.500c1.7-1.3 4.2-1.9 8-1.700V18c-3.8-.2-6.3.4-8 1.700M12 6.500v13.2"/></svg>
-            <h3>Faith and study groups</h3>
-            <p>Reading plans, reflection journals and reminders for when you meet. Use your own templates and your own words.</p>
-          </article>
-          <article class="group-card fly" data-fly="swipe-right">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20v-1.500A4.5 4.5 0 0 1 7.5 14h3a4.5 4.5 0 0 1 4.5 4.500V20M16 4.300a3.5 3.5 0 0 1 0 6.900M17.5 14.200A4.5 4.5 0 0 1 21 18.500V20"/><circle cx="9" cy="7.8" r="3.5"/></svg>
-            <h3>Teams, friends and families</h3>
-            <p>Plan a trip, save together or keep a shared vision board. Everyone adds to it, and everyone sees the progress.</p>
-          </article>
-        </div>
-        <!-- Taken off 21 Dec 2026, brought back the same day so groups can ask about hosting. -->
-        <p class="groups-cta"><a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a> <a class="cta-quiet" href="mailto:hello@alynedclub.com?subject=Hosting%20our%20group%20on%20Alyned">Talk to us about a bigger group</a></p>
-      </section>
+      <!-- The "For groups" section moved up on 23 Dec 2026: it now sits straight after "Organise your life, together", so someone who runs a group finds it in the first few screens instead of ten screens down. -->
 
 
       <section aria-labelledby="what-title" hidden style="display:none">
