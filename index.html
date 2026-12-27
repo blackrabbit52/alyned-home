@@ -817,6 +817,13 @@
     .step { font: inherit; text-align: left; display: flex; gap: 14px; align-items: flex-start; background: var(--paper); color: var(--plum); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; cursor: pointer; min-height: 44px; transition: transform .2s, background .2s; }
     .step strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.15; }
     .step-sub { display: block; font-size: 15px; margin-top: 2px; }
+    /* On a phone only the chosen step shows its second line, so the six steps take half the room.
+       (Screen readers still hear every line: the words are moved out of sight, not removed.) */
+    @media (max-width: 640px) {
+      .step { padding: 11px 16px; align-items: center; }
+      .step strong { font-size: 19px; }
+      .step:not(.on) .step-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    }
     .step-n { flex: none; width: 30px; height: 30px; border-radius: 10px; background: var(--accent, var(--blush)); color: var(--plum); display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; margin-top: 2px; }
     .step.on { background: var(--plum); color: var(--paper); border-color: var(--plum); }
     .step { position: relative; overflow: hidden; }
@@ -898,6 +905,7 @@
     .more-templates summary::-webkit-details-marker { display: none; }
     .more-templates summary:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 999px; }
     .more-templates .planner-list { margin-top: 12px; }
+    .ease-more .ease-list { margin-top: 14px; text-align: left; }
     @media (max-width: 640px) {
       .swipe-arrow { display: none; }
       .swipe .crew-track { margin: 0 -24px; padding: 6px 24px 18px; gap: 18px; }
@@ -1015,6 +1023,7 @@
                and it stays on screen. Hidden, not removed:
           <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a>
           -->
+          <a class="cta-quiet" href="#story-title">See it move</a>
           <!-- Added 27 Dec 2026: the way in to the "Make your 2027 journal" page (the 2027 folder). -->
           <a class="cta-quiet" href="2027/">Make your 2027 journal</a>
         </div>
@@ -1091,7 +1100,10 @@
       </section>
 
 
-      <section class="groups" aria-labelledby="groups-title">
+      <!-- Hidden on 27 Dec 2026 to make the page shorter and calmer: it said much the same as
+           "Organise your life, together" just above it (whose third card still invites groups to get in touch).
+           Nothing removed; take out  hidden style="display:none"  to bring it back. -->
+      <section class="groups" aria-labelledby="groups-title" hidden style="display:none">
         <div class="section-head fly" data-fly="up">
           <p class="eyebrow">For groups</p>
           <h2 id="groups-title">Be a support for your group</h2>
@@ -1186,6 +1198,9 @@
           <div class="phone"><img src="screens/v5/mono-night.webp" alt="Today in the Mono Night theme: a pure black background, white words and a soft white glow around the buttons" width="1170" height="2532" loading="lazy" decoding="async"></div>
           <figcaption><strong>Black and white, high contrast</strong>Mono Night is pure black with white words and a soft white shine. Easy on tired eyes and sharp to read.</figcaption>
         </figure>
+        <!-- 27 Dec 2026: the list of eight features now opens on a tap, so the section is one picture and one line. -->
+        <details class="more-templates ease-more">
+          <summary>See all eight accessibility features</summary>
         <ul class="ease-list">
           <li><strong>Calm mode</strong> No floating stars, sparkles or bouncing.</li>
           <li><strong>High contrast</strong> Stronger text and clearer outlines.</li>
@@ -1196,12 +1211,22 @@
           <li><strong>Screen reader labels</strong> Buttons and icons say what they do.</li>
           <li><strong>Big tap areas</strong> Every button is easy to hit, even with shaky hands.</li>
         </ul>
+        </details>
+        <script>
+          // "See every accessibility feature" in the hero jumps here: open the list for them when it does.
+          document.addEventListener("click", function (event) {
+            var link = event.target.closest && event.target.closest('a[href="#ease-title"]');
+            if (link) document.querySelector(".ease-more").open = true;
+          });
+        </script>
         <p class="showcase-note">It can follow your phone's own settings too. <em>Set it once, in Me → Edit profile → Accessibility.</em></p>
 
       </section>
 
 
-      <section class="why" aria-labelledby="why-title">
+      <!-- Hidden on 27 Dec 2026 to make the page shorter and calmer: the research behind check-ins,
+           journaling and gratitude. Nothing removed; take out  hidden style="display:none"  to bring it back. -->
+      <section class="why" aria-labelledby="why-title" hidden style="display:none">
         <div class="section-head fly" data-fly="up">
           <p class="eyebrow">What the research says</p>
           <h2 id="why-title">Why doing it together works</h2>
@@ -1529,7 +1554,9 @@
       </section>
 
       <!-- Moved here on 27 Dec 2026 from above (after "Why Alyned"), to make room for the 2027 journal band. Nothing inside it changed. -->
-      <section class="try" aria-labelledby="try-title">
+      <!-- Hidden on 27 Dec 2026 to make the page shorter and calmer: the try-it-yourself mini app.
+           Nothing removed; take out  hidden style="display:none"  to bring it back. -->
+      <section class="try" aria-labelledby="try-title" hidden style="display:none">
         <div class="section-head fly" data-fly="up">
           <p class="eyebrow">Hands on</p>
           <h2 id="try-title">Have a go, no account needed</h2>
