@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make your 2027 journal · Alyned Club</title>
+  <!-- This page may only load its own pictures and the same two fonts as the homepage, and it may
+       not send anything anywhere (connect-src 'none'). The name, choices and letter never leave
+       the browser: there is no form to submit and nothing is stored. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=3">
+  <meta name="description" content="Put your name on a 2027 journal, choose a cover and write a letter to December you. Free, from Alyned Club.">
+  <link rel="canonical" href="https://alynedclub.com/2027/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alyned Club">
+  <meta property="og:title" content="Make your 2027 journal · Alyned Club">
+  <meta property="og:description" content="Put your name on it, choose a cover and write a letter to December you.">
+  <meta property="og:url" content="https://alynedclub.com/2027/">
+  <meta property="og:image" content="https://alynedclub.com/icon-512.png">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#2B1A10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Colours and type ----------
+       The same two fonts as the homepage. Here the serif is used for headings and for the lettering
+       stamped on the cover; everything you read or tap is Jost. */
+    :root {
+      --ground: #2B1A10;        /* deep brown leather */
+      --glow: rgba(196, 124, 62, .34); /* the soft amber light behind the journal */
+      --cream: #F8F1EC;         /* text and main buttons */
+      --soft: #E9D9CB;          /* quieter text (still well over 4.5:1 on the brown) */
+      --foil: #EBD3C0;          /* champagne: stamped lettering and fine lines */
+      --ribbon: #A4552F;        /* terracotta bookmark */
+      --dark: #1B100A;          /* text on cream buttons */
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Jost", system-ui, -apple-system, sans-serif;
+      --cover: #1F3326;         /* the journal's leather colour; changes with the cover you pick */
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh; font-family: var(--sans); font-size: 17px; line-height: 1.5; color: var(--cream);
+      background:
+        radial-gradient(ellipse 120% 90% at 50% 38%, transparent 50%, rgba(0, 0, 0, .55)),
+        radial-gradient(ellipse 340px 320px at 50% 250px, var(--glow), transparent 72%),
+        var(--ground);
+    }
+    .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .skip { position: absolute; left: 12px; top: -60px; background: var(--cream); color: var(--dark); padding: 12px 16px; border-radius: 999px; z-index: 5; }
+    .skip:focus { top: 12px; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #F3D583; outline-offset: 3px; border-radius: 4px; }
+
+    /* ---------- Page frame: one column on a phone, two side by side from 860px ---------- */
+    .page { max-width: 460px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; padding: 16px 24px 24px; display: flex; flex-direction: column; }
+    .top { display: flex; flex-direction: column; gap: 10px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { font-family: var(--serif); font-weight: 600; font-size: 24px; letter-spacing: .02em; text-decoration: none; padding: 10px 0; min-height: 44px; display: inline-flex; align-items: center; }
+    .progress { margin: 0; font-size: 15px; color: var(--soft); }
+    .bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .bar span { height: 3px; border-radius: 2px; background: rgba(235, 211, 192, .25); }
+    .bar span.on { background: var(--foil); }
+
+    .stage { display: flex; justify-content: center; padding: 28px 0 26px; }
+    .steps { flex: 1; display: flex; flex-direction: column; }
+    .step { display: flex; flex-direction: column; gap: 14px; }
+    .step[hidden] { display: none; }
+    h1 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 8vw, 38px); line-height: 1.12; }
+    h1 em { font-weight: 500; }
+    h1:focus { outline: none; }
+    .lead { margin: 0; color: var(--soft); }
+    .label { font-size: 14px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--foil); margin: 8px 0 0; }
+
+    /* ---------- The journal ----------
+       A flat leather colour with a grey "grain" picture laid over it (covers/leather.webp), so one
+       picture gives every leather colour its texture. Leopard covers are full-colour pictures. */
+    .cover {
+      position: relative; width: 190px; height: 254px; border-radius: 3px 10px 10px 3px; flex: none;
+      background-color: var(--cover); background-image: url(covers/leather.webp); background-size: 190px; background-blend-mode: overlay;
+      box-shadow: 0 26px 44px rgba(0, 0, 0, .7), 0 0 60px rgba(196, 124, 62, .22), inset 0 2px 0 rgba(255, 255, 255, .10);
+      transition: background-color .35s ease, width .3s ease, height .3s ease;
+    }
+    .cover[data-kind="suede"] { background-image: url(covers/suede.webp); background-size: 240px; }
+    .cover[data-kind="leopard"] { background-image: url(covers/leopard.webp); background-size: 200px; background-blend-mode: normal; }
+    .cover[data-kind="midnight"] { background-image: url(covers/midnight-leopard.webp); background-size: 200px; background-blend-mode: normal; }
+    .cover.small { width: 150px; height: 200px; }
+    /* Light falling across the cover from the top left. */
+    .cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, .16), transparent 42%, rgba(0, 0, 0, .34)); pointer-events: none; }
+    .spine { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; border-radius: 3px 0 0 3px; background: linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .18)); }
+    .stitch { position: absolute; left: 22px; right: 10px; top: 10px; bottom: 10px; border: 1px dashed rgba(235, 211, 192, .55); border-radius: 5px; }
+    .ribbon { position: absolute; right: 34px; bottom: -22px; width: 12px; height: 40px; background: var(--ribbon); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+    .stamp { position: absolute; left: 32px; right: 20px; top: 26%; padding: 12px 6px; text-align: center; color: var(--foil); border-radius: 2px; z-index: 1; }
+    /* On the two leopard covers the lettering sits on a dark plate, so it is always readable. */
+    .cover[data-kind="leopard"] .stamp, .cover[data-kind="midnight"] .stamp { background: #120C0A; }
+    .stamp-name { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 27px; line-height: 1.05; overflow-wrap: anywhere; }
+    .stamp-year { font-family: var(--serif); font-weight: 600; font-size: 21px; letter-spacing: 3px; margin-top: 6px; }
+    .stamp-word { font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; margin-top: 10px; overflow-wrap: anywhere; }
+    .stamp-word[hidden] { display: none; }
+    .cover.small .stamp-name { font-size: 22px; }
+    .cover.small .stamp-year { font-size: 18px; }
+
+    /* ---------- Things you type in ---------- */
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 14px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+    .line-input {
+      width: 100%; height: 52px; border: none; border-bottom: 1px solid var(--cream); border-radius: 0; background: transparent; color: var(--cream);
+      font-family: var(--serif); font-weight: 600; font-size: 26px; padding: 0 2px;
+    }
+    .line-input::placeholder { color: rgba(233, 217, 203, .7); font-weight: 500; }
+    .inside { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .inside li { border: 1px solid rgba(235, 211, 192, .4); border-radius: 8px; padding: 9px 12px; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 19px; background: rgba(18, 10, 5, .55); }
+
+    /* ---------- Step 2: the eight covers (real radio buttons, drawn as swatches) ---------- */
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; justify-items: center; margin-top: 6px; }
+    .swatch { position: relative; width: 60px; height: 60px; cursor: pointer; }
+    .swatch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .swatch span {
+      display: block; width: 100%; height: 100%; border-radius: 10px; border: 1px solid rgba(248, 241, 236, .45);
+      background-color: var(--c); background-image: url(covers/leather.webp); background-size: 120px; background-blend-mode: overlay;
+    }
+    .swatch[data-kind="suede"] span { background-image: url(covers/suede.webp); }
+    .swatch[data-kind="leopard"] span { background-image: url(covers/leopard.webp); background-size: 110px; background-blend-mode: normal; }
+    .swatch[data-kind="midnight"] span { background-image: url(covers/midnight-leopard.webp); background-size: 110px; background-blend-mode: normal; }
+    .swatch input:checked + span { box-shadow: 0 0 0 3px var(--ground), 0 0 0 5px var(--foil); }
+    .swatch input:focus-visible + span { outline: 3px solid #F3D583; outline-offset: 6px; }
+    .picked { margin: 4px 0 0; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 22px; }
+
+    /* ---------- Step 3: what to make room for (real tick boxes, drawn as pills) ---------- */
+    .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .chip { position: relative; display: block; cursor: pointer; }
+    .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .chip span { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--cream); font-size: 16px; font-weight: 500; text-align: center; }
+    .chip input:checked + span { background: var(--cream); color: var(--dark); }
+    .chip input:checked + span::before { content: "✓"; }
+    .chip input:focus-visible + span { outline: 3px solid #F3D583; outline-offset: 3px; }
+
+    /* ---------- Step 4: the letter ---------- */
+    .envelope {
+      position: relative; align-self: center; width: min(300px, 100%); height: 196px; margin-top: 26px; border: none; padding: 0; border-radius: 4px; cursor: pointer;
+      background-color: var(--cover); background-image: url(covers/leather.webp); background-size: 190px; background-blend-mode: overlay;
+      box-shadow: 0 18px 30px rgba(0, 0, 0, .5); font-family: inherit;
+    }
+    .envelope::before { content: ""; position: absolute; inset: 0; border-radius: 4px; background: rgba(0, 0, 0, .3); clip-path: polygon(0 0, 100% 0, 50% 60%); }
+    .envelope span { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--cream); color: var(--dark); padding: 12px 20px; font-size: 16px; font-weight: 500; white-space: nowrap; border-radius: 2px; }
+    .letter { background: var(--cream); color: #3A2418; padding: 22px 20px 18px; border-radius: 3px; box-shadow: 0 18px 30px rgba(0, 0, 0, .5); display: flex; flex-direction: column; gap: 8px; }
+    .letter[hidden], .envelope[hidden] { display: none; }
+    .letter label { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 26px; }
+    .letter textarea {
+      width: 100%; height: 204px; resize: vertical; border: none; border-radius: 0; color: #3A2418; font-family: var(--sans); font-size: 17px; line-height: 34px; padding: 0 2px;
+      background: repeating-linear-gradient(var(--cream) 0 33px, #D8C3B2 33px 34px); background-attachment: local;
+    }
+    .letter textarea::placeholder { color: #6E5646; }
+    .letter :focus-visible { outline-color: #7A3E1E; }
+    .sign { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 22px; text-align: right; overflow-wrap: anywhere; }
+    .small { margin: 0; font-size: 14.5px; color: var(--soft); }
+
+    /* ---------- Buttons: pills, like the homepage ---------- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border-radius: 999px; border: none; cursor: pointer; font-family: inherit; font-size: 18px; font-weight: 500; text-decoration: none; text-align: center; }
+    .btn-main { background: var(--cream); color: var(--dark); }
+    .btn-main:hover { background: #fff; }
+    .btn-quiet { background: transparent; color: var(--cream); min-height: 52px; padding: 0 16px; }
+    .btn-quiet:hover, .btn-line:hover { text-decoration: underline; }
+    .btn-line { background: transparent; color: var(--cream); border: 1px solid var(--cream); min-height: 46px; font-size: 16px; align-self: flex-start; }
+    .btn[hidden] { display: none; }
+    .nav { display: flex; align-items: center; gap: 12px; padding-top: 18px; margin-top: auto; }
+    .nav[hidden] { display: none; }
+    .nav .btn-main { flex: 1; }
+    .summary { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--soft); }
+    .centre { align-self: center; }
+
+    @media (min-width: 860px) {
+      .page { max-width: 940px; padding: 24px 40px 40px; }
+      .layout { flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+      .stage { padding: 0; }
+      /* The amber light sits behind the journal, which is now on the left. */
+      body { background: radial-gradient(ellipse 120% 90% at 50% 38%, transparent 50%, rgba(0, 0, 0, .55)), radial-gradient(ellipse 420px 400px at calc(50% - 250px) 52%, var(--glow), transparent 72%), var(--ground); }
+      .cover { width: 270px; height: 360px; background-size: 270px; }
+      .cover.small { width: 270px; height: 360px; }
+      .stamp-name, .cover.small .stamp-name { font-size: 38px; }
+      .stamp-year, .cover.small .stamp-year { font-size: 28px; }
+      .stamp-word { font-size: 14px; }
+      .ribbon { width: 16px; height: 54px; bottom: -30px; right: 48px; }
+      .steps { justify-content: center; }
+      .nav { margin-top: 0; padding-top: 26px; }
+      /* Step 4 has no journal beside it, so the letter takes the middle of the page. */
+      .layout.solo { grid-template-columns: minmax(0, 560px); justify-content: center; }
+    }
+    @media (max-width: 340px) {
+      .page { padding-left: 16px; padding-right: 16px; }
+      .swatches { gap: 10px; }
+      .swatch { width: 54px; height: 54px; }
+    }
+
+    /* ---------- Comfort settings ----------
+       The same three the homepage offers, remembered from there: calm mode (nothing moves),
+       high contrast, and easy read. "Reduce motion" on the device does the same as calm mode. */
+    html.calm *, html.calm *::before, html.calm *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+    html.high-contrast { --soft: #FFFFFF; --cream: #FFFFFF; --foil: #FFFFFF; --glow: transparent; --ground: #120A06; }
+    html.high-contrast body { background: var(--ground); }
+    html.high-contrast .inside li, html.high-contrast .chip span, html.high-contrast .btn-line { border-width: 2px; border-color: #FFFFFF; }
+    html.high-contrast .line-input { border-bottom-width: 2px; }
+    html.high-contrast .stamp { background: #000000; }
+    html.high-contrast .stitch { border-color: #FFFFFF; }
+    html.high-contrast .bar span { background: #6B5A4E; }
+    html.high-contrast .bar span.on { background: #FFFFFF; }
+    html.high-contrast :focus-visible { outline-width: 4px; }
+    html.easy-read { --serif: var(--sans); }
+    html.easy-read body { line-height: 1.75; letter-spacing: .01em; }
+    html.easy-read h1 em, html.easy-read .stamp-name, html.easy-read .inside li, html.easy-read .picked, html.easy-read .sign, html.easy-read .letter label { font-style: normal; }
+  </style>
+  <script>
+    // Bring back the comfort settings chosen on the homepage, before the page paints.
+    try {
+      var root = document.documentElement;
+      if (localStorage.getItem("alyned-contrast") === "on") root.classList.add("high-contrast");
+      if (localStorage.getItem("alyned-easy-read") === "on") root.classList.add("easy-read");
+      if (localStorage.getItem("alyned-stars") === "off") root.classList.add("calm"); // calm mode on the homepage
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the journal</a>
+  <div class="page">
+    <header class="top">
+      <div class="top-row">
+        <a class="brand" href="../" aria-label="Alyned Club, back to the homepage">Alyned Club</a>
+        <p class="progress" id="progress" aria-live="polite">Step 1 of 5</p>
+      </div>
+      <div class="bar" id="bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    </header>
+
+    <main id="main" class="layout">
+      <div class="stage" id="stage">
+        <div class="cover" id="cover" role="img" aria-label="Your 2027 journal in forest leather" data-kind="leather">
+          <div class="spine"></div>
+          <div class="stitch"></div>
+          <div class="stamp">
+            <div class="stamp-name" id="stamp-name">Your</div>
+            <div class="stamp-year">2027</div>
+            <div class="stamp-word" id="stamp-word" hidden></div>
+          </div>
+          <div class="ribbon"></div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <!-- Step 1: whose journal -->
+        <section class="step" id="step-1" aria-labelledby="h-1">
+          <h1 id="h-1" tabindex="-1">Whose journal <em>is this?</em></h1>
+          <p class="lead">Your name goes on the cover.</p>
+          <div class="field">
+            <label for="name">Your first name</label>
+            <input class="line-input" id="name" type="text" maxlength="16" autocomplete="given-name" autocapitalize="words" spellcheck="false" placeholder="Type it here" enterkeyhint="next">
+          </div>
+          <p class="label" id="inside-label">Inside</p>
+          <ul class="inside" aria-labelledby="inside-label">
+            <li>Journal pages</li>
+            <li>Goals</li>
+            <li>Vision boards</li>
+            <li>Clubs</li>
+          </ul>
+        </section>
+
+        <!-- Step 2: choose a cover -->
+        <section class="step" id="step-2" aria-labelledby="h-2" hidden>
+          <h1 id="h-2" tabindex="-1"><span id="hello">Hello.</span> <em>Choose your cover.</em></h1>
+          <fieldset>
+            <legend class="sr">Cover</legend>
+            <div class="swatches" id="swatches"></div>
+          </fieldset>
+          <p class="picked" id="picked" aria-hidden="true">Forest leather</p>
+          <p class="lead">Change it whenever your mood does.</p>
+        </section>
+
+        <!-- Step 3: what to make room for -->
+        <section class="step" id="step-3" aria-labelledby="h-3" hidden>
+          <h1 id="h-3" tabindex="-1">What are you making <em>room for?</em></h1>
+          <fieldset>
+            <legend class="sr">Things to make room for. Pick as many as you like.</legend>
+            <div class="chips" id="chips"></div>
+          </fieldset>
+          <div class="field">
+            <label for="word">Your word for the year (optional)</label>
+            <input class="line-input" id="word" type="text" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="next">
+          </div>
+        </section>
+
+        <!-- Step 4: a letter to December you -->
+        <section class="step" id="step-4" aria-labelledby="h-4" hidden>
+          <h1 id="h-4" tabindex="-1">A letter to <em>December you.</em></h1>
+          <p class="lead">Write to yourself now. Read it back on 31 December 2027.</p>
+          <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-controls="letter"><span>Open your letter</span></button>
+          <div class="letter" id="letter" hidden>
+            <label for="letter-text">Dear December me,</label>
+            <textarea id="letter-text" rows="7" maxlength="3000" placeholder="Start anywhere"></textarea>
+            <div class="sign">With love, <span id="sign-name">me</span></div>
+          </div>
+          <p class="small" id="letter-note" hidden>Only you can see this. It stays on this page and isn't saved or sent anywhere, so copy it before you leave if you'd like to keep it.</p>
+        </section>
+
+        <!-- Step 5: ready -->
+        <section class="step" id="step-5" aria-labelledby="h-5" hidden>
+          <h1 id="h-5" tabindex="-1">Your 2027 journal is ready.</h1>
+          <ul class="summary">
+            <li id="sum-cover"></li>
+            <li id="sum-room"></li>
+            <li id="sum-letter"></li>
+          </ul>
+          <button class="btn btn-line" id="copy" type="button" hidden>Copy my letter</button>
+          <p class="small" id="copy-status" role="status"></p>
+          <a class="btn btn-main" id="start" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start my journal, it's free</a>
+          <p class="small">Free. No ads. Private unless you share. This cover is a preview: you'll set up your journal once you've signed up.</p>
+          <button class="btn btn-quiet centre" id="restart" type="button">Start again</button>
+        </section>
+
+        <div class="nav" id="nav">
+          <button class="btn btn-quiet" id="back" type="button" hidden>Back</button>
+          <button class="btn btn-main" id="next" type="button">Continue</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Make your 2027 journal.
+    // Everything typed here lives in the `state` object below and nowhere else: it is never
+    // stored, sent, logged or put in a link. Reloading the page clears it. Words people type are
+    // only ever placed on the page as plain text (textContent), never as HTML.
+    (function () {
+      "use strict";
+
+      var COVERS = [
+        { id: "plum", name: "Plum leather", colour: "#3A1622", kind: "leather" },
+        { id: "forest", name: "Forest leather", colour: "#1F3326", kind: "leather" },
+        { id: "espresso", name: "Espresso leather", colour: "#2C1D17", kind: "leather" },
+        { id: "black", name: "Black leather", colour: "#0F0D11", kind: "leather" },
+        { id: "navy", name: "Navy leather", colour: "#151D36", kind: "leather" },
+        { id: "rose", name: "Rose suede", colour: "#6B3545", kind: "suede" },
+        { id: "leopard", name: "Leopard", colour: "#B5854A", kind: "leopard" },
+        { id: "midnight", name: "Midnight leopard", colour: "#1B1016", kind: "midnight" }
+      ];
+      var ROOM = ["Rest", "Friends", "Money goals", "Health", "A new job", "Travel", "Learning", "Fun"];
+      var LAST = 5;
+
+      function fresh() { return { step: 1, name: "", cover: "forest", room: {}, word: "", letter: "", open: false }; }
+      var state = fresh();
+
+      var $ = function (id) { return document.getElementById(id); };
+      var cover = $("cover"), stage = $("stage"), layout = $("main");
+
+      // Build the eight cover swatches and the eight "room for" pills once.
+      COVERS.forEach(function (c) {
+        var label = document.createElement("label");
+        label.className = "swatch";
+        label.setAttribute("data-kind", c.kind);
+        var input = document.createElement("input");
+        input.type = "radio"; input.name = "cover"; input.value = c.id;
+        input.addEventListener("change", function () { state.cover = c.id; draw(); });
+        var face = document.createElement("span");
+        face.style.setProperty("--c", c.colour);
+        var name = document.createElement("b");
+        name.className = "sr"; name.textContent = c.name;
+        label.appendChild(input); label.appendChild(face); label.appendChild(name);
+        $("swatches").appendChild(label);
+      });
+      ROOM.forEach(function (word) {
+        var label = document.createElement("label");
+        label.className = "chip";
+        var input = document.createElement("input");
+        input.type = "checkbox"; input.value = word;
+        input.addEventListener("change", function () { state.room[word] = input.checked; });
+        var face = document.createElement("span");
+        face.textContent = word;
+        label.appendChild(input); label.appendChild(face);
+        $("chips").appendChild(label);
+      });
+
+      function currentCover() {
+        for (var i = 0; i < COVERS.length; i++) if (COVERS[i].id === state.cover) return COVERS[i];
+        return COVERS[1];
+      }
+      function chosenRoom() { return ROOM.filter(function (word) { return state.room[word]; }); }
+
+      // Put the state on the page. Called after every change.
+      function draw() {
+        var name = state.name.trim(), word = state.word.trim(), c = currentCover(), step = state.step;
+        var whose = name ? name + "\u2019s" : "Your";
+
+        $("progress").textContent = "Step " + step + " of " + LAST;
+        Array.prototype.forEach.call($("bar").children, function (seg, i) { seg.className = i < step ? "on" : ""; });
+        for (var n = 1; n <= LAST; n++) $("step-" + n).hidden = n !== step;
+
+        // The journal: hidden on the letter step, smaller on the phone while choosing what to make room for.
+        stage.hidden = step === 4;
+        layout.classList.toggle("solo", step === 4);
+        cover.classList.toggle("small", step === 3);
+        cover.style.setProperty("--cover", c.colour);
+        cover.setAttribute("data-kind", c.kind);
+        cover.setAttribute("aria-label", whose + " 2027 journal in " + c.name.toLowerCase() + (word && step >= 3 ? ", with the word " + word : ""));
+        $("stamp-name").textContent = whose;
+        $("stamp-word").textContent = word;
+        $("stamp-word").hidden = !(word && step >= 3);
+
+        $("hello").textContent = name ? "Hello, " + name + "." : "Hello.";
+        $("picked").textContent = c.name;
+        Array.prototype.forEach.call(document.querySelectorAll('input[name="cover"]'), function (input) { input.checked = input.value === state.cover; });
+
+        // The letter.
+        var written = state.letter.trim().length > 0;
+        $("envelope").hidden = state.open;
+        $("envelope").setAttribute("aria-expanded", String(state.open));
+        $("envelope").style.setProperty("--cover", c.colour);
+        $("letter").hidden = !state.open;
+        $("letter-note").hidden = !state.open;
+        $("sign-name").textContent = name || "me";
+
+        // The last step.
+        $("h-5").textContent = name ? name + ", your 2027 journal is ready." : "Your 2027 journal is ready.";
+        $("sum-cover").textContent = "Your cover: " + c.name.toLowerCase() + (word ? ", with \u201C" + word + "\u201D as your word for the year." : ".");
+        var room = chosenRoom();
+        $("sum-room").textContent = room.length ? "Making room for: " + room.join(", ").toLowerCase() + "." : "A fresh page for whatever 2027 brings.";
+        $("sum-letter").textContent = written
+          ? "Your letter is still on this page. Copy it now, then paste it into your journal once you've signed up."
+          : "You can write your letter inside once you've signed up.";
+        $("copy").hidden = !written;
+
+        $("nav").hidden = step === LAST;
+        $("back").hidden = step === 1;
+        $("next").textContent = step === 4 ? (written ? "Continue" : "I\u2019ll write it later") : "Continue";
+      }
+
+      // Move to a step, and move keyboard and screen-reader focus to its heading.
+      function go(step) {
+        state.step = Math.max(1, Math.min(LAST, step));
+        draw();
+        var heading = $("h-" + state.step);
+        heading.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+
+      $("next").addEventListener("click", function () { go(state.step + 1); });
+      $("back").addEventListener("click", function () { go(state.step - 1); });
+      $("restart").addEventListener("click", function () {
+        state = fresh();
+        $("name").value = ""; $("word").value = ""; $("letter-text").value = ""; $("copy-status").textContent = "";
+        Array.prototype.forEach.call(document.querySelectorAll("#chips input"), function (input) { input.checked = false; });
+        go(1);
+      });
+
+      $("name").addEventListener("input", function (e) { state.name = e.target.value; draw(); });
+      $("word").addEventListener("input", function (e) { state.word = e.target.value; draw(); });
+      $("letter-text").addEventListener("input", function (e) { state.letter = e.target.value; draw(); });
+      // Enter in a one-line box moves on, as people expect.
+      ["name", "word"].forEach(function (id) {
+        $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go(state.step + 1); } });
+      });
+
+      $("envelope").addEventListener("click", function () {
+        state.open = true;
+        draw();
+        $("letter-text").focus();
+      });
+
+      // Copy the letter to the clipboard, so it can be pasted into the journal after signing up.
+      // (The clipboard is on the person's own device. Nothing is sent.)
+      $("copy").addEventListener("click", function () {
+        var status = $("copy-status"), text = "Dear December me,\n\n" + state.letter.trim() + "\n\nWith love, " + (state.name.trim() || "me");
+        function done() { status.textContent = "Copied. Paste it into your journal once you've signed up."; }
+        function failed() { status.textContent = "Couldn't copy it automatically. Go back a step, select your letter and copy it by hand."; }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, failed);
+        else failed();
+      });
+
+      // If a letter has been written, check before the page is closed or left, because it would be lost.
+      var leaving = false;
+      $("start").addEventListener("click", function () { leaving = true; });
+      window.addEventListener("beforeunload", function (e) {
+        if (!leaving && state.letter.trim()) { e.preventDefault(); e.returnValue = ""; }
+      });
+
+      draw();
+    })();
+  </script>
+</body>
+</html>

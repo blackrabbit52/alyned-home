@@ -322,6 +322,33 @@
       text-decoration: none; padding: 17px 34px; border-radius: 999px; border: 1px solid var(--blush-deep);
     }
     .cta-quiet:hover { background: var(--blush); }
+    .hero-2027 { margin-top: 14px; }
+    /* ---------- "Make your 2027 journal" band (added 27 Dec 2026) ----------
+       A dark green card with a small leather journal drawn in CSS. Its colours are fixed, not
+       taken from the page's colour themes, so the cream words always have strong contrast. */
+    .j27 { padding: 30px 0 70px; }
+    .j27-card { background: #2C4234; color: #F8F1EC; border-radius: 32px; padding: 44px 40px; display: flex; align-items: center; justify-content: center; gap: 44px; }
+    .j27-book {
+      position: relative; flex: none; width: 132px; height: 176px; border-radius: 3px 8px 8px 3px;
+      background-color: #3B2416; background-image: url(2027/covers/leather.webp); background-size: 132px; background-blend-mode: overlay;
+      box-shadow: 0 18px 30px rgba(0, 0, 0, .45), inset 0 2px 0 rgba(255, 255, 255, .1);
+    }
+    .j27-book::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; border-radius: 3px 0 0 3px; background: linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .15)); }
+    .j27-book::after { content: ""; position: absolute; right: 24px; bottom: -16px; width: 9px; height: 30px; background: #A4552F; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+    .j27-stitch { position: absolute; left: 16px; right: 7px; top: 7px; bottom: 7px; border: 1px dashed rgba(235, 211, 192, .55); border-radius: 4px; }
+    .j27-year { position: absolute; left: 16px; right: 7px; top: 38%; text-align: center; font-family: var(--logo); font-weight: 600; font-size: 22px; letter-spacing: 3px; color: #EBD3C0; }
+    .j27-words { max-width: 460px; }
+    .j27-words h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.15; color: #F8F1EC; }
+    .j27-words p { margin-top: 10px; font-size: 17px; font-weight: 300; color: #F8F1EC; }
+    .j27-go { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; margin-top: 22px; padding: 0 38px; border-radius: 999px; background: #F8F1EC; color: #1F3326; font-size: 16px; font-weight: 500; text-decoration: none; }
+    .j27-go:hover { background: #FFFFFF; }
+    .j27-go:focus-visible { outline: 3px solid #F3D583; outline-offset: 3px; }
+    html.high-contrast .j27-card { background: #14241A; }
+    html.high-contrast .j27-words p, html.high-contrast .j27-words h2 { color: #FFFFFF; }
+    @media (max-width: 640px) {
+      .j27-card { flex-direction: column; text-align: center; padding: 38px 24px 34px; gap: 34px; border-radius: 26px; }
+      .j27-go { width: 100%; max-width: 320px; }
+    }
     body, .card, header { transition: background-color .4s ease, color .4s ease; }
     /* The smallest phones: the buttons drop under the name instead of pushing the page sideways. */
     @media (max-width: 380px) { header { flex-wrap: wrap; row-gap: 10px; } .nav { width: 100%; justify-content: space-between; } }
@@ -987,6 +1014,10 @@
           <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a>
           <a class="cta-quiet" href="#story-title">See it move</a>
         </div>
+        <!-- Added 27 Dec 2026: the way in to the "Make your 2027 journal" page (the 2027 folder). On its own line so the two main buttons stay as they were. -->
+        <div class="hero-actions hero-2027 fly" data-fly="up">
+          <a class="cta-quiet" href="2027/">Make your 2027 journal</a>
+        </div>
         <p class="small-note">Free · no ads · private unless you share · works on any phone, iPad or computer · <a href="#get-title">how to add it to your phone</a></p>
         <div class="hero-ease" role="group" aria-labelledby="hero-ease-title">
           <p class="hero-ease-title" id="hero-ease-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14m0 0-3 6.5M12 14l3 6.5"/></svg>Make this page work for you</p>
@@ -1213,131 +1244,14 @@
       </section>
 
 
-      <section class="try" aria-labelledby="try-title">
-        <div class="section-head fly" data-fly="up">
-          <p class="eyebrow">Hands on</p>
-          <h2 id="try-title">Have a go, no account needed</h2>
-          <p class="peek-note">This is how Alyned feels. Nothing you do here is saved or sent anywhere.</p>
-        </div>
-
-        <div class="try-steps" role="tablist" aria-label="Try Alyned">
-          <button class="try-step" role="tab" type="button" id="try-tab-1" aria-controls="try-1" aria-selected="true"><span>1</span>Rate your focus areas</button>
-          <button class="try-step" role="tab" type="button" id="try-tab-2" aria-controls="try-2" aria-selected="false"><span>2</span>Set a little goal</button>
-          <button class="try-step" role="tab" type="button" id="try-tab-3" aria-controls="try-3" aria-selected="false"><span>3</span>Remind a friend</button>
-          <button class="try-step" role="tab" type="button" id="try-tab-4" aria-controls="try-4" aria-selected="false"><span>4</span>Keep it</button>
-        </div>
-
-        <div class="try-panel" role="tabpanel" id="try-1" aria-labelledby="try-tab-1">
-          <div class="wheel-demo">
-            <div class="wheel-box">
-              <svg id="wheel" viewBox="0 0 320 320" role="img" aria-labelledby="wheel-label"></svg>
-              <div class="wheel-center" aria-hidden="true"><strong id="wheel-score">–</strong><span>focus score</span></div>
-              <p id="wheel-label" class="sr-only">Your focus wheel. Rate each focus area below.</p>
-            </div>
-            <div class="wheel-controls">
-              <p class="try-lead">How is each focus area going, out of 10? Tap the wheel or use the sliders.</p>
-              <div id="wheel-sliders"></div>
-              <div class="focus-out" id="focus-out" hidden>
-                <p class="eyebrow">This week's focus</p>
-                <p class="focus-area" id="focus-area"></p>
-                <p class="focus-tip" id="focus-tip"></p>
-                <button class="try-next" type="button" data-go="2" id="to-goal">Set a little goal for it →</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="try-panel" role="tabpanel" id="try-2" aria-labelledby="try-tab-2" hidden>
-          <div class="goal-setup" id="goal-setup">
-            <p class="eyebrow">Your focus this week</p>
-            <h3 class="setup-area" id="setup-area">Health &amp; fitness</h3>
-            <p class="setup-why" id="setup-why">Your lowest score, so a little goal here makes the biggest difference.</p>
-            <p class="remind-label">Pick a little goal</p>
-            <div class="pick" data-pick="goal" id="goal-picks" role="radiogroup" aria-label="Pick a little goal"></div>
-            <p class="remind-label">Who's doing it with you?</p>
-            <div class="pick" data-pick="buddy" role="radiogroup" aria-label="Who's doing it with you">
-              <button type="button" role="radio" aria-checked="true" data-value="me">🙋🏾‍♀️ Just me</button>
-              <button type="button" role="radio" aria-checked="false" data-value="twin">👯‍♀️ Me &amp; my twin</button>
-              <button type="button" role="radio" aria-checked="false" data-value="club">👭🧑🏽‍🤝‍🧑🏾 My club</button>
-            </div>
-            <button class="try-send" type="button" id="start-goal">Start this goal together ✦</button>
-          </div>
-
-          <div class="goal-live" id="goal-live" hidden>
-            <p class="friend-tag"><span aria-hidden="true" id="friend-tag-emoji">👭</span> <span id="friend-tag-text">See how easy it is to check in with a friend</span></p>
-            <div class="water" id="water">
-              <div class="water-head">
-                <p class="goal-name" id="live-goal-name">🏋🏾‍♀️ Gym 3 times a week</p>
-                <p class="water-count" id="water-count" aria-live="polite">1 of 3 this week</p>
-              </div>
-              <div class="weights" id="weights" role="group" aria-label="Gym sessions this week. Tap the next weight to check in."></div>
-              <div class="water-bar" id="water-bar-wrap" aria-hidden="true"><span id="water-bar"></span></div>
-              <div class="week" id="week" hidden></div>
-              <div class="burst" aria-hidden="true"></div>
-              <div class="friend-row">
-                <span class="friend-avatar" aria-hidden="true" id="buddy-initial">A</span>
-                <p><strong id="buddy-name">Just you</strong> · <span id="buddy-status">done today · 5 day streak</span> <span id="goal-cheer"></span></p>
-              </div>
-            </div>
-          </div>
-          <p class="try-lead center" id="goal-line" aria-live="polite"></p>
-          <div class="center"><button class="try-next" type="button" data-go="3" id="to-keep" hidden>Next →</button></div>
-          <div class="center"><button class="try-back" type="button" id="change-goal" hidden>← Pick a different goal</button></div>
-        </div>
-
-        <div class="try-panel" role="tabpanel" id="try-3" aria-labelledby="try-tab-3" hidden>
-          <div class="remind">
-            <div class="remind-form">
-              <p class="try-lead">Nudge a friend to check in today. They get it as a notification on their phone.</p>
-              <p class="remind-label">Who?</p>
-              <div class="pick" data-pick="who" role="radiogroup" aria-label="Who to remind">
-                <button type="button" role="radio" aria-checked="true" data-value="me">🙋🏾‍♀️ Me</button>
-                <button type="button" role="radio" aria-checked="false" data-value="twin">👯‍♀️ My twin</button>
-                <button type="button" role="radio" aria-checked="false" data-value="club">👭🧑🏽‍🤝‍🧑🏾 My whole club</button>
-              </div>
-              <p class="remind-label">When, today?</p>
-              <div class="pick" data-pick="when" role="radiogroup" aria-label="What time">
-                <button type="button" role="radio" aria-checked="false" data-value="6pm">6pm</button>
-                <button type="button" role="radio" aria-checked="true" data-value="8pm">8pm</button>
-                <button type="button" role="radio" aria-checked="false" data-value="9:30pm">9:30pm</button>
-              </div>
-              <label class="remind-label" for="remind-text">Message</label>
-              <input class="remind-input" id="remind-text" type="text" maxlength="60" value="Don't forget your water 💧">
-              <button class="try-send" type="button" id="send-reminder">🔔 Set reminder</button>
-            </div>
-            <div class="phone-mini" aria-live="polite">
-              <div class="phone-mini-screen">
-                <p class="phone-mini-time" id="phone-time">20:00</p>
-                <p class="phone-mini-who" id="phone-who">Your phone</p>
-                <div class="notif" id="notif" hidden>
-                  <span class="notif-icon" aria-hidden="true"><img src="icon-192.png" alt="" width="34" height="34"></span>
-                  <div>
-                    <p class="notif-app">ALYNED · now</p>
-                    <p class="notif-title">🔔 From you</p>
-                    <p class="notif-body" id="notif-body"></p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="try-lead center" id="remind-line">Pick a friend and a time, then set the reminder.</p>
-          <div class="center"><button class="try-next" type="button" data-go="4" id="to-keep-2" hidden>Next →</button></div>
-        </div>
-
-        <div class="try-panel" role="tabpanel" id="try-4" aria-labelledby="try-tab-4" hidden>
-          <div class="keep">
-            <div class="keep-mini" aria-hidden="true">
-              <svg id="wheel-mini" viewBox="0 0 320 320"></svg>
-            </div>
-            <div>
-              <h3 id="keep-title">Love how that feels? Keep it.</h3>
-              <p id="keep-text">Create a free account to save your focus wheel, see how it changes each month, and invite a friend to your first shared goal.</p>
-              <div class="hero-actions keep-actions">
-                <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a>
-                <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
-              </div>
-              <p class="small-note">Free, private, and no ads. It takes a minute.</p>
-            </div>
+      <!-- "Make your 2027 journal" band, added 27 Dec 2026. The "Have a go, no account needed" section that was here has moved below the planners (see the note there). -->
+      <section class="j27" aria-labelledby="j27-title">
+        <div class="j27-card fly" data-fly="up">
+          <div class="j27-book" aria-hidden="true"><div class="j27-stitch"></div><div class="j27-year">2027</div></div>
+          <div class="j27-words">
+            <h2 id="j27-title">Make your 2027 journal.</h2>
+            <p>Put your name on it, choose a cover and write a letter to December you.</p>
+            <a class="j27-go" href="2027/" aria-label="Begin making your 2027 journal">Begin</a>
           </div>
         </div>
       </section>
@@ -1611,6 +1525,136 @@
           <p class="planner-hint">Tap one to use it. You’ll make your free account first.</p>
         </details>
         <p class="showcase-note">Or make your own template and share it with your club.</p>
+      </section>
+
+      <!-- Moved here on 27 Dec 2026 from above (after "Why Alyned"), to make room for the 2027 journal band. Nothing inside it changed. -->
+      <section class="try" aria-labelledby="try-title">
+        <div class="section-head fly" data-fly="up">
+          <p class="eyebrow">Hands on</p>
+          <h2 id="try-title">Have a go, no account needed</h2>
+          <p class="peek-note">This is how Alyned feels. Nothing you do here is saved or sent anywhere.</p>
+        </div>
+
+        <div class="try-steps" role="tablist" aria-label="Try Alyned">
+          <button class="try-step" role="tab" type="button" id="try-tab-1" aria-controls="try-1" aria-selected="true"><span>1</span>Rate your focus areas</button>
+          <button class="try-step" role="tab" type="button" id="try-tab-2" aria-controls="try-2" aria-selected="false"><span>2</span>Set a little goal</button>
+          <button class="try-step" role="tab" type="button" id="try-tab-3" aria-controls="try-3" aria-selected="false"><span>3</span>Remind a friend</button>
+          <button class="try-step" role="tab" type="button" id="try-tab-4" aria-controls="try-4" aria-selected="false"><span>4</span>Keep it</button>
+        </div>
+
+        <div class="try-panel" role="tabpanel" id="try-1" aria-labelledby="try-tab-1">
+          <div class="wheel-demo">
+            <div class="wheel-box">
+              <svg id="wheel" viewBox="0 0 320 320" role="img" aria-labelledby="wheel-label"></svg>
+              <div class="wheel-center" aria-hidden="true"><strong id="wheel-score">–</strong><span>focus score</span></div>
+              <p id="wheel-label" class="sr-only">Your focus wheel. Rate each focus area below.</p>
+            </div>
+            <div class="wheel-controls">
+              <p class="try-lead">How is each focus area going, out of 10? Tap the wheel or use the sliders.</p>
+              <div id="wheel-sliders"></div>
+              <div class="focus-out" id="focus-out" hidden>
+                <p class="eyebrow">This week's focus</p>
+                <p class="focus-area" id="focus-area"></p>
+                <p class="focus-tip" id="focus-tip"></p>
+                <button class="try-next" type="button" data-go="2" id="to-goal">Set a little goal for it →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="try-panel" role="tabpanel" id="try-2" aria-labelledby="try-tab-2" hidden>
+          <div class="goal-setup" id="goal-setup">
+            <p class="eyebrow">Your focus this week</p>
+            <h3 class="setup-area" id="setup-area">Health &amp; fitness</h3>
+            <p class="setup-why" id="setup-why">Your lowest score, so a little goal here makes the biggest difference.</p>
+            <p class="remind-label">Pick a little goal</p>
+            <div class="pick" data-pick="goal" id="goal-picks" role="radiogroup" aria-label="Pick a little goal"></div>
+            <p class="remind-label">Who's doing it with you?</p>
+            <div class="pick" data-pick="buddy" role="radiogroup" aria-label="Who's doing it with you">
+              <button type="button" role="radio" aria-checked="true" data-value="me">🙋🏾‍♀️ Just me</button>
+              <button type="button" role="radio" aria-checked="false" data-value="twin">👯‍♀️ Me &amp; my twin</button>
+              <button type="button" role="radio" aria-checked="false" data-value="club">👭🧑🏽‍🤝‍🧑🏾 My club</button>
+            </div>
+            <button class="try-send" type="button" id="start-goal">Start this goal together ✦</button>
+          </div>
+
+          <div class="goal-live" id="goal-live" hidden>
+            <p class="friend-tag"><span aria-hidden="true" id="friend-tag-emoji">👭</span> <span id="friend-tag-text">See how easy it is to check in with a friend</span></p>
+            <div class="water" id="water">
+              <div class="water-head">
+                <p class="goal-name" id="live-goal-name">🏋🏾‍♀️ Gym 3 times a week</p>
+                <p class="water-count" id="water-count" aria-live="polite">1 of 3 this week</p>
+              </div>
+              <div class="weights" id="weights" role="group" aria-label="Gym sessions this week. Tap the next weight to check in."></div>
+              <div class="water-bar" id="water-bar-wrap" aria-hidden="true"><span id="water-bar"></span></div>
+              <div class="week" id="week" hidden></div>
+              <div class="burst" aria-hidden="true"></div>
+              <div class="friend-row">
+                <span class="friend-avatar" aria-hidden="true" id="buddy-initial">A</span>
+                <p><strong id="buddy-name">Just you</strong> · <span id="buddy-status">done today · 5 day streak</span> <span id="goal-cheer"></span></p>
+              </div>
+            </div>
+          </div>
+          <p class="try-lead center" id="goal-line" aria-live="polite"></p>
+          <div class="center"><button class="try-next" type="button" data-go="3" id="to-keep" hidden>Next →</button></div>
+          <div class="center"><button class="try-back" type="button" id="change-goal" hidden>← Pick a different goal</button></div>
+        </div>
+
+        <div class="try-panel" role="tabpanel" id="try-3" aria-labelledby="try-tab-3" hidden>
+          <div class="remind">
+            <div class="remind-form">
+              <p class="try-lead">Nudge a friend to check in today. They get it as a notification on their phone.</p>
+              <p class="remind-label">Who?</p>
+              <div class="pick" data-pick="who" role="radiogroup" aria-label="Who to remind">
+                <button type="button" role="radio" aria-checked="true" data-value="me">🙋🏾‍♀️ Me</button>
+                <button type="button" role="radio" aria-checked="false" data-value="twin">👯‍♀️ My twin</button>
+                <button type="button" role="radio" aria-checked="false" data-value="club">👭🧑🏽‍🤝‍🧑🏾 My whole club</button>
+              </div>
+              <p class="remind-label">When, today?</p>
+              <div class="pick" data-pick="when" role="radiogroup" aria-label="What time">
+                <button type="button" role="radio" aria-checked="false" data-value="6pm">6pm</button>
+                <button type="button" role="radio" aria-checked="true" data-value="8pm">8pm</button>
+                <button type="button" role="radio" aria-checked="false" data-value="9:30pm">9:30pm</button>
+              </div>
+              <label class="remind-label" for="remind-text">Message</label>
+              <input class="remind-input" id="remind-text" type="text" maxlength="60" value="Don't forget your water 💧">
+              <button class="try-send" type="button" id="send-reminder">🔔 Set reminder</button>
+            </div>
+            <div class="phone-mini" aria-live="polite">
+              <div class="phone-mini-screen">
+                <p class="phone-mini-time" id="phone-time">20:00</p>
+                <p class="phone-mini-who" id="phone-who">Your phone</p>
+                <div class="notif" id="notif" hidden>
+                  <span class="notif-icon" aria-hidden="true"><img src="icon-192.png" alt="" width="34" height="34"></span>
+                  <div>
+                    <p class="notif-app">ALYNED · now</p>
+                    <p class="notif-title">🔔 From you</p>
+                    <p class="notif-body" id="notif-body"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="try-lead center" id="remind-line">Pick a friend and a time, then set the reminder.</p>
+          <div class="center"><button class="try-next" type="button" data-go="4" id="to-keep-2" hidden>Next →</button></div>
+        </div>
+
+        <div class="try-panel" role="tabpanel" id="try-4" aria-labelledby="try-tab-4" hidden>
+          <div class="keep">
+            <div class="keep-mini" aria-hidden="true">
+              <svg id="wheel-mini" viewBox="0 0 320 320"></svg>
+            </div>
+            <div>
+              <h3 id="keep-title">Love how that feels? Keep it.</h3>
+              <p id="keep-text">Create a free account to save your focus wheel, see how it changes each month, and invite a friend to your first shared goal.</p>
+              <div class="hero-actions keep-actions">
+                <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a>
+                <a class="cta-quiet" href="https://journal.alynedclub.com/sign-in">I have an account</a>
+              </div>
+              <p class="small-note">Free, private, and no ads. It takes a minute.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
 
