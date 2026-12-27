@@ -60,7 +60,12 @@
     .page { max-width: 460px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; padding: 16px 24px 24px; display: flex; flex-direction: column; }
     .top { display: flex; flex-direction: column; gap: 10px; }
     .top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .brand { font-family: var(--serif); font-weight: 600; font-size: 24px; letter-spacing: .02em; text-decoration: none; padding: 10px 0; min-height: 44px; display: inline-flex; align-items: center; }
+    .brand { font-family: var(--serif); font-weight: 600; font-size: 22px; letter-spacing: .02em; }
+    /* The way back to the homepage: a pill with the flower and "Home", like the Home button in the app. */
+    .home { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px; background: var(--cream); color: var(--dark); font-size: 16px; font-weight: 500; text-decoration: none; }
+    .home:hover { background: #fff; }
+    .home img { width: 20px; height: 20px; display: block; }
+    @media (max-width: 400px) { .brand { display: none; } }
     .progress { margin: 0; font-size: 15px; color: var(--soft); }
     .bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
     .bar span { height: 3px; border-radius: 2px; background: rgba(235, 211, 192, .25); }
@@ -81,13 +86,12 @@
        picture gives every leather colour its texture. Leopard covers are full-colour pictures. */
     .cover {
       position: relative; width: 190px; height: 254px; border-radius: 3px 10px 10px 3px; flex: none;
-      background-color: var(--cover); background-image: url(covers/leather.webp); background-size: 190px; background-blend-mode: overlay;
+      background-color: var(--cover); background-image: var(--tex, url(covers/leather.webp)); background-size: 190px; background-blend-mode: overlay;
       box-shadow: 0 26px 44px rgba(0, 0, 0, .7), 0 0 60px rgba(196, 124, 62, .22), inset 0 2px 0 rgba(255, 255, 255, .10);
       transition: background-color .35s ease, width .3s ease, height .3s ease;
     }
-    .cover[data-kind="suede"] { background-image: url(covers/suede.webp); background-size: 240px; }
-    .cover[data-kind="leopard"] { background-image: url(covers/leopard.webp); background-size: 200px; background-blend-mode: normal; }
-    .cover[data-kind="midnight"] { background-image: url(covers/midnight-leopard.webp); background-size: 200px; background-blend-mode: normal; }
+    /* A "print" cover (leopard, cow, croc, snake, silver) is a full-colour picture, shown as it is. */
+    .cover[data-kind="print"] { background-size: 230px; background-blend-mode: normal; }
     .cover.small { width: 150px; height: 200px; }
     /* Light falling across the cover from the top left. */
     .cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, .16), transparent 42%, rgba(0, 0, 0, .34)); pointer-events: none; }
@@ -95,8 +99,8 @@
     .stitch { position: absolute; left: 22px; right: 10px; top: 10px; bottom: 10px; border: 1px dashed rgba(235, 211, 192, .55); border-radius: 5px; }
     .ribbon { position: absolute; right: 34px; bottom: -22px; width: 12px; height: 40px; background: var(--ribbon); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
     .stamp { position: absolute; left: 32px; right: 20px; top: 26%; padding: 12px 6px; text-align: center; color: var(--foil); border-radius: 2px; z-index: 1; }
-    /* On the two leopard covers the lettering sits on a dark plate, so it is always readable. */
-    .cover[data-kind="leopard"] .stamp, .cover[data-kind="midnight"] .stamp { background: #120C0A; }
+    /* On the print covers the lettering sits on a dark plate, so it is always readable. */
+    .cover[data-kind="print"] .stamp { background: #120C0A; }
     .stamp-name { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 27px; line-height: 1.05; overflow-wrap: anywhere; }
     .stamp-year { font-family: var(--serif); font-weight: 600; font-size: 21px; letter-spacing: 3px; margin-top: 6px; }
     .stamp-word { font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; margin-top: 10px; overflow-wrap: anywhere; }
@@ -122,11 +126,9 @@
     .swatch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
     .swatch span {
       display: block; width: 100%; height: 100%; border-radius: 10px; border: 1px solid rgba(248, 241, 236, .45);
-      background-color: var(--c); background-image: url(covers/leather.webp); background-size: 120px; background-blend-mode: overlay;
+      background-color: var(--c); background-image: var(--tex, url(covers/leather.webp)); background-size: 120px; background-blend-mode: overlay;
     }
-    .swatch[data-kind="suede"] span { background-image: url(covers/suede.webp); }
-    .swatch[data-kind="leopard"] span { background-image: url(covers/leopard.webp); background-size: 110px; background-blend-mode: normal; }
-    .swatch[data-kind="midnight"] span { background-image: url(covers/midnight-leopard.webp); background-size: 110px; background-blend-mode: normal; }
+    .swatch[data-kind="print"] span { background-size: 130px; background-blend-mode: normal; }
     .swatch input:checked + span { box-shadow: 0 0 0 3px var(--ground), 0 0 0 5px var(--foil); }
     .swatch input:focus-visible + span { outline: 3px solid #F3D583; outline-offset: 6px; }
     .picked { margin: 4px 0 0; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 22px; }
@@ -181,6 +183,7 @@
       /* The amber light sits behind the journal, which is now on the left. */
       body { background: radial-gradient(ellipse 120% 90% at 50% 38%, transparent 50%, rgba(0, 0, 0, .55)), radial-gradient(ellipse 420px 400px at calc(50% - 250px) 52%, var(--glow), transparent 72%), var(--ground); }
       .cover { width: 270px; height: 360px; background-size: 270px; }
+      .cover[data-kind="print"] { background-size: 320px; }
       .cover.small { width: 270px; height: 360px; }
       .stamp-name, .cover.small .stamp-name { font-size: 38px; }
       .stamp-year, .cover.small .stamp-year { font-size: 28px; }
@@ -232,7 +235,8 @@
   <div class="page">
     <header class="top">
       <div class="top-row">
-        <a class="brand" href="../" aria-label="Alyned Club, back to the homepage">Alyned Club</a>
+        <a class="home" href="../" aria-label="Home, back to the Alyned Club homepage"><img src="../favicon.svg?v=3" alt="" width="20" height="20">Home</a>
+        <span class="brand">Alyned Club</span>
         <p class="progress" id="progress" aria-live="polite">Step 1 of 5</p>
       </div>
       <div class="bar" id="bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
@@ -338,15 +342,19 @@
     (function () {
       "use strict";
 
+      // The eight covers. "print" covers are full-colour pictures; "leather" ones lay a grey grain over
+      // a flat colour. All of them are drawn by the scripts in the covers folder (original artwork).
+      // Hidden on 27 Dec 2026, files kept: plum, black and navy leather, rose suede (suede.webp) and
+      // midnight leopard (midnight-leopard.webp). To bring one back, add its line here again.
       var COVERS = [
-        { id: "plum", name: "Plum leather", colour: "#3A1622", kind: "leather" },
-        { id: "forest", name: "Forest leather", colour: "#1F3326", kind: "leather" },
-        { id: "espresso", name: "Espresso leather", colour: "#2C1D17", kind: "leather" },
-        { id: "black", name: "Black leather", colour: "#0F0D11", kind: "leather" },
-        { id: "navy", name: "Navy leather", colour: "#151D36", kind: "leather" },
-        { id: "rose", name: "Rose suede", colour: "#6B3545", kind: "suede" },
-        { id: "leopard", name: "Leopard", colour: "#B5854A", kind: "leopard" },
-        { id: "midnight", name: "Midnight leopard", colour: "#1B1016", kind: "midnight" }
+        { id: "leopard", name: "Leopard", colour: "#C9995A", kind: "print", tex: "leopard.webp" },
+        { id: "cow", name: "Cow print", colour: "#F1E9DC", kind: "print", tex: "cow.webp" },
+        { id: "burgundy", name: "Burgundy croc", colour: "#5A1622", kind: "print", tex: "scales-burgundy.webp" },
+        { id: "black", name: "Black croc", colour: "#1B1A1D", kind: "print", tex: "scales-black.webp" },
+        { id: "snake", name: "Blush snake", colour: "#D9B9B4", kind: "print", tex: "snake.webp" },
+        { id: "silver", name: "Silver", colour: "#D9DADC", kind: "print", tex: "silver.webp" },
+        { id: "forest", name: "Forest leather", colour: "#1F3326", kind: "leather", tex: "leather.webp" },
+        { id: "espresso", name: "Espresso leather", colour: "#3B2416", kind: "leather", tex: "leather.webp" }
       ];
       var ROOM = ["Rest", "Friends", "Money goals", "Health", "A new job", "Travel", "Learning", "Fun"];
       var LAST = 5;
@@ -367,6 +375,7 @@
         input.addEventListener("change", function () { state.cover = c.id; draw(); });
         var face = document.createElement("span");
         face.style.setProperty("--c", c.colour);
+        face.style.setProperty("--tex", "url(covers/" + c.tex + ")");
         var name = document.createElement("b");
         name.className = "sr"; name.textContent = c.name;
         label.appendChild(input); label.appendChild(face); label.appendChild(name);
@@ -386,7 +395,7 @@
 
       function currentCover() {
         for (var i = 0; i < COVERS.length; i++) if (COVERS[i].id === state.cover) return COVERS[i];
-        return COVERS[1];
+        return COVERS[6]; // forest leather
       }
       function chosenRoom() { return ROOM.filter(function (word) { return state.room[word]; }); }
 
@@ -404,6 +413,7 @@
         layout.classList.toggle("solo", step === 4);
         cover.classList.toggle("small", step === 3);
         cover.style.setProperty("--cover", c.colour);
+        cover.style.setProperty("--tex", "url(covers/" + c.tex + ")");
         cover.setAttribute("data-kind", c.kind);
         cover.setAttribute("aria-label", whose + " 2027 journal in " + c.name.toLowerCase() + (word && step >= 3 ? ", with the word " + word : ""));
         $("stamp-name").textContent = whose;
@@ -418,7 +428,7 @@
         var written = state.letter.trim().length > 0;
         $("envelope").hidden = state.open;
         $("envelope").setAttribute("aria-expanded", String(state.open));
-        $("envelope").style.setProperty("--cover", c.colour);
+        $("envelope").style.setProperty("--cover", c.kind === "leather" ? c.colour : "#3B2416");
         $("letter").hidden = !state.open;
         $("letter-note").hidden = !state.open;
         $("sign-name").textContent = name || "me";
