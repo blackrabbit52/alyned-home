@@ -977,6 +977,41 @@
     /* Sentence case for the step and device tabs: easier to read than spaced-out capitals. */
     .try-step, .get-tab { text-transform: none; letter-spacing: 0; font-size: 14px; }
     @media (max-width: 520px) { .hero-ease { padding: 16px 12px 14px; } .hero-ease .ease-btn { padding: 0 14px; } }
+    /* ---------- Calmer on phones (27 Dec 2026) ----------
+       On a phone everything was drawn a size too big: headings, buttons, cards and the phone pictures
+       each filled the screen. This block only applies on narrow screens and only makes things
+       smaller and closer together. Reading text stays at 15px or more and every button stays at
+       least 44px tall. Remove this block to go back to how it was. */
+    @media (max-width: 560px) {
+      section { padding: 44px 0; }
+      .hero { padding-bottom: 48px; }
+      .closing { padding: 52px 0; }
+      .hero h1.hero-big { font-size: 31px; }
+      .hero .tagline { font-size: 16.5px; margin-top: 10px; }
+      .hero p.lead { font-size: 16px; }
+      .hero-actions { margin-top: 24px; gap: 10px; }
+      .hero-actions .cta, .cta-quiet, .cta { min-height: 48px; padding: 10px 24px; font-size: 15px; }
+      .hero-actions a { max-width: 264px; }
+      .groups-cta .cta, .groups-cta .cta-quiet { min-height: 48px; }
+      .section-head { margin-bottom: 24px; }
+      .section-head h2 { font-size: 25px; }
+      .why-lead, .ease-lead { font-size: 15.5px; }
+      .group-card { padding: 18px 18px 16px; }
+      .group-card h3 { font-size: 20px; }
+      .group-card p { font-size: 15px; }
+      .phone { width: min(220px, 58vw); border-radius: 32px; padding: 7px; }
+      .look { max-width: 200px; }
+      .family h2 { font-size: 26px; }
+      .family p { font-size: 15.5px; }
+      .closing h2 { font-size: 28px; }
+      .j27 { padding: 16px 0 44px; }
+      .j27-card { padding: 28px 20px 26px; gap: 24px; }
+      .j27-book { width: 104px; height: 139px; background-size: 104px; }
+      .j27-year { font-size: 18px; }
+      .j27-words h2 { font-size: 24px; }
+      .j27-words p { font-size: 15.5px; }
+      .j27-go { min-height: 48px; margin-top: 16px; }
+    }
   </style>
   <script>
     // Hide the stars before the page paints if someone turned them off last time.
