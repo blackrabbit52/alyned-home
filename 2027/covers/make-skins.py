@@ -1,5 +1,5 @@
 """More original cover textures for the 2027 journal, made entirely by code (no photos, nothing
-copied): a bolder leopard, cow print, glossy embossed scales in two colours, a soft snake print
+copied): a leopard, zebra and cow print, glossy embossed scales in two colours, a soft snake print
 and hammered silver. Each is a seamless full-colour tile.   python3 make-skins.py"""
 import os
 import numpy as np, cv2
@@ -54,29 +54,73 @@ def blotches(seed, big, cover, rough=0.35):
     edge = fur(seed + 2, 7) * 0.10
     return np.clip((a + edge - level) * 40, 0, 1)
 
+def warp(img, strength, cut, seed):
+    """Push the picture around by smooth noise, so drawn shapes go organic. Still seamless."""
+    dx = (smooth_noise(cut, seed) - 0.5) * strength
+    dy = (smooth_noise(cut, seed + 1) - 0.5) * strength
+    return cv2.remap(img, (xx + dx) % N, (yy + dy) % N, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+
+def stamp(mask, x, y, rx, ry, angle):
+    """A soft-edged oval, repeated at the tile's edges so the pattern joins up."""
+    for ox in (-N, 0, N):
+        for oy in (-N, 0, N):
+            cx, cy = x + ox, y + oy
+            if -90 < cx < N + 90 and -90 < cy < N + 90:
+                cv2.ellipse(mask, (int(cx * 4), int(cy * 4)), (int(rx * 4), int(ry * 4)), angle, 0, 360, 1.0, -1, cv2.LINE_AA, shift=2)
+
 def leopard():
-    # Bold, close-set markings: broken dark rings with a warmer middle, big enough to read at a glance.
-    r = np.random.default_rng(31)
+    # Rosettes the way they grow on a real coat: a warm brown patch, hugged by two to four thick
+    # black blotches that never quite close the ring; each a different size and leaning its own
+    # way, packed close, with small solid spots in the gaps and soft, hairy edges.
+    r = np.random.default_rng(131)
     pts = []
-    for _ in range(6000):
+    for _ in range(9000):
         p = r.random(2) * N
-        if all(min(abs(p[0] - q[0]), N - abs(p[0] - q[0])) ** 2 + min(abs(p[1] - q[1]), N - abs(p[1] - q[1])) ** 2 > 58 ** 2 for q in pts):
-            pts.append(p)
-    pts = np.array(pts)
-    d, gap, who = cells(pts)
-    size = (20 + 9 * np.random.default_rng(32).random(len(pts)))[who]            # each rosette its own size
-    wobble = (smooth_noise(10, 33) - 0.5) * 16
-    ring = np.abs(d + wobble - size) < (5.5 + 3 * smooth_noise(6, 34))            # an uneven band round each centre
-    breaks = smooth_noise(9, 35) > 0.56                                            # gaps, so no ring is whole
-    dark = (ring & ~breaks & (gap > 5)).astype(np.float32)
-    flecks = ((smooth_noise(26, 36) > 0.80) & (d > size + 12)).astype(np.float32) # small solid spots between
-    dark = np.clip(wblur(np.maximum(dark, flecks), 1.6) * 1.6 + fur(37, 7) * 0.5 - 0.25, 0, 1)
-    dark = np.clip(dark * 3, 0, 1)
-    middle = np.clip((size - 3 - d - wobble) / 8, 0, 1)
-    img = np.zeros((N, N, 3), np.float32) + rgb('#C9995A')
-    img = img * (1 - middle[..., None] * 0.75) + rgb('#9A6428') * middle[..., None] * 0.75
-    img = img * (1 - dark[..., None]) + rgb('#17100B') * dark[..., None]
-    img *= (1 + fur(38)[..., None] * 0.30 + (smooth_noise(3, 39)[..., None] - 0.5) * 0.18)
+        size = r.uniform(17, 30)
+        if all(min(abs(p[0] - q[0]), N - abs(p[0] - q[0])) ** 2 + min(abs(p[1] - q[1]), N - abs(p[1] - q[1])) ** 2 > (size + q[2] + 9) ** 2 for q in pts):
+            pts.append((p[0], p[1], size))
+    black = np.zeros((N, N), np.float32); patch = np.zeros((N, N), np.float32)
+    for x, y, size in pts:
+        lean = r.uniform(0, 180); squash = r.uniform(0.68, 1.0)
+        stamp(patch, x, y, size * 0.74, size * 0.74 * squash, lean)
+        pieces = int(r.choice([2, 3, 3, 3, 4])); start = r.uniform(0, 360); share = 360 / pieces
+        for k in range(pieces):
+            mid = np.radians(start + k * share + r.uniform(-14, 14))
+            span = share * r.uniform(0.5, 0.82)                         # how much of its share this blotch covers
+            for t in np.linspace(-span / 2, span / 2, 6):               # a blotch is a short run of fat ovals
+                a = mid + np.radians(t)
+                reach = size * r.uniform(0.92, 1.08)
+                bx = x + np.cos(a) * reach * np.cos(np.radians(lean)) - np.sin(a) * reach * squash * np.sin(np.radians(lean))
+                by = y + np.cos(a) * reach * np.sin(np.radians(lean)) + np.sin(a) * reach * squash * np.cos(np.radians(lean))
+                fat = size * r.uniform(0.2, 0.33)
+                stamp(black, bx, by, fat, fat * r.uniform(0.75, 1.0), r.uniform(0, 180))
+    spots = 0
+    for _ in range(5000):                                               # solid spots in the spaces between
+        p = r.random(2) * N
+        if all(min(abs(p[0] - q[0]), N - abs(p[0] - q[0])) ** 2 + min(abs(p[1] - q[1]), N - abs(p[1] - q[1])) ** 2 > (q[2] * 1.38 + 8) ** 2 for q in pts):
+            stamp(black, p[0], p[1], r.uniform(3.5, 7), r.uniform(3, 5.5), r.uniform(0, 180)); pts.append((p[0], p[1], 5)); spots += 1
+            if spots > 110: break
+    black = warp(wblur(black, 1.0), 13, 9, 132); patch = warp(wblur(patch, 3.0), 13, 9, 132)
+    hair = fur(133, 7)
+    black = np.clip((black + hair * 0.55 - 0.42) * 7, 0, 1)             # cut to a crisp shape with hairy edges
+    patch = np.clip((patch - 0.30) * 2.4, 0, 1)
+    ground = np.zeros((N, N, 3), np.float32) + rgb('#D6A867')
+    ground = ground * (1 - 0.30 * smooth_noise(2.2, 134)[..., None]) + rgb('#EBCB96') * 0.30 * smooth_noise(2.2, 134)[..., None]   # paler and deeper areas
+    img = ground * (1 - patch[..., None] * 0.86) + rgb('#99602A') * patch[..., None] * 0.86
+    img = img * (1 - black[..., None]) + rgb('#1A120C') * black[..., None]
+    img *= (1 + fur(135, 9)[..., None] * 0.34 + (smooth_noise(3, 136)[..., None] - 0.5) * 0.16)
+    return img
+
+def zebra():
+    # Stripes that wander, fork and taper, as on a hide: straight bands bent by smooth noise, with
+    # their width changing along the way. An exact number of bands fits the tile, so it joins up.
+    bend = (smooth_noise(2.0, 141) - 0.5) * 150 + (smooth_noise(5.5, 142) - 0.5) * 34
+    wave = np.sin((xx + bend + yy * 0.0) * (2 * np.pi * 7 / N))
+    width = (smooth_noise(3.0, 143) - 0.5) * 1.1                       # thicker here, thinner there; forks where it flips
+    edge = fur(144, 9) * 0.5
+    dark = np.clip((wave + width + edge) * 5 + 0.5, 0, 1)
+    img = (np.zeros((N, N, 3), np.float32) + rgb('#F2EBDD')) * (1 - dark[..., None]) + rgb('#17130F') * dark[..., None]
+    img *= (1 + fur(145, 11)[..., None] * 0.24 + (smooth_noise(3, 146)[..., None] - 0.5) * 0.10)
     return img
 
 def cow():
@@ -135,6 +179,7 @@ def silver():
     return v[..., None] * rgb('#D9DADC')
 
 save('leopard.webp', leopard())
+save('zebra.webp', zebra())
 save('cow.webp', cow())
 save('scales-burgundy.webp', scales(rgb('#5A1622'), rgb('#1C0509'), rgb('#F0B0B8'), 51))
 save('scales-black.webp', scales(rgb('#1B1A1D'), rgb('#030303'), rgb('#C8CCD4'), 52))
