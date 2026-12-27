@@ -119,7 +119,7 @@
     .inside { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .inside li { border: 1px solid rgba(235, 211, 192, .4); border-radius: 8px; padding: 9px 12px; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 19px; background: rgba(18, 10, 5, .55); }
 
-    /* ---------- Step 2: the eight covers (real radio buttons, drawn as swatches) ---------- */
+    /* ---------- Step 2: the covers (real radio buttons, drawn as swatches) ---------- */
     fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
     .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; justify-items: center; margin-top: 6px; }
     .swatch { position: relative; width: 60px; height: 60px; cursor: pointer; }
@@ -342,10 +342,9 @@
     (function () {
       "use strict";
 
-      // The eight covers. "print" covers are full-colour pictures; "leather" ones lay a grey grain over
+      // The twelve covers. "print" covers are full-colour pictures; "leather" ones lay a grey grain over
       // a flat colour. All of them are drawn by the scripts in the covers folder (original artwork).
-      // Hidden on 27 Dec 2026, files kept: plum, black and navy leather, rose suede (suede.webp) and
-      // midnight leopard (midnight-leopard.webp). To bring one back, add its line here again.
+      // Rose suede (suede.webp) is hidden, its file kept. To bring it back, add its line here again.
       var COVERS = [
         { id: "leopard", name: "Leopard", colour: "#C9995A", kind: "print", tex: "leopard.webp" },
         { id: "cow", name: "Cow print", colour: "#F1E9DC", kind: "print", tex: "cow.webp" },
@@ -354,7 +353,11 @@
         { id: "snake", name: "Blush snake", colour: "#D9B9B4", kind: "print", tex: "snake.webp" },
         { id: "silver", name: "Silver", colour: "#D9DADC", kind: "print", tex: "silver.webp" },
         { id: "forest", name: "Forest leather", colour: "#1F3326", kind: "leather", tex: "leather.webp" },
-        { id: "espresso", name: "Espresso leather", colour: "#3B2416", kind: "leather", tex: "leather.webp" }
+        { id: "espresso", name: "Espresso leather", colour: "#3B2416", kind: "leather", tex: "leather.webp" },
+        { id: "navy", name: "Midnight blue leather", colour: "#151D36", kind: "leather", tex: "leather.webp" },
+        { id: "black-leather", name: "Black leather", colour: "#0F0D11", kind: "leather", tex: "leather.webp" },
+        { id: "plum", name: "Plum leather", colour: "#3A1622", kind: "leather", tex: "leather.webp" },
+        { id: "midnight", name: "Midnight leopard", colour: "#1B1016", kind: "print", tex: "midnight-leopard.webp" }
       ];
       var ROOM = ["Rest", "Friends", "Money goals", "Health", "A new job", "Travel", "Learning", "Fun"];
       var LAST = 5;
