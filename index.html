@@ -1076,7 +1076,9 @@
         </div>
 
         <p class="small-note">Free · no ads · private unless you share · works on any phone, iPad or computer · <a href="#get-title">how to add it to your phone</a></p>
-        <div class="hero-ease" role="group" aria-labelledby="hero-ease-title">
+        <!-- Hidden on 28 Dec 2026 at Jaynie's request (said twice): the "Comfortable for everyone" section
+             lower down shows the same thing in full. Take away  hidden style="display:none"  to bring it back. -->
+        <div class="hero-ease" role="group" aria-labelledby="hero-ease-title" hidden style="display:none">
           <p class="hero-ease-title" id="hero-ease-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14m0 0-3 6.5M12 14l3 6.5"/></svg>Make this page work for you</p>
           <div class="hero-ease-row">
             <button class="ease-btn" type="button" data-ease="calm" aria-pressed="false">Calm mode</button>
@@ -1087,16 +1089,16 @@
           <p class="hero-ease-note" id="hero-ease-note" aria-live="polite"><a href="#ease-title">See every accessibility feature</a></p>
         </div>
         <figure class="hero-shot">
-          <img src="screens/v5/alyned-devices-1200.webp" srcset="screens/v5/alyned-devices-1200.webp 1200w, screens/v5/alyned-devices.webp 2400w" sizes="(max-width: 1040px) 100vw, 1000px" alt="Alyned on a laptop and two phones: the Today page with check-ins and clubs, and the Goals page with daily goals to check in on" width="2400" height="1350" fetchpriority="high" decoding="async">
+          <img src="screens/v6/alyned-devices-1200.webp" srcset="screens/v6/alyned-devices-1200.webp 1200w, screens/v6/alyned-devices.webp 2400w" sizes="(max-width: 1040px) 100vw, 1000px" alt="Alyned on a laptop and two phones: the Today page with check-ins and clubs, and the Journal page with journals that look like books, in zebra, green leather and leopard covers" width="2400" height="1350" fetchpriority="high" decoding="async">
           <figcaption>The real app, used by friends, clubs and groups around the world.</figcaption>
         </figure>
         <div class="stage fly" data-fly="zoom" hidden style="display:none">
           <div class="chip chip-a" aria-hidden="true"><span class="chip-dot"></span>Maya checked in</div>
           <div class="chip chip-b" aria-hidden="true">Her Strength · showing up this week</div>
           <div class="phone tilt">
-            <video class="clip" muted playsinline loop preload="none" poster="video/checkin.webp" width="540" height="1168"
+            <video class="clip" muted playsinline loop preload="none" poster="video/v2/checkin.webp" width="540" height="1168"
               aria-label="A short recording of Alyned on a phone: the Today page, then a tap on Check in for a daily goal.">
-              <source src="video/checkin.mp4" type="video/mp4">
+              <source src="video/v2/checkin.mp4" type="video/mp4">
             </video>
           </div>
           <div class="chip chip-c" aria-hidden="true">Dissertation crew · 500 words a day</div>
@@ -1164,7 +1166,7 @@
           </article>
           <article class="group-card fly" data-fly="up">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10.3 5.2 7.8 4.6 4 4.800V18c3.8-.2 6.3.4 8 1.700M12 6.500c1.7-1.3 4.2-1.9 8-1.700V18c-3.8-.2-6.3.4-8 1.700M12 6.500v13.2"/></svg>
-            <h3>Faith and study groups</h3>
+            <h3>Study and reading groups</h3>
             <p>Reading plans, reflection journals and reminders for when you meet. Use your own templates and your own words.</p>
           </article>
           <article class="group-card fly" data-fly="swipe-right">
@@ -1198,8 +1200,8 @@
           </div>
           <div class="story-phone">
             <div class="phone tilt">
-              <video class="clip" id="story-clip" muted playsinline preload="none" poster="video/checkin.webp" width="540" height="1168"
-                aria-label="A short recording of Alyned on a phone showing the step you chose." src="video/checkin.mp4"></video>
+              <video class="clip" id="story-clip" muted playsinline preload="none" poster="video/v2/checkin.webp" width="540" height="1168"
+                aria-label="A short recording of Alyned on a phone showing the step you chose." src="video/v2/checkin.mp4"></video>
             </div>
           </div>
         </div>
@@ -1234,19 +1236,19 @@
           <button class="tab" id="tab-night" type="button" role="tab" aria-selected="false" aria-controls="look-night" tabindex="-1">Black and white</button>
         </div>
         <figure class="look" id="look-before" role="tabpanel" aria-labelledby="tab-before">
-          <div class="phone"><img src="screens/v5/a11y-before.webp" alt="Today in the Alyned app as it normally looks: sage green and cream, with serif headings" width="1170" height="2532" loading="lazy" decoding="async"></div>
+          <div class="phone"><img src="screens/v6/a11y-before.webp" alt="Today in the Alyned app as it normally looks: sage green and cream, with serif headings" width="1170" height="2532" loading="lazy" decoding="async"></div>
           <figcaption><strong>Out of the box</strong>Calm sage and cream, with nothing moving unless you want it.</figcaption>
         </figure>
         <figure class="look" id="look-after" role="tabpanel" aria-labelledby="tab-after" hidden>
-          <div class="phone"><img src="screens/v5/a11y-after.webp" alt="The same Today screen with accessibility on: bold plain lettering, darker text, stronger outlines, a warm cream background and no floating stars" width="1170" height="2532" loading="lazy" decoding="async"></div>
+          <div class="phone"><img src="screens/v6/a11y-after.webp" alt="The same Today screen with accessibility on: bold plain lettering, darker text, stronger outlines, a warm cream background and no floating stars" width="1170" height="2532" loading="lazy" decoding="async"></div>
           <figcaption><strong>Easier to read</strong>Calm mode, high contrast, easy read and soft cream pages, all switched on.</figcaption>
         </figure>
         <figure class="look" id="look-quiet" role="tabpanel" aria-labelledby="tab-quiet" hidden>
-          <div class="phone"><img src="screens/v5/mono-calm.webp" alt="Today in the Mono theme with calm mode on: black, white and grey, with nothing moving" width="1170" height="2532" loading="lazy" decoding="async"></div>
+          <div class="phone"><img src="screens/v6/mono-calm.webp" alt="Today in the Mono theme with calm mode on: black, white and grey, with nothing moving" width="1170" height="2532" loading="lazy" decoding="async"></div>
           <figcaption><strong>For the days you need it quiet</strong>Mono strips Alyned back to black, white and grey, and calm mode stops everything moving.</figcaption>
         </figure>
         <figure class="look" id="look-night" role="tabpanel" aria-labelledby="tab-night" hidden>
-          <div class="phone"><img src="screens/v5/mono-night.webp" alt="Today in the Mono Night theme: a pure black background, white words and a soft white glow around the buttons" width="1170" height="2532" loading="lazy" decoding="async"></div>
+          <div class="phone"><img src="screens/v6/mono-night.webp" alt="Today in the Mono Night theme: a pure black background, white words and a soft white glow around the buttons" width="1170" height="2532" loading="lazy" decoding="async"></div>
           <figcaption><strong>Black and white, high contrast</strong>Mono Night is pure black with white words and a soft white shine. Easy on tired eyes and sharp to read.</figcaption>
         </figure>
         <!-- 27 Dec 2026: the list of eight features now opens on a tap, so the section is one picture and one line. -->
@@ -1322,7 +1324,9 @@
 
 
       <!-- "Make your 2027 journal" band, added 27 Dec 2026. The "Have a go, no account needed" section that was here has moved below the planners (see the note there). -->
-      <section class="j27" aria-labelledby="j27-title">
+      <!-- Hidden on 28 Dec 2026 at Jaynie's request (said twice): the "Make your 2027 journal" button in the
+           hero already goes there. Take away  hidden style="display:none"  to bring it back. -->
+      <section class="j27" aria-labelledby="j27-title" hidden style="display:none">
         <div class="j27-card fly" data-fly="up">
           <div class="j27-book" aria-hidden="true"><div class="j27-stitch"></div><div class="j27-year">2027</div></div>
           <div class="j27-words">
@@ -1558,19 +1562,21 @@
           <button class="tab" id="tab-money" type="button" role="tab" aria-selected="true" aria-controls="planners-money">💷 Money</button>
           <button class="tab" id="tab-career" type="button" role="tab" aria-selected="false" aria-controls="planners-career" tabindex="-1">💼 Career</button>
         </div>
+        <!-- The planner pictures were re-shot on 28 Dec 2026 from today's app, each in a different colour theme
+             (sage, ocean, lavender, deep sea, peach). The older pink set is still in screens/v3. -->
         <div class="swipe" id="planners-money" role="tabpanel" aria-labelledby="tab-money">
         <button class="swipe-arrow swipe-prev" type="button" aria-label="Previous">‹</button>
         <div class="crew-track" tabindex="0" aria-label="Money planners, scroll sideways for more">
           <figure class="crew">
-            <div class="phone"><img src="screens/v3/plan-salary.webp" alt="A Salary breakdown page in the Alyned app: take-home pay worked out from a yearly salary, then split into rent, bills, food, savings and fun" width="1170" height="2532" loading="lazy" decoding="async"></div>
+            <div class="phone"><img src="screens/v6/plan-salary.webp" alt="A Salary breakdown page in the Alyned app: take-home pay worked out from a yearly salary, then split into rent, bills, food, savings and fun" width="1170" height="2532" loading="lazy" decoding="async"></div>
             <figcaption><strong>Salary breakdown</strong>Type your salary. It estimates your take-home pay, then you split it into pots.</figcaption>
           </figure>
           <figure class="crew">
-            <div class="phone"><img src="screens/v3/plan-salary-sums.webp" alt="The foot of the Salary breakdown: planned 1,670 pounds, left over 423.30, and a bar for each pot showing its share of pay" width="1170" height="2532" loading="lazy" decoding="async"></div>
+            <div class="phone"><img src="screens/v6/plan-salary-sums.webp" alt="The foot of the Salary breakdown: planned 1,670 pounds, left over 423.30, and a bar for each pot showing its share of pay" width="1170" height="2532" loading="lazy" decoding="async"></div>
             <figcaption><strong>What’s left over</strong>See what’s planned, what’s left, and each pot as a share of your pay.</figcaption>
           </figure>
           <figure class="crew">
-            <div class="phone"><img src="screens/v3/plan-budget.webp" alt="A Monthly budget page in the Alyned app: money in from salary and tutoring, then money out against a budget" width="1170" height="2532" loading="lazy" decoding="async"></div>
+            <div class="phone"><img src="screens/v6/plan-budget.webp" alt="A Monthly budget page in the Alyned app: money in from salary and tutoring, then money out against a budget" width="1170" height="2532" loading="lazy" decoding="async"></div>
             <figcaption><strong>Monthly budget</strong>Money in, money out, bills ticked off as they’re paid.</figcaption>
           </figure>
         </div>
@@ -1580,15 +1586,15 @@
         <button class="swipe-arrow swipe-prev" type="button" aria-label="Previous">‹</button>
         <div class="crew-track" tabindex="0" aria-label="Career planners, scroll sideways for more">
           <figure class="crew">
-            <div class="phone"><img src="screens/v3/plan-workday.webp" alt="A Work day page in the Alyned app: top three for today and the day laid out hour by hour" width="1170" height="2532" loading="lazy" decoding="async"></div>
+            <div class="phone"><img src="screens/v6/plan-workday.webp" alt="A Work day page in the Alyned app: top three for today and the day laid out hour by hour" width="1170" height="2532" loading="lazy" decoding="async"></div>
             <figcaption><strong>Work day</strong>Your top three, the day in hours, and a list for before you log off.</figcaption>
           </figure>
           <figure class="crew">
-            <div class="phone"><img src="screens/v3/plan-analyst.webp" alt="A Data analyst day page in the Alyned app: top three, requests and tickets, and queries and dashboards to build" width="1170" height="2532" loading="lazy" decoding="async"></div>
+            <div class="phone"><img src="screens/v6/plan-analyst.webp" alt="A Data analyst day page in the Alyned app: top three, requests and tickets, and queries and dashboards to build" width="1170" height="2532" loading="lazy" decoding="async"></div>
             <figcaption><strong>Data analyst day</strong>Requests, reports to build, and checks to run before you send anything.</figcaption>
           </figure>
           <figure class="crew">
-            <div class="phone"><img src="screens/v3/plan-project.webp" alt="A Project planner page in the Alyned app: the goal, who is involved and milestones to tick off" width="1170" height="2532" loading="lazy" decoding="async"></div>
+            <div class="phone"><img src="screens/v6/plan-project.webp" alt="A Project planner page in the Alyned app: the goal, who is involved and milestones to tick off" width="1170" height="2532" loading="lazy" decoding="async"></div>
             <figcaption><strong>Project planner</strong>The goal, the people, milestones, key dates and the budget.</figcaption>
           </figure>
         </div>
@@ -1740,7 +1746,9 @@
 
 
 
-      <section aria-labelledby="family-title">
+      <!-- Hidden on 28 Dec 2026 at Jaynie's request (said twice): the line under the hero buttons already
+           says free, no ads and private. Take away  hidden style="display:none"  to bring it back. -->
+      <section aria-labelledby="family-title" hidden style="display:none">
         <div class="family">
           <p class="eyebrow">Made for your people</p>
           <h2 id="family-title">Private. Ad-free. Yours.</h2>
@@ -2724,7 +2732,7 @@
     var story = document.getElementById("story-clip"), steps = [].slice.call(document.querySelectorAll(".step"));
     function choose(b, byHand) {
       steps.forEach(function (o) { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
-      story.poster = "video/" + b.dataset.clip + ".webp"; story.src = "video/" + b.dataset.clip + ".mp4"; story.load();
+      /* The six clips were re-recorded on 28 Dec 2026 from the app as it is now; the older set is still in video/. */ story.poster = "video/v2/" + b.dataset.clip + ".webp"; story.src = "video/v2/" + b.dataset.clip + ".mp4"; story.load();
       if (byHand) { var box = story.getBoundingClientRect(); if (box.top < 0 || box.bottom > innerHeight) story.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }); }
       sync(story);
     }
