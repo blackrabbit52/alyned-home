@@ -704,6 +704,17 @@
     .swipe-arrow:hover { background: var(--blush); }
     .swipe-arrow:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
     .swipe-arrow[disabled] { opacity: .3; cursor: default; }
+    /* Page dots under each sideways row: where you are, how many there are, and a tap jumps to one.
+       Added 28 Dec 2026: on a phone there were no arrows, so nothing said there was more to see. */
+    .swipe-dots { display: flex; justify-content: center; gap: 2px; margin-top: 2px; }
+    .swipe-dot { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 50%; }
+    .swipe-dot::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--line); box-shadow: inset 0 0 0 1px var(--muted); transition: width .2s ease, background .2s ease; }
+    .swipe-dot[aria-current="true"]::before { width: 22px; background: var(--plum); box-shadow: none; }
+    .swipe-dot:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
+    /* Everything already fits: nothing to page through, so no arrows and no dots. */
+    .swipe.fits .swipe-arrow, .swipe.fits .swipe-dots { display: none; }
+    .swipe.fits .crew-track { justify-content: center; }
+    @media (prefers-reduced-motion: reduce) { .swipe-dot::before { transition: none; } }
     .swipe-prev { left: -14px; }
     .swipe-next { right: -14px; }
     /* Tabs: pick one thing to look at instead of scrolling past all of them. */
@@ -2108,14 +2119,45 @@
         var prev = box.querySelector('.swipe-prev');
         var next = box.querySelector('.swipe-next');
         if (!track || !prev || !next) return;
+        var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+        function how() { return calm && calm.matches ? 'auto' : 'smooth'; }
         function step(direction) {
           var item = track.querySelector('.crew');
           var amount = item ? item.getBoundingClientRect().width + 26 : 260;
-          track.scrollBy({ left: direction * amount, behavior: 'smooth' });
+          track.scrollBy({ left: direction * amount, behavior: how() });
         }
+        // One dot per phone, under the row.
+        var cards = Array.prototype.slice.call(track.querySelectorAll('.crew'));
+        var dots = document.createElement('div');
+        dots.className = 'swipe-dots';
+        dots.setAttribute('role', 'group');
+        dots.setAttribute('aria-label', 'Choose which one to show');
+        var dotList = cards.map(function (card, i) {
+          var name = card.querySelector('figcaption strong');
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'swipe-dot';
+          dot.setAttribute('aria-label', (i + 1) + ' of ' + cards.length + (name ? ': ' + name.textContent : ''));
+          dot.addEventListener('click', function () {
+            track.scrollTo({ left: card.offsetLeft - track.offsetLeft - (track.clientWidth - card.offsetWidth) / 2, behavior: how() });
+          });
+          dots.appendChild(dot);
+          return dot;
+        });
+        box.appendChild(dots);
         function ends() {
           prev.disabled = track.scrollLeft < 8;
           next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+          box.classList.toggle('fits', track.scrollWidth <= track.clientWidth + 2);
+          // The dot for whichever phone is nearest the middle. At either end, the first or last.
+          var middle = track.scrollLeft + track.clientWidth / 2, best = 0, gap = Infinity;
+          cards.forEach(function (card, i) {
+            var d = Math.abs(card.offsetLeft - track.offsetLeft + card.offsetWidth / 2 - middle);
+            if (d < gap) { gap = d; best = i; }
+          });
+          if (prev.disabled) best = 0;
+          else if (next.disabled) best = cards.length - 1;
+          dotList.forEach(function (dot, i) { if (i === best) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
         }
         prev.addEventListener('click', function () { step(-1); });
         next.addEventListener('click', function () { step(1); });
