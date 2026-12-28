@@ -123,6 +123,64 @@ def zebra():
     img *= (1 + fur(145, 11)[..., None] * 0.24 + (smooth_noise(3, 146)[..., None] - 0.5) * 0.10)
     return img
 
+def long_fur(seed, length=17, steep=3):
+    """Longer hairs lying mostly downwards (a coat brushed one way), centred on zero."""
+    fine = np.random.default_rng(seed).random((N, N)).astype(np.float32)
+    k = np.zeros((length, length), np.float32)
+    for i in range(length): k[i, int(np.clip(length // 2 + (i - length // 2) / steep, 0, length - 1))] = 1
+    k /= k.sum()
+    return cv2.filter2D(np.pad(fine, length, mode='wrap'), -1, k)[length:-length, length:-length] - 0.5
+
+def deer():
+    # A fawn's coat: warm chestnut fur lying one way, with soft white spots in loose, uneven rows.
+    # The spots are feathered into the coat hair by hair, not stamped on.
+    r = np.random.default_rng(151)
+    spots = np.zeros((N, N), np.float32)
+    rows, per = 7, 6
+    for row in range(rows):
+        for col in range(per):
+            if r.random() < 0.12: continue                               # a gap here and there
+            x = (col + 0.5 + (0.5 if row % 2 else 0) + r.uniform(-0.28, 0.28)) * N / per
+            y = (row + 0.5 + r.uniform(-0.3, 0.3)) * N / rows
+            stamp(spots, x % N, y % N, r.uniform(6.5, 11), r.uniform(9, 15.5), r.uniform(-14, 14))
+    spots = warp(wblur(spots, 2.6), 9, 8, 152)
+    hair = long_fur(153)
+    spots = np.clip((spots + hair * 0.9 - 0.36) * 4.2, 0, 1)             # ragged, hairy edges
+    tone = smooth_noise(1.8, 154)[..., None]
+    coat = (np.zeros((N, N, 3), np.float32) + rgb('#A9682F')) * (1 - tone * 0.55) + rgb('#C98E52') * tone * 0.55
+    coat = coat * (1 - 0.22 * smooth_noise(5, 155)[..., None]) + rgb('#7C4520') * 0.22 * smooth_noise(5, 155)[..., None]
+    img = coat * (1 - spots[..., None] * 0.93) + rgb('#F6EBDA') * spots[..., None] * 0.93
+    img *= (1 + long_fur(156)[..., None] * 0.62 + fur(157, 7)[..., None] * 0.14)
+    return img
+
+def giraffe():
+    # Big uneven patches with pale lines running between them, each patch darker towards its middle.
+    r = np.random.default_rng(161)
+    pts = []
+    for _ in range(4000):
+        p = r.random(2) * N
+        if all(min(abs(p[0] - q[0]), N - abs(p[0] - q[0])) ** 2 + min(abs(p[1] - q[1]), N - abs(p[1] - q[1])) ** 2 > 78 ** 2 for q in pts):
+            pts.append(p)
+    d, gap, who = cells(np.array(pts))
+    gap = warp(gap, 10, 7, 162)
+    line = 9 + 5 * smooth_noise(4, 163)                                  # the pale lines are wider in places
+    patch = np.clip((gap - line + fur(164, 7) * 3) / 2.5, 0, 1)
+    deep = np.clip((gap - line) / 46, 0, 1)[..., None]
+    each = (np.random.default_rng(165).random(len(pts)).astype(np.float32) - 0.5)[who][..., None] * 0.16
+    brown = (rgb('#B26A2C') * (1 - deep * 0.5) + rgb('#7A3F18') * deep * 0.5) * (1 + each)
+    img = (np.zeros((N, N, 3), np.float32) + rgb('#F1DDB6')) * (1 - patch[..., None]) + brown * patch[..., None]
+    img *= (1 + fur(166, 9)[..., None] * 0.28 + (smooth_noise(3, 167)[..., None] - 0.5) * 0.12)
+    return img
+
+def hide():
+    # A brown-and-cream cowhide: the same kind of blotch as the black cow print, in chestnut.
+    b = blotches(171, 2.4, 0.46)
+    tone = smooth_noise(3, 172)[..., None]
+    brown = rgb('#8B4A22') * (1 - tone * 0.4) + rgb('#B06A35') * tone * 0.4
+    img = (np.zeros((N, N, 3), np.float32) + rgb('#F3E9D9')) * (1 - b[..., None]) + brown * b[..., None]
+    img *= (1 + long_fur(173, 15, 2)[..., None] * 0.5 + (smooth_noise(3, 174)[..., None] - 0.5) * 0.10)
+    return img
+
 def cow():
     b = blotches(41, 2.6, 0.42)
     img = (np.zeros((N, N, 3), np.float32) + rgb('#F1E9DC')) * (1 - b[..., None]) + rgb('#151210') * b[..., None]
@@ -180,6 +238,9 @@ def silver():
 
 save('leopard.webp', leopard())
 save('zebra.webp', zebra())
+save('deer.webp', deer())
+save('giraffe.webp', giraffe())
+save('hide.webp', hide())
 save('cow.webp', cow())
 save('scales-burgundy.webp', scales(rgb('#5A1622'), rgb('#1C0509'), rgb('#F0B0B8'), 51))
 save('scales-black.webp', scales(rgb('#1B1A1D'), rgb('#030303'), rgb('#C8CCD4'), 52))
