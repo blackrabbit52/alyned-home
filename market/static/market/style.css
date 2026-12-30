@@ -164,7 +164,9 @@ article .items { margin: .5rem 0 1rem; }
    rules below show the numbers for whichever is ticked. No script is needed. */
 .range { border: 0; padding: 0; margin: 0; min-width: 0; }
 .range legend { font-weight: 500; padding: 0; margin-bottom: .4rem; }
-.range > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+/* The radio buttons themselves are kept for keyboards and screen readers but drawn tiny and see-through;
+   the labels are what people see and tap. !important beats the general rule that makes inputs full width. */
+.range > input { position: absolute !important; opacity: 0; width: 1px !important; height: 1px !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; pointer-events: none; }
 .range > label { display: inline-flex; align-items: center; min-height: 44px; padding: .25rem 1.1rem; margin: 0 .4rem .6rem 0; border: 1px solid var(--control); border-radius: 999px; color: var(--dark); cursor: pointer; }
 .range > input:checked + label { background: var(--dark); border-color: var(--dark); color: #fff; }
 .range > input:focus-visible + label { outline: 3px solid var(--dark); outline-offset: 3px; }
