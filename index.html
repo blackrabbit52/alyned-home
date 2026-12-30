@@ -1023,6 +1023,79 @@
       .j27-words p { font-size: 15.5px; }
       .j27-go { min-height: 48px; margin-top: 16px; }
     }
+
+    /* ---------- The journal entrance (30 Dec 2026) ----------
+       A closed journal greets people. They tap "Open the journal" and the cover swings away to show
+       a page with four ribbons: Home, Clubs, Events and Shop.
+       Without scripts there is no cover at all and the four pages simply sit one under another, so
+       nothing is ever locked behind the animation. The cover only moves when motion is welcome
+       (html.js-motion); otherwise it just goes. */
+    .jn { padding: 8px 0 34px; }
+    .jn-book { position: relative; max-width: 560px; margin: 0 auto; perspective: 1800px; }
+    .jn-page { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 8px 22px 22px 8px; box-shadow: 0 14px 36px rgba(40,48,39,.14); padding: 34px 28px 30px 38px; text-align: left; }
+    .jn-page::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 1px; background: var(--blush-deep); }
+    .jn-panel + .jn-panel { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--line); }
+    .jn-ready .jn-panel + .jn-panel { margin-top: 0; padding-top: 0; border-top: 0; }
+    .jn-ready .jn-page { min-height: 520px; display: flex; flex-direction: column; }
+    .jn-ready .jn-panel { flex: 1; display: flex; flex-direction: column; }
+    .jn-ready .jn-panel[hidden] { display: none; }
+    .jn-kicker { font-size: 15px; font-weight: 500; color: var(--rose-deep); }
+    .jn-title { font-family: var(--logo); font-weight: 600; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.02; color: var(--plum); margin: 6px 0 14px; letter-spacing: 0; }
+    .jn-title:focus { outline: none; }
+    .jn-text { font-size: 18px; line-height: 1.5; color: var(--ink); max-width: 46ch; }
+    .jn-notes { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 20px; }
+    .jn-notes li { padding: 12px 13px 14px; border-radius: 4px; font-size: 15.5px; line-height: 1.32; color: var(--ink); box-shadow: 2px 3px 0 rgba(40,48,39,.10); }
+    .jn-notes li strong { display: block; font-weight: 500; font-size: 17px; color: var(--plum); margin-bottom: 3px; }
+    .jn-notes li:nth-child(1) { background: var(--accent); transform: rotate(-1.2deg); }
+    .jn-notes li:nth-child(2) { background: var(--blush); transform: rotate(1deg); }
+    .jn-notes li:nth-child(3) { background: #F3E7D3; transform: rotate(.8deg); }
+    .jn-notes li:nth-child(4) { background: var(--blush-deep); transform: rotate(-1deg); }
+    .jn-steps { margin: 16px 0 22px 22px; font-size: 17px; line-height: 1.5; color: var(--ink); }
+    .jn-steps li { margin-bottom: 8px; padding-left: 4px; }
+    .jn-steps strong { font-weight: 500; color: var(--plum); }
+    .jn-go { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+    .jn-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 26px; border-radius: 14px; border: 1.5px solid var(--plum); background: var(--plum); color: var(--background); font: 500 18px var(--sans); text-decoration: none; cursor: pointer; }
+    .jn-btn.quiet { background: transparent; color: var(--plum); }
+    .jn-btn:hover { filter: brightness(1.12); }
+    .jn-btn.quiet:hover { background: var(--blush); filter: none; }
+    .jn-small { font-size: 15px; color: var(--muted); margin-top: 12px; }
+    /* The cover. It lies exactly over the page and turns on its left edge, like a real book. */
+    .jn-cover { display: none; }
+    .jn-ready .jn-cover { display: flex; position: absolute; inset: 0; z-index: 2; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 30px 28px 34px 40px; border-radius: 8px 22px 22px 8px; background: var(--plum); color: var(--background); box-shadow: 0 16px 40px rgba(20,30,22,.32); transform-origin: left center; backface-visibility: hidden; }
+    .jn-cover::before { content: ""; position: absolute; inset: 14px 14px 14px 26px; border: 1px solid currentColor; opacity: .28; border-radius: 4px 14px 14px 4px; pointer-events: none; }
+    .jn-flower { width: 88px; height: 88px; color: var(--blush); }
+    .jn-name { font-family: var(--logo); font-weight: 600; font-size: clamp(42px, 11vw, 56px); line-height: 1; }
+    .jn-line { font-size: 18px; line-height: 1.45; max-width: 16em; }
+    .jn-open { position: relative; margin-top: 18px; min-height: 56px; padding: 10px 32px; border-radius: 999px; border: 0; background: var(--accent); color: #2C4234; font: 500 19px var(--sans); cursor: pointer; }
+    .jn-open:hover { background: var(--accent-deep); }
+    .jn-skip { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-size: 16px; }
+    .jn-cover :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .jn-open-now .jn-cover { visibility: hidden; pointer-events: none; }
+    html.js-motion .jn-ready .jn-cover { transition: transform 1.25s cubic-bezier(.6,.05,.25,1), visibility 0s linear 1.25s; }
+    html.js-motion .jn-open-now .jn-cover { transform: rotateY(-150deg); }
+    @keyframes jn-land { from { opacity: 0; translate: 0 -14px; scale: 1.06; } }
+    html.js-motion .jn-open-now .jn-notes li { animation: jn-land .5s cubic-bezier(.2,.8,.2,1) both; }
+    html.js-motion .jn-open-now .jn-notes li:nth-child(1) { animation-delay: .75s; }
+    html.js-motion .jn-open-now .jn-notes li:nth-child(2) { animation-delay: 1.15s; }
+    html.js-motion .jn-open-now .jn-notes li:nth-child(3) { animation-delay: 1.55s; }
+    html.js-motion .jn-open-now .jn-notes li:nth-child(4) { animation-delay: 1.95s; }
+    /* The ribbons: four bookmark tabs standing along the top edge of the book, so they are on screen
+       the moment it opens, even on a small phone. Their space is kept while the book is closed, so
+       nothing jumps when they appear. The chosen one stands taller and says so to screen readers. */
+    .jn-ribbons { display: none; }
+    .jn-ready .jn-ribbons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 6px; max-width: 560px; height: 58px; margin: 0 auto; padding: 0 22px 0 30px; visibility: hidden; }
+    .jn-open-now .jn-ribbons { visibility: visible; }
+    .jn-ribbon { height: 46px; padding: 4px; border: 0; border-radius: 12px 12px 0 0; background: var(--blush); color: #2C4234; font: 500 17px var(--sans); cursor: pointer; }
+    .jn-ribbon:nth-child(2) { background: var(--accent); }
+    .jn-ribbon:nth-child(3) { background: var(--blush-deep); }
+    .jn-ribbon:nth-child(4) { background: #EAD9B5; }
+    .jn-ribbon[aria-selected="true"] { background: var(--plum); color: var(--background); height: 58px; }
+    .jn-ribbon:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+    html.js-motion .jn-ribbon { transition: height .2s ease; }
+    html.high-contrast .jn-page, html.high-contrast .jn-notes li { border: 2px solid var(--ink); }
+    html.high-contrast .jn-ribbon { outline: 2px solid var(--ink); outline-offset: -2px; }
+    @media (max-width: 420px) { .jn-page { padding: 28px 20px 24px 30px; } .jn-notes { gap: 10px; } .jn-notes li { padding: 12px; } }
+    @media (prefers-reduced-motion: reduce) { .jn-ready .jn-cover { transition: none !important; } .jn-notes li { animation: none !important; } }
   </style>
   <script>
     // Hide the stars before the page paints if someone turned them off last time.
@@ -1059,12 +1132,78 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title" class="hero-big fly" data-fly="up"><span class="line">Your life.</span> <span class="line">Your goals.</span> <span class="mark">Your people.</span></h1>
+      <!-- The journal entrance, added 30 Dec 2026. The words that used to open the page (the big
+           "Your life. Your goals. Your people." heading and the lines under it) are kept just below,
+           hidden, not removed. -->
+      <section class="jn" aria-labelledby="jn-title">
+        <div class="jn-ribbons" id="jn-ribbons" role="tablist" aria-label="Pages of the journal" hidden>
+          <button class="jn-ribbon" type="button" role="tab" id="jn-tab-home" aria-controls="jn-home" aria-selected="true">Home</button>
+          <button class="jn-ribbon" type="button" role="tab" id="jn-tab-clubs" aria-controls="jn-clubs" aria-selected="false" tabindex="-1">Clubs</button>
+          <button class="jn-ribbon" type="button" role="tab" id="jn-tab-events" aria-controls="jn-events" aria-selected="false" tabindex="-1">Events</button>
+          <button class="jn-ribbon" type="button" role="tab" id="jn-tab-shop" aria-controls="jn-shop" aria-selected="false" tabindex="-1">Shop</button>
+        </div>
+        <div class="jn-book" id="jn-book">
+          <div class="jn-page" id="jn-page">
+            <div class="jn-panel" id="jn-home" role="tabpanel" aria-labelledby="jn-tab-home">
+              <p class="jn-kicker">Welcome</p>
+              <h1 class="jn-title" id="jn-title" tabindex="-1">A journal you keep with your people.</h1>
+              <p class="jn-text">Write for yourself, set goals together and keep your club in one calm place.</p>
+              <ul class="jn-notes">
+                <li><strong>Start a club</strong>For friends, book clubs, wellness and faith groups.</li>
+                <li><strong>Set shared goals</strong>Check in and cheer each other on.</li>
+                <li><strong>Journals and planners</strong>Ready-made templates for your week.</li>
+                <li><strong>Make a vision board</strong>On your own or with your club.</li>
+              </ul>
+              <p class="jn-go"><a class="jn-btn" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start your journal</a></p>
+            </div>
+            <div class="jn-panel" id="jn-clubs" role="tabpanel" aria-labelledby="jn-tab-clubs">
+              <p class="jn-kicker">Clubs</p>
+              <h2 class="jn-title">How clubs work</h2>
+              <ol class="jn-steps">
+                <li><strong>Start one.</strong> Give it a name and a picture. It takes a minute.</li>
+                <li><strong>Invite your people.</strong> Send a link or show a QR code. Only people you invite can join.</li>
+                <li><strong>Check in together.</strong> Share goals, a bookshelf, a playlist and a vision board.</li>
+                <li><strong>See your Wrapped.</strong> A weekly look back at how everyone got on.</li>
+              </ol>
+              <p class="jn-go"><a class="jn-btn" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start a club</a></p>
+              <p class="jn-small">Your own journal stays private. A club only sees what you choose to share.</p>
+            </div>
+            <div class="jn-panel" id="jn-events" role="tabpanel" aria-labelledby="jn-tab-events">
+              <p class="jn-kicker">Events</p>
+              <h2 class="jn-title">Wellness events, hosted by real people.</h2>
+              <p class="jn-text">Book launches, Pilates, walks and workshops in the Alyned Club Marketplace, each with access details so you know before you go.</p>
+              <p class="jn-go"><a class="jn-btn" href="/market/">See the events</a></p>
+              <p class="jn-small">This is a first look. The events there are made up for now.</p>
+            </div>
+            <div class="jn-panel" id="jn-shop" role="tabpanel" aria-labelledby="jn-tab-shop">
+              <p class="jn-kicker">Shop</p>
+              <h2 class="jn-title">Books, templates and more from hosts.</h2>
+              <p class="jn-text">Authors, teachers and communities share what they make. You buy from them on their own site, and you can meet them at their next event.</p>
+              <p class="jn-go"><a class="jn-btn" href="/market/shop/">Visit the shop</a></p>
+              <p class="jn-small">This is a first look. The items there are made up for now.</p>
+            </div>
+          </div>
+          <div class="jn-cover" id="jn-cover">
+            <svg class="jn-flower" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><path transform="rotate(0 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(72 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(144 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(216 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/><path transform="rotate(288 50 50)" d="M50 46 C35 34.1 38.75 17.1 50 12 C61.25 17.1 65 34.1 50 46Z"/></g></svg>
+            <p class="jn-name">Alyned Club</p>
+            <p class="jn-line">A journal you keep with your people.</p>
+            <button class="jn-open" id="jn-open" type="button">Open the journal</button>
+            <a class="jn-skip" href="https://journal.alynedclub.com/sign-in">Skip to sign in</a>
+          </div>
+        </div>
+      </section>
+      <section class="hero" aria-label="The app on a laptop and two phones">
+        <!-- Hidden on 30 Dec 2026: the journal entrance above now opens the page and carries the main
+             heading. Take away  hidden style="display:none"  from the box below (and remove the journal
+             section) to bring the old opening back. It is a p, not an h1, while hidden, so the page has
+             one main heading. -->
+        <div hidden style="display:none">
+        <p id="hero-title" class="hero-big fly" data-fly="up"><span class="line">Your life.</span> <span class="line">Your goals.</span> <span class="mark">Your people.</span></p>
         <p class="tagline fly" data-fly="up">Keep your own goals. Start a club. Check in together.</p>
         <p class="lead fly" data-fly="up">
           A calm space for friends, wellness groups, study groups and teams.
         </p>
+        </div>
         <div class="hero-actions fly" data-fly="up">
           <!-- "Start free" was hidden here on 27 Dec 2026: the Start button at the top right already does this,
                and it stays on screen. Hidden, not removed:
@@ -2743,5 +2882,56 @@
   })();
   </script>
 
+  <script>
+    // The journal entrance. Why it is written this way:
+    // - The cover only exists once this script runs, so without scripts every page is readable.
+    // - While the journal is closed, the pages behind the cover are "inert": a keyboard or screen
+    //   reader can't wander into things that can't be seen.
+    // - Opening is remembered for this visit only (sessionStorage), so coming back from the
+    //   marketplace doesn't make someone open the book again. Nothing personal is stored.
+    (function () {
+      var book = document.getElementById("jn-book"), page = document.getElementById("jn-page");
+      var cover = document.getElementById("jn-cover"), ribbons = document.getElementById("jn-ribbons");
+      var title = document.getElementById("jn-title"), openBtn = document.getElementById("jn-open");
+      if (!book || !page || !cover || !ribbons || !openBtn) return;
+      var tabs = Array.prototype.slice.call(ribbons.querySelectorAll('[role="tab"]'));
+      var section = book.parentNode;
+      function remembered() { try { return sessionStorage.getItem("alyned-journal-open") === "yes"; } catch (e) { return false; } }
+      function remember() { try { sessionStorage.setItem("alyned-journal-open", "yes"); } catch (e) {} }
+      function show(tab, moveFocus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+        });
+        if (moveFocus) tab.focus();
+      }
+      function open(first) {
+        section.classList.add("jn-open-now");
+        page.inert = false;
+        cover.setAttribute("aria-hidden", "true");
+        cover.inert = true;
+        remember();
+        if (first && title) title.focus({ preventScroll: true });
+      }
+      section.classList.add("jn-ready");
+      ribbons.hidden = false; // from here the stylesheet decides when they show
+      show(tabs[0], false);
+      if (remembered()) { open(false); } else { page.inert = true; }
+      openBtn.addEventListener("click", function () { open(true); });
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener("click", function () { show(tab, false); });
+        tab.addEventListener("keydown", function (e) {
+          var to = null;
+          if (e.key === "ArrowRight") to = tabs[(i + 1) % tabs.length];
+          else if (e.key === "ArrowLeft") to = tabs[(i + tabs.length - 1) % tabs.length];
+          else if (e.key === "Home") to = tabs[0];
+          else if (e.key === "End") to = tabs[tabs.length - 1];
+          if (to) { e.preventDefault(); show(to, true); }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

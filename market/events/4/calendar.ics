@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Alyned Club//Marketplace//EN
+BEGIN:VEVENT
+UID:event-4@alynedclub.com
+DTSTAMP:20261229T231215Z
+DTSTART:20270122T190000Z
+DTEND:20270122T200000Z
+SUMMARY:Online read club: chapters one to five
+LOCATION:Video call\, link sent by the host\, Online
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

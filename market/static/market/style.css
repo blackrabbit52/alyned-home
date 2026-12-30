@@ -1,0 +1,152 @@
+/* Alyned Club Marketplace. Colours match the Sage theme in the app and the homepage. */
+@font-face { font-family: Jost; font-weight: 400; src: url(jost-latin-400-normal.woff2); font-display: swap; }
+@font-face { font-family: Jost; font-weight: 500; src: url(jost-latin-500-normal.woff2); font-display: swap; }
+@font-face { font-family: Cormorant; font-weight: 600; src: url(cormorant-garamond-latin-600-normal.woff2); font-display: swap; }
+:root {
+  --background: #FAF8F3; --paper: #FFFFFF; --sage: #DFE7D6; --sage-deep: #C5D2B8;
+  --green: #4F6B41; --dark: #2C4234; --ink: #283027; --muted: #566450; --line: #E4E2D8;
+  --control: #7C8A74; /* edges of boxes and buttons: 3:1 or more against the page */
+  --pink: #F8E1E6; --alert: #A8323E;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--ink); font: 400 1.0625rem/1.55 Jost, system-ui, sans-serif; overflow-wrap: break-word; }
+.top, main, footer { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+a { color: var(--green); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--dark); outline-offset: 3px; border-radius: 4px; }
+main:focus { outline: none; }
+h1, h2, h3 { color: var(--dark); font-weight: 500; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); letter-spacing: -.02em; max-width: 18ch; }
+h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; }
+h3 { font-size: 1.3rem; }
+p { margin: .25rem 0; }
+.lead { font-size: 1.15rem; color: var(--muted); margin: .75rem 0 1.5rem; max-width: 60ch; }
+.muted, .help { color: var(--muted); }
+.help { font-size: .97rem; }
+.alert { color: var(--alert); }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -5rem; background: var(--dark); color: #fff; padding: .75rem 1rem; z-index: 2; }
+.skip:focus { top: 1rem; }
+.practice { background: var(--pink); color: var(--dark); text-align: center; margin: 0; padding: .5rem 1rem; }
+.practice p { margin: 0; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding-top: 1rem; padding-bottom: 1rem; }
+.brand { display: flex; align-items: center; gap: .5rem; color: var(--dark); text-decoration: none; min-height: 44px; }
+.brand span { font: 600 1.65rem/1 Cormorant, Georgia, serif; }
+.brand small { font-size: 1rem; color: var(--muted); }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 1.35rem; }
+.top nav a, .plain { display: inline-flex; align-items: center; min-height: 44px; color: var(--dark); text-decoration: none; font: inherit; }
+.top nav a:hover, .plain:hover { text-decoration: underline; }
+.top nav [aria-current] { font-weight: 500; box-shadow: inset 0 -3px var(--green); }
+.plain { background: none; border: 0; padding: 0; cursor: pointer; }
+main { padding-top: 2rem; padding-bottom: 3rem; }
+footer { border-top: 1px solid var(--line); padding-top: 1.5rem; padding-bottom: 2.5rem; color: var(--muted); }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .5rem 1.35rem; border-radius: 10px; border: 1px solid var(--dark); background: var(--dark); color: #fff; font: 500 1.0625rem Jost, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.button:hover { background: var(--green); border-color: var(--green); }
+.quiet { background: transparent; color: var(--dark); border-color: var(--control); }
+.quiet:hover { background: var(--sage); border-color: var(--dark); }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+.field { margin-bottom: 1.15rem; }
+.field label { font-weight: 500; }
+.field .muted { font-weight: 400; }
+input:not([type=checkbox]):not([type=hidden]), select, textarea { display: block; width: 100%; min-height: 48px; margin-top: .3rem; padding: .6rem .8rem; border: 1px solid var(--control); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; }
+textarea { height: 8rem; }
+[aria-invalid=true] { border: 2px solid var(--alert) !important; }
+/* A tick box and its words are one label, at least 44 high, so the whole row is the thing you tap. */
+.tick { display: flex; align-items: center; gap: .7rem; min-height: 44px; cursor: pointer; }
+.tick input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--green); }
+.check .help, .check .alert { margin-left: calc(24px + .7rem); }
+.errors, .notice { background: var(--paper); border: 1px solid var(--control); border-radius: 10px; padding: .85rem 1rem; margin: 0 0 1.25rem; }
+.errors { border: 2px solid var(--alert); }
+.errors ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+
+.search { display: grid; grid-template-columns: 1fr; gap: 0 1rem; }
+.search .field { margin-bottom: .85rem; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1.25rem 0; }
+.chips a { display: inline-flex; align-items: center; min-height: 44px; padding: .25rem 1rem; border: 1px solid var(--control); border-radius: 999px; color: var(--dark); text-decoration: none; }
+.chips a:hover { background: var(--sage); }
+.chips .on { background: var(--dark); border-color: var(--dark); color: #fff; }
+.chips .on::before { content: "\2713" / ""; margin-right: .45rem; }
+.count a { margin-left: .75rem; }
+
+.events, .items, .rows { list-style: none; padding: 0; margin: 0; }
+.event { position: relative; display: grid; grid-template-columns: 5.25rem 1fr; gap: 1.1rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.event .day { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: start; min-height: 7rem; margin: 0; border-radius: 12px; background: var(--sage); color: var(--dark); line-height: 1.2; }
+.event .day strong { font-size: 2.5rem; font-weight: 500; line-height: 1; }
+.event.books .day, .event.social .day { background: var(--pink); }
+.event.pilates .day, .event.run .day { background: var(--sage-deep); }
+.event h3 a { color: inherit; text-decoration: none; }
+.event h3 a::after { content: ""; position: absolute; inset: 0; } /* the whole row opens the event */
+.event:hover h3 a { text-decoration: underline; }
+.kind { color: var(--green); font-weight: 500; }
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+.facts strong { font-weight: 500; }
+
+.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.item { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; }
+.item .facts { margin-top: auto; padding-top: 1rem; justify-content: space-between; }
+.rows li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.rows h2 { font-size: 1.2rem; margin: 0; }
+.panel { background: var(--sage); border-radius: 16px; padding: 1.5rem; margin-top: 2rem; }
+.panel h2 { margin: 0 0 .75rem; }
+.panel a:not(.button), .panel .help, .panel .muted { color: var(--dark); }
+dl { display: grid; grid-template-columns: 4.5rem 1fr; gap: .75rem 1rem; }
+dt { font-weight: 500; color: var(--dark); } dd { margin: 0; }
+article p { max-width: 62ch; }
+.narrow { max-width: 34rem; }
+.jump { margin: 1.5rem 0 0; }
+#join { scroll-margin-top: 1rem; }
+.narrow .button { margin-top: .5rem; }
+@media (min-width: 48rem) {
+  .search { grid-template-columns: 2fr 1fr auto; align-items: end; }
+  .search .button { margin-bottom: .85rem; }
+  .two { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3.5rem; align-items: start; }
+  .panel { margin-top: 0; }
+  .jump { display: none; } /* the form is alongside on a wide screen */
+}
+
+/* Words for screen readers only, so a link like "Instagram" also says whose it is. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A host's photo. Always a neat circle whatever shape was uploaded. */
+.face { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--sage); border: 1px solid var(--line); flex: none; }
+.face.big { width: 120px; height: 120px; }
+.who { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.now { display: flex; align-items: center; gap: 1rem; margin: 0 0 1.25rem; color: var(--muted); }
+input[type=file] { padding: .55rem; }
+
+/* ---------- Display settings (chosen on the Display page, or asked for by the device) ---------- */
+html.size-small { font-size: 93.75%; }
+html.size-large { font-size: 112.5%; }
+html.size-larger { font-size: 125%; }
+
+/* Calm mode: nothing moves, and the colours are quieter. */
+html.calm { --pink: #F1ECE8; --sage: #E7EAE2; --sage-deep: #D6DBD0; --green: #4A5F42; scroll-behavior: auto; }
+html.calm *, html.calm *::before, html.calm *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Easy read: more room around every line, letter and word, and one plain typeface. */
+html.easy body { line-height: 1.9; letter-spacing: .03em; word-spacing: .14em; }
+html.easy h1, html.easy h2, html.easy h3 { line-height: 1.4; letter-spacing: .01em; text-wrap: wrap; }
+html.easy p { margin: .6rem 0; max-width: 60ch; }
+html.easy .brand span { font-family: Jost, system-ui, sans-serif; font-weight: 500; font-size: 1.4rem; }
+html.easy .day, html.easy .facts { letter-spacing: 0; }
+
+/* High contrast: near-black words on white, and edges you can't miss. */
+html.contrast { --background: #FFFFFF; --paper: #FFFFFF; --ink: #000000; --muted: #1E241C; --green: #1D3A17;
+  --dark: #0E2214; --line: #4A4A4A; --control: #111111; --alert: #8A0F1D; --sage: #EEF3E8; --sage-deep: #DCE6D2; --pink: #FBE6EA; }
+html.contrast a:not(.button):not(.brand) { text-decoration: underline; }
+html.contrast .button, html.contrast .chips a, html.contrast input, html.contrast select, html.contrast textarea,
+html.contrast .item, html.contrast .panel, html.contrast .event .day { border: 2px solid var(--control); }
+html.contrast :focus-visible { outline-width: 4px; }
+@media (prefers-contrast: more) {
+  :root { --ink: #000000; --muted: #1E241C; --green: #1D3A17; --dark: #0E2214; --line: #4A4A4A; --control: #111111; }
+}
+
+fieldset.group { border: 0; padding: 0; margin: 0 0 1.15rem; min-width: 0; }
+fieldset.group legend { font-weight: 500; padding: 0; }
+fieldset.group legend .muted { font-weight: 400; }
+article .items { margin: .5rem 0 1rem; }
