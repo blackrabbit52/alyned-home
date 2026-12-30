@@ -150,3 +150,10 @@ fieldset.group { border: 0; padding: 0; margin: 0 0 1.15rem; min-width: 0; }
 fieldset.group legend { font-weight: 500; padding: 0; }
 fieldset.group legend .muted { font-weight: 400; }
 article .items { margin: .5rem 0 1rem; }
+
+/* The guide on the showcase front page. */
+.guide { display: grid; gap: 0 3rem; }
+.steps { margin: 0; padding-left: 1.3rem; max-width: 34rem; }
+.steps li { margin-bottom: .6rem; padding-left: .2rem; }
+.steps strong { font-weight: 500; color: var(--dark); }
+@media (min-width: 48rem) { .guide { grid-template-columns: 1fr 1fr; } }
