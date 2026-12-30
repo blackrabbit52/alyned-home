@@ -254,7 +254,9 @@
     .closing h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(38px, 6vw, 58px); color: var(--plum); line-height: 1.1; }
 
     footer { text-align: center; padding: 30px 0 46px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
-    footer a { text-decoration: none; color: var(--rose-deep); }
+    /* Underlined since 30 Dec 2026: the footer now sits close under the book, and a link that differs from the words
+       around it only by a slightly different green is easy to miss. */
+    footer a { text-decoration: underline; text-underline-offset: .2em; color: var(--rose-deep); }
     footer a:hover { text-decoration: underline; }
     .footer-care { font-size: 13px; color: var(--muted); margin: 8px auto 0; max-width: 520px; }
     .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
@@ -1030,7 +1032,7 @@
        Without scripts there is no cover at all and the four pages simply sit one under another, so
        nothing is ever locked behind the animation. The cover only moves when motion is welcome
        (html.js-motion); otherwise it just goes. */
-    .jn { padding: 8px 0 34px; }
+    .jn { padding: 8px 0 34px; min-height: calc(100svh - 250px); display: flex; flex-direction: column; justify-content: center; }
     .jn-book { position: relative; max-width: 560px; margin: 0 auto; perspective: 1800px; }
     .jn-page { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 8px 22px 22px 8px; box-shadow: 0 14px 36px rgba(40,48,39,.14); padding: 34px 28px 30px 38px; text-align: left; }
     .jn-page::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 1px; background: var(--blush-deep); }
@@ -1044,7 +1046,7 @@
     .jn-title:focus { outline: none; }
     .jn-text { font-size: 18px; line-height: 1.5; color: var(--ink); max-width: 46ch; }
     .jn-notes { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 20px; }
-    .jn-notes li { padding: 12px 13px 14px; border-radius: 4px; font-size: 15.5px; line-height: 1.32; color: var(--ink); box-shadow: 2px 3px 0 rgba(40,48,39,.10); }
+    .jn-notes li { border-radius: 4px; font-size: 15.5px; line-height: 1.32; color: var(--ink); box-shadow: 2px 3px 0 rgba(40,48,39,.10); }
     .jn-notes li strong { display: block; font-weight: 500; font-size: 17px; color: var(--plum); margin-bottom: 3px; }
     .jn-notes li:nth-child(1) { background: var(--accent); transform: rotate(-1.2deg); }
     .jn-notes li:nth-child(2) { background: var(--blush); transform: rotate(1deg); }
@@ -1092,14 +1094,49 @@
     .jn-ribbon[aria-selected="true"] { background: var(--plum); color: var(--background); height: 58px; }
     .jn-ribbon:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
     html.js-motion .jn-ribbon { transition: height .2s ease; }
+    /* The notes on the Home page are buttons (30 Dec 2026). Tapping one turns the page to what it
+       means. The new page grows out of the note that was tapped (--ox and --oy are set by the script). */
+    .jn-note { display: block; width: 100%; height: 100%; min-height: 88px; padding: 12px 13px 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 4px; }
+    .jn-note:focus-visible, .jn-back:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
+    html.js-motion .jn-notes li { transition: translate .15s ease; }
+    html.js-motion .jn-notes li:hover { translate: 0 -3px; }
+    .jn-hint { font-size: 15px; color: var(--muted); margin: -8px 0 16px; }
+    .jn-front { display: flex; flex-direction: column; flex: 1; }
+    .jn-detail { margin-top: 28px; }
+    .jn-ready .jn-detail { margin-top: 0; flex: 1; display: flex; flex-direction: column; }
+    .jn-ready .jn-detail[hidden], .jn-front[hidden] { display: none; }
+    .jn-back { align-self: flex-start; min-height: 44px; padding: 0 16px 0 12px; margin: -6px 0 6px -12px; border: 0; border-radius: 999px; background: none; color: var(--rose-deep); font: 500 16px var(--sans); cursor: pointer; }
+    .jn-back::before { content: "\2190"; margin-right: 8px; }
+    .jn-back:hover { background: var(--blush); }
+    .jn-scene { width: 100%; height: auto; margin: 4px 0 14px; display: block; }
+    .jn-points { list-style: none; margin: 0 0 20px; font-size: 17px; line-height: 1.45; color: var(--ink); }
+    .jn-points li { padding: 9px 0; border-top: 1px solid var(--line); }
+    .jn-points strong { font-weight: 500; color: var(--plum); }
+    @keyframes jn-grow { from { opacity: 0; scale: .35; } }
+    @keyframes jn-bob { to { translate: 0 -4px; } }
+    @keyframes jn-join { from { translate: 60px 0; opacity: 0; } }
+    @keyframes jn-pop { from { scale: 0; opacity: 0; } }
+    @keyframes jn-ring { from { stroke-dashoffset: 188.5; } }
+    .jn-scene .jn-pop, .jn-scene .jn-join { transform-box: fill-box; transform-origin: center; }
+    html.js-motion .jn-detail.jn-in { transform-origin: var(--ox, 50%) var(--oy, 40%); animation: jn-grow .45s cubic-bezier(.2,.8,.2,1) both; }
+    html.js-motion .jn-in .jn-bob { animation: jn-bob 2.4s ease-in-out infinite alternate; }
+    html.js-motion .jn-in .jn-late { animation-delay: .5s; }
+    html.js-motion .jn-in .jn-join { animation: jn-join .7s .5s cubic-bezier(.2,.8,.2,1) both; }
+    html.js-motion .jn-in .jn-pop { animation: jn-pop .45s cubic-bezier(.3,1.5,.5,1) both; }
+    html.js-motion .jn-in .jn-p1 { animation-delay: .45s; } html.js-motion .jn-in .jn-p2 { animation-delay: .75s; }
+    html.js-motion .jn-in .jn-p3 { animation-delay: 1.05s; } html.js-motion .jn-in .jn-p4 { animation-delay: 1.35s; }
+    html.js-motion .jn-in .jn-ring { animation: jn-ring 1.1s .3s ease-out both; }
+    @media (prefers-reduced-motion: reduce) { .jn-detail, .jn-scene * { animation: none !important; } }
     html.high-contrast .jn-page, html.high-contrast .jn-notes li { border: 2px solid var(--ink); }
     html.high-contrast .jn-ribbon { outline: 2px solid var(--ink); outline-offset: -2px; }
-    @media (max-width: 420px) { .jn-page { padding: 28px 20px 24px 30px; } .jn-notes { gap: 10px; } .jn-notes li { padding: 12px; } }
+    @media (max-width: 420px) { .jn-page { padding: 28px 20px 24px 30px; } .jn-notes { gap: 10px; } .jn-note { padding: 11px 11px 13px; } }
     @media (prefers-reduced-motion: reduce) { .jn-ready .jn-cover { transition: none !important; } .jn-notes li { animation: none !important; } }
   </style>
   <script>
     // Hide the stars before the page paints if someone turned them off last time.
-    try { if (localStorage.getItem("alyned-stars") === "off") document.documentElement.classList.add("no-stars"); } catch (e) {}
+    // 30 Dec 2026: with the Stars button hidden, a "stars off" saved on an earlier visit is no longer applied,
+    // or that person could never get them back. The old line is kept here:
+    // try { if (localStorage.getItem("alyned-stars") === "off") document.documentElement.classList.add("no-stars"); } catch (e) {}
     // Bring back high contrast and easy read too, so a visitor who needs them doesn't have to switch them on again.
     try { if (localStorage.getItem("alyned-contrast") === "on") document.documentElement.classList.add("high-contrast"); if (localStorage.getItem("alyned-easy-read") === "on") document.documentElement.classList.add("easy-read"); } catch (e) {}
   </script>
@@ -1116,7 +1153,10 @@
         <span class="say">/uh·lynd/<span class="say-like" hidden style="display:none"> · like “aligned”</span></span>
       </div>
       <nav class="nav" aria-label="Account">
-        <button class="nav-quiet stars-toggle" id="stars-toggle" type="button" aria-pressed="true" aria-label="Moving stars" title="Turn the moving stars on or off"><span class="star-mark" aria-hidden="true">✦</span><span class="hide-small"> Stars</span></button>
+        <!-- The Stars button was hidden on 30 Dec 2026 at Jaynie's request. The stars stay. They already
+             hold still for anyone whose phone or computer asks for less movement. Take away
+             hidden style="display:none"  to bring the button back. -->
+        <button hidden style="display:none" class="nav-quiet stars-toggle" id="stars-toggle" type="button" aria-pressed="true" aria-label="Moving stars" title="Turn the moving stars on or off"><span class="star-mark" aria-hidden="true">✦</span><span class="hide-small"> Stars</span></button>
         <!-- The Themes menu is switched off in the top bar. It stays in the page (hidden) because the
              "Try another colour" button in the accessibility section uses the same colours. -->
         <div class="themes" hidden style="display: none">
@@ -1145,16 +1185,49 @@
         <div class="jn-book" id="jn-book">
           <div class="jn-page" id="jn-page">
             <div class="jn-panel" id="jn-home" role="tabpanel" aria-labelledby="jn-tab-home">
+<!-- Each note is a button. Tapping one turns the page to what it means, with a small picture
+                   of the Alyned people doing it. Without scripts all four are simply shown below. -->
+              <div class="jn-front" id="jn-front">
               <p class="jn-kicker">Welcome</p>
               <h1 class="jn-title" id="jn-title" tabindex="-1">A journal you keep with your people.</h1>
               <p class="jn-text">Write for yourself, set goals together and keep your club in one calm place.</p>
               <ul class="jn-notes">
-                <li><strong>Start a club</strong>For friends, book clubs, wellness and faith groups.</li>
-                <li><strong>Set shared goals</strong>Check in and cheer each other on.</li>
-                <li><strong>Journals and planners</strong>Ready-made templates for your week.</li>
-                <li><strong>Make a vision board</strong>On your own or with your club.</li>
+                <li><button class="jn-note" type="button" data-opens="jn-d-club"><strong>Start a club</strong>For friends, book clubs, wellness and faith groups.</button></li>
+                <li><button class="jn-note" type="button" data-opens="jn-d-goals"><strong>Set shared goals</strong>Check in and cheer each other on.</button></li>
+                <li><button class="jn-note" type="button" data-opens="jn-d-journals"><strong>Journals and planners</strong>Ready-made templates for your week.</button></li>
+                <li><button class="jn-note" type="button" data-opens="jn-d-vision"><strong>Make a vision board</strong>On your own or with your club.</button></li>
               </ul>
+              <p class="jn-hint">Tap a note to see what it means.</p>
               <p class="jn-go"><a class="jn-btn" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start your journal</a></p>
+              </div>
+              <div class="jn-detail" id="jn-d-club">
+                <button class="jn-back" type="button">Back</button>
+                <h2 class="jn-title" tabindex="-1">Start a club</h2>
+                <svg class="jn-scene" viewBox="0 0 300 150" role="img" aria-label="Three friends in a club, and a fourth joining them"><rect width="300" height="150" rx="14" fill="var(--accent)"/><ellipse cx="150" cy="134" rx="124" ry="9" fill="rgba(44,66,52,.12)"/><g class="jn-bob"><path d="M40 132q0-50 26-50t26 50z" fill="#4F6B41"/><circle cx="66" cy="66" r="16" fill="#8A5A44"/><path d="M49 64q2-23 18-21 16 1 15 21-8-12-33 0z" fill="#2A1C17"/></g><g class="jn-bob jn-late"><path d="M102 128q0-50 26-50t26 50z" fill="#E9B872"/><circle cx="128" cy="62" r="16" fill="#E2B48C"/><path d="M111 62q-3-24 17-23 20 1 16 24 0-13-16-14-14 0-17 13z" fill="#6B4226"/></g><g class="jn-bob"><path d="M164 132q0-50 26-50t26 50z" fill="#7E9BB8"/><circle cx="190" cy="66" r="16" fill="#5C3B2A"/><circle cx="190" cy="51" r="12" fill="#1F1512"/></g><g class="jn-join"><path d="M224 132q0-50 26-50t26 50z" fill="#C27E8C"/><circle cx="250" cy="66" r="16" fill="#C99A72"/><path d="M233 68q-4-27 17-26 21 1 17 26l-4 19q2-25-13-28-13 2-13 28z" fill="#3A2A20"/></g><g class="jn-pop jn-p3"><circle cx="262" cy="30" r="15" fill="#2C4234"/><path d="M262 22v16M254 30h16" stroke="#FAF8F3" stroke-width="3" stroke-linecap="round"/></g></svg>
+                <ul class="jn-points"><li><strong>Your people, one place.</strong> Friends, a book club, a wellness or faith group.</li><li><strong>Invite only.</strong> Send a link or show a QR code. Nobody else can find it.</li><li><strong>A shared shelf.</strong> Goals, books, a playlist and a vision board, with a weekly Wrapped.</li></ul>
+                <p class="jn-go"><a class="jn-btn" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start a club</a></p>
+              </div>
+              <div class="jn-detail" id="jn-d-goals">
+                <button class="jn-back" type="button">Back</button>
+                <h2 class="jn-title" tabindex="-1">Set shared goals</h2>
+                <svg class="jn-scene" viewBox="0 0 300 150" role="img" aria-label="Two friends checking in on a shared goal"><rect width="300" height="150" rx="14" fill="var(--blush)"/><ellipse cx="150" cy="134" rx="124" ry="9" fill="rgba(44,66,52,.12)"/><g class="jn-bob"><path d="M54 132q0-50 26-50t26 50z" fill="#C27E8C"/><circle cx="80" cy="66" r="16" fill="#5C3B2A"/><circle cx="80" cy="51" r="12" fill="#1F1512"/></g><g class="jn-bob jn-late"><path d="M194 132q0-50 26-50t26 50z" fill="#2C4234"/><circle cx="220" cy="66" r="16" fill="#E2B48C"/><path d="M203 66q-3-24 17-23 20 1 16 24 0-13-16-14-14 0-17 13z" fill="#6B4226"/></g><circle cx="150" cy="62" r="30" fill="none" stroke="#FFFFFF" stroke-width="9"/><circle class="jn-ring" cx="150" cy="62" r="30" fill="none" stroke="#4F6B41" stroke-width="9" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="47" transform="rotate(-90 150 62)"/><path class="jn-pop jn-p2" d="M138 62l9 9 16-18" fill="none" stroke="#2C4234" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <ul class="jn-points"><li><strong>One goal, together.</strong> Steps, pages, savings or showing up.</li><li><strong>Check in.</strong> A tap a day, and everyone sees the ring fill.</li><li><strong>Cheer each other on.</strong> React and comment when someone gets there.</li></ul>
+                <p class="jn-go"><a class="jn-btn" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Set a goal</a></p>
+              </div>
+              <div class="jn-detail" id="jn-d-journals">
+                <button class="jn-back" type="button">Back</button>
+                <h2 class="jn-title" tabindex="-1">Journals and planners</h2>
+                <svg class="jn-scene" viewBox="0 0 300 150" role="img" aria-label="Someone writing in a journal with a planner beside it"><rect width="300" height="150" rx="14" fill="#F3E7D3"/><ellipse cx="150" cy="134" rx="124" ry="9" fill="rgba(44,66,52,.12)"/><g class="jn-bob"><path d="M58 132q0-50 26-50t26 50z" fill="#4F6B41"/><circle cx="84" cy="66" r="16" fill="#C99A72"/><path d="M67 68q-4-27 17-26 21 1 17 26l-4 19q2-25-13-28-13 2-13 28z" fill="#3A2A20"/></g><rect x="150" y="50" width="112" height="78" rx="6" fill="#2C4234"/><rect x="156" y="56" width="48" height="66" rx="3" fill="#FAF8F3"/><rect x="208" y="56" width="48" height="66" rx="3" fill="#FAF8F3"/><path class="jn-pop jn-p1" d="M162 68h36" stroke="#7A9669" stroke-width="3" stroke-linecap="round"/><path class="jn-pop jn-p2" d="M162 80h36" stroke="#7A9669" stroke-width="3" stroke-linecap="round"/><path class="jn-pop jn-p3" d="M162 92h36" stroke="#7A9669" stroke-width="3" stroke-linecap="round"/><path class="jn-pop jn-p4" d="M162 104h36" stroke="#7A9669" stroke-width="3" stroke-linecap="round"/><rect class="jn-pop jn-p2" x="214" y="64" width="10" height="10" rx="2" fill="#F8E1E6" stroke="#2C4234" stroke-width="1.5"/><path d="M230 69h20" stroke="#C5D2B8" stroke-width="3" stroke-linecap="round"/><rect class="jn-pop jn-p3" x="214" y="82" width="10" height="10" rx="2" fill="#F8E1E6" stroke="#2C4234" stroke-width="1.5"/><path d="M230 87h20" stroke="#C5D2B8" stroke-width="3" stroke-linecap="round"/><rect class="jn-pop jn-p4" x="214" y="100" width="10" height="10" rx="2" fill="#F8E1E6" stroke="#2C4234" stroke-width="1.5"/><path d="M230 105h20" stroke="#C5D2B8" stroke-width="3" stroke-linecap="round"/></svg>
+                <ul class="jn-points"><li><strong>Journals that look like books.</strong> Pick a cover and make it yours.</li><li><strong>Ready-made pages.</strong> Weekly planners, meal plans, budgets, recipes and more.</li><li><strong>Private unless you share.</strong> Your words are yours.</li></ul>
+                <p class="jn-go"><a class="jn-btn" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start your journal</a></p>
+              </div>
+              <div class="jn-detail" id="jn-d-vision">
+                <button class="jn-back" type="button">Back</button>
+                <h2 class="jn-title" tabindex="-1">Make a vision board</h2>
+                <svg class="jn-scene" viewBox="0 0 300 150" role="img" aria-label="Someone pinning pictures to a vision board"><rect width="300" height="150" rx="14" fill="var(--blush-deep)"/><ellipse cx="150" cy="134" rx="124" ry="9" fill="rgba(44,66,52,.12)"/><g class="jn-bob"><path d="M44 132q0-50 26-50t26 50z" fill="#E9B872"/><circle cx="70" cy="66" r="16" fill="#8A5A44"/><path d="M53 64q2-23 18-21 16 1 15 21-8-12-33 0z" fill="#2A1C17"/></g><rect x="128" y="22" width="146" height="104" rx="8" fill="#FAF8F3"/><rect class="jn-pop jn-p1" x="138" y="32" width="58" height="40" rx="4" fill="#F8E1E6"/><rect class="jn-pop jn-p2" x="204" y="32" width="60" height="26" rx="4" fill="#7E9BB8"/><rect class="jn-pop jn-p3" x="138" y="80" width="40" height="36" rx="4" fill="#E9B872"/><rect class="jn-pop jn-p4" x="186" y="66" width="78" height="50" rx="4" fill="#4F6B41"/><path class="jn-pop jn-p4" d="M200 104l16-20 12 13 9-8 18 15z" fill="#DFE7D6"/></svg>
+                <ul class="jn-points"><li><strong>Pictures of where you're going.</strong> Add photos and words for the year ahead.</li><li><strong>Yours or your club's.</strong> Keep one for yourself, or build one together.</li><li><strong>Linked to your goals.</strong> So the board turns into steps.</li></ul>
+                <p class="jn-go"><a class="jn-btn" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Make a vision board</a></p>
+              </div>
             </div>
             <div class="jn-panel" id="jn-clubs" role="tabpanel" aria-labelledby="jn-tab-clubs">
               <p class="jn-kicker">Clubs</p>
@@ -1192,6 +1265,11 @@
           </div>
         </div>
       </section>
+      <!-- Hidden on 30 Dec 2026 at Jaynie's request: the homepage is now just the journal. Everything
+           that used to sit under it (the devices picture, the groups, the clips, accessibility, planners,
+           how to add it to your phone and the closing note) is kept inside this box, hidden, not removed.
+           Take away  hidden style="display:none"  from the line below to bring it all back. -->
+      <div id="below-the-book" hidden style="display:none">
       <section class="hero" aria-label="The app on a laptop and two phones">
         <!-- Hidden on 30 Dec 2026: the journal entrance above now opens the page and carries the main
              heading. Take away  hidden style="display:none"  from the box below (and remove the journal
@@ -2057,8 +2135,10 @@
           </div>
         </div>
       </section>
+      </div>
     </main>
-    <div class="stick" id="stick" role="region" aria-label="Start using Alyned">
+    <!-- Hidden on 30 Dec 2026 with the rest: this bar slid up as people scrolled, and there is no long page to scroll now. -->
+    <div class="stick" id="stick" role="region" aria-label="Start using Alyned" hidden style="display:none">
       <span>Free, and yours in a minute.</span>
       <a class="cta" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start free</a>
       <button type="button" id="stick-close" aria-label="Hide this bar">×</button>
@@ -2182,7 +2262,10 @@
       try { saved = localStorage.getItem("alyned-home-theme"); chose = localStorage.getItem("alyned-home-theme-picked") === "yes"; } catch (e) {}
       // Older visits saved "blush" on their own, without anyone choosing it, so that one doesn't count as a choice.
       if (saved === "blush" && !chose) saved = null;
-      apply(saved && themes[saved] ? saved : "sage", false);
+      // 30 Dec 2026: the page always opens in Sage, the green one. The colour menu is hidden on this page,
+      // so a colour saved on an earlier visit would leave someone stuck in it with no way back.
+      // The old line is kept here:  apply(saved && themes[saved] ? saved : "sage", false);
+      apply("sage", false);
     })();
   
     // Try the accessibility features on this page.
@@ -2899,6 +2982,7 @@
       function remembered() { try { return sessionStorage.getItem("alyned-journal-open") === "yes"; } catch (e) { return false; } }
       function remember() { try { sessionStorage.setItem("alyned-journal-open", "yes"); } catch (e) {} }
       function show(tab, moveFocus) {
+        if (typeof closeDetails === "function") closeDetails();
         tabs.forEach(function (t) {
           var on = t === tab;
           t.setAttribute("aria-selected", on ? "true" : "false");
@@ -2915,6 +2999,33 @@
         remember();
         if (first && title) title.focus({ preventScroll: true });
       }
+      // The four notes on Home each open a page of their own, and Back returns to the notes.
+      // Focus follows: to the new heading when a note opens, and back to that note on return,
+      // so keyboard and screen reader users are never left behind.
+      var front = document.getElementById("jn-front");
+      var details = Array.prototype.slice.call(page.querySelectorAll(".jn-detail"));
+      var lastNote = null;
+      function closeDetails() { details.forEach(function (d) { d.hidden = true; d.classList.remove("jn-in"); }); if (front) front.hidden = false; }
+      details.forEach(function (d) {
+        d.hidden = true;
+        d.querySelector(".jn-back").addEventListener("click", function () { closeDetails(); if (lastNote) lastNote.focus(); });
+      });
+      Array.prototype.forEach.call(page.querySelectorAll(".jn-note"), function (note) {
+        note.addEventListener("click", function () {
+          var d = document.getElementById(note.getAttribute("data-opens"));
+          if (!d || !front) return;
+          var n = note.getBoundingClientRect(), p = page.getBoundingClientRect();
+          d.style.setProperty("--ox", Math.round(n.left - p.left + n.width / 2) + "px");
+          d.style.setProperty("--oy", Math.round(n.top - p.top) + "px");
+          lastNote = note;
+          front.hidden = true;
+          d.hidden = false;
+          d.classList.add("jn-in");
+          d.querySelector(".jn-title").focus({ preventScroll: true });
+          var top = section.getBoundingClientRect().top;
+          if (top < 0) section.scrollIntoView();
+        });
+      });
       section.classList.add("jn-ready");
       ribbons.hidden = false; // from here the stylesheet decides when they show
       show(tabs[0], false);
