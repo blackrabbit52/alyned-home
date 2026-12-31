@@ -1042,34 +1042,39 @@
        nothing is ever locked behind the animation. The cover only moves when motion is welcome
        (html.js-motion); otherwise it just goes. */
     .jn { padding: 8px 0 34px; min-height: calc(100svh - 250px); display: flex; flex-direction: column; justify-content: center; }
+    /* The notebook's scale (31 Dec 2026). Four text sizes and no others: small, body, lead and the
+       title. Spacing goes in steps of 8px (4px in tight spots). Change a size here and it changes everywhere. */
+    .jn-book, .jn-ribbons { --jn-small: 15px; --jn-body: 17px; --jn-lead: 19px; --jn-title: clamp(34px, 8.6vw, 50px); }
     .jn-book { position: relative; max-width: 560px; margin: 0 auto; perspective: 1800px; }
-    .jn-page { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 8px 22px 22px 8px; box-shadow: 0 14px 36px rgba(40,48,39,.14); padding: 34px 28px 30px 38px; text-align: left; }
+    .jn-page { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 8px 22px 22px 8px; box-shadow: 0 14px 36px rgba(40,48,39,.14); padding: 32px 32px 32px 40px; text-align: left; }
     .jn-page::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 1px; background: var(--blush-deep); }
     .jn-panel + .jn-panel { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--line); }
     .jn-ready .jn-panel + .jn-panel { margin-top: 0; padding-top: 0; border-top: 0; }
     .jn-ready .jn-page { min-height: 520px; display: flex; flex-direction: column; }
     .jn-ready .jn-panel { flex: 1; display: flex; flex-direction: column; }
     .jn-ready .jn-panel[hidden] { display: none; }
-    .jn-kicker { font-size: 15px; font-weight: 500; color: var(--rose-deep); }
-    .jn-title { font-family: var(--logo); font-weight: 600; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.02; color: var(--plum); margin: 6px 0 14px; letter-spacing: 0; }
+    .jn-kicker { font-size: var(--jn-small); font-weight: 500; color: var(--rose-deep); }
+    .jn-title { font-family: var(--logo); font-weight: 600; font-size: var(--jn-title); line-height: 1.04; color: var(--plum); margin: 8px 0 16px; letter-spacing: 0; }
     .jn-title:focus { outline: none; }
-    .jn-text { font-size: 18px; line-height: 1.5; color: var(--ink); max-width: 46ch; }
-    .jn-notes { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 20px; }
-    .jn-notes li { border-radius: 4px; font-size: 15.5px; line-height: 1.32; color: var(--ink); box-shadow: 2px 3px 0 rgba(40,48,39,.10); }
-    .jn-notes li strong { display: block; font-weight: 500; font-size: 17px; color: var(--plum); margin-bottom: 3px; }
+    .jn-text { font-size: var(--jn-lead); line-height: 1.5; color: var(--ink); max-width: 46ch; }
+    .jn-notes { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 24px; }
+    .jn-notes li { border-radius: 4px; font-size: var(--jn-small); line-height: 1.4; color: var(--ink); box-shadow: 2px 3px 0 rgba(40,48,39,.10); }
+    .jn-notes li strong { display: block; font-weight: 500; font-size: var(--jn-body); color: var(--plum); margin-bottom: 4px; }
     .jn-notes li:nth-child(1) { background: var(--accent); transform: rotate(-1.2deg); }
     .jn-notes li:nth-child(2) { background: var(--blush); transform: rotate(1deg); }
     .jn-notes li:nth-child(3) { background: #F3E7D3; transform: rotate(.8deg); }
     .jn-notes li:nth-child(4) { background: var(--blush-deep); transform: rotate(-1deg); }
-    .jn-steps { margin: 16px 0 22px 22px; font-size: 17px; line-height: 1.5; color: var(--ink); }
+    .jn-steps { margin: 16px 0 24px 24px; font-size: var(--jn-body); line-height: 1.5; color: var(--ink); }
     .jn-steps li { margin-bottom: 8px; padding-left: 4px; }
     .jn-steps strong { font-weight: 500; color: var(--plum); }
-    .jn-go { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
-    .jn-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 26px; border-radius: 14px; border: 1.5px solid var(--plum); background: var(--plum); color: var(--background); font: 500 18px var(--sans); text-decoration: none; cursor: pointer; }
+    .jn-go { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .jn-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 24px; border-radius: 16px; border: 1.5px solid var(--plum); background: var(--plum); color: var(--background); font: 500 var(--jn-body) var(--sans); text-decoration: none; cursor: pointer; }
     .jn-btn.quiet { background: transparent; color: var(--plum); }
     .jn-btn:hover { filter: brightness(1.12); }
     .jn-btn.quiet:hover { background: var(--blush); filter: none; }
-    .jn-small { font-size: 15px; color: var(--muted); margin-top: 12px; }
+    .jn-small { font-size: var(--jn-small); color: var(--muted); margin-top: 16px; }
+    .jn-text + .jn-go { margin-top: 24px; } /* a button sits just under its words, not at the foot of an empty page */
+    .jn-small + .jn-go { margin-top: 24px; } /* a note above a button keeps its distance */
     .jn-small a { display: inline-block; min-height: 44px; padding: 10px 0; color: var(--plum); font-weight: 500; }
     /* The cover. It lies exactly over the page and turns on its left edge, like a real book. */
     .jn-cover { display: none; }
@@ -1077,10 +1082,10 @@
     .jn-cover::before { content: ""; position: absolute; inset: 14px 14px 14px 26px; border: 1px solid currentColor; opacity: .28; border-radius: 4px 14px 14px 4px; pointer-events: none; }
     .jn-flower { width: 88px; height: 88px; color: var(--blush); }
     .jn-name { font-family: var(--logo); font-weight: 600; font-size: clamp(42px, 11vw, 56px); line-height: 1; }
-    .jn-line { font-size: 18px; line-height: 1.45; max-width: 16em; }
-    .jn-open { position: relative; margin-top: 18px; min-height: 56px; padding: 10px 32px; border-radius: 999px; border: 0; background: var(--accent); color: #2C4234; font: 500 19px var(--sans); cursor: pointer; }
+    .jn-line { font-size: var(--jn-lead); line-height: 1.45; max-width: 16em; }
+    .jn-open { position: relative; margin-top: 16px; min-height: 56px; padding: 8px 32px; border-radius: 999px; border: 0; background: var(--accent); color: #2C4234; font: 500 var(--jn-lead) var(--sans); cursor: pointer; }
     .jn-open:hover { background: var(--accent-deep); }
-    .jn-skip { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-size: 16px; }
+    .jn-skip { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-size: var(--jn-body); }
     .jn-cover :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
     .jn-open-now .jn-cover { visibility: hidden; pointer-events: none; }
     /* Quicker since 31 Dec 2026: the cover took 1.25s and the last note landed at 2.45s, which felt slow. */
@@ -1096,38 +1101,39 @@
        the moment it opens, even on a small phone. Their space is kept while the book is closed, so
        nothing jumps when they appear. The chosen one stands taller and says so to screen readers. */
     .jn-ribbons { display: none; }
-    .jn-ready .jn-ribbons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 6px; max-width: 560px; height: 58px; margin: 0 auto; padding: 0 22px 0 30px; visibility: hidden; }
+    .jn-ready .jn-ribbons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 8px; max-width: 560px; height: 56px; margin: 0 auto; padding: 0 24px 0 32px; visibility: hidden; }
     .jn-open-now .jn-ribbons { visibility: visible; }
-    .jn-ribbon { height: 46px; padding: 4px; border: 0; border-radius: 12px 12px 0 0; background: var(--blush); color: #2C4234; font: 500 17px var(--sans); cursor: pointer; }
+    .jn-ribbon { height: 44px; padding: 4px; border: 0; border-radius: 12px 12px 0 0; background: var(--blush); color: #2C4234; font: 500 var(--jn-body) var(--sans); cursor: pointer; }
     .jn-ribbon:nth-child(2) { background: var(--accent); }
     .jn-ribbon:nth-child(3) { background: var(--blush-deep); }
     .jn-ribbon:nth-child(4) { background: #EAD9B5; }
     .jn-ribbon:nth-child(5) { background: #F3EEDF; }
-    @media (max-width: 420px) { .jn-ready .jn-ribbons { gap: 4px; padding: 0 12px 0 16px; } .jn-ribbon { font-size: 15px; } }
-    .jn-ribbon[aria-selected="true"] { background: var(--plum); color: var(--background); height: 58px; }
+    @media (max-width: 420px) { .jn-ready .jn-ribbons { gap: 4px; padding: 0 12px 0 16px; } .jn-ribbon { font-size: var(--jn-small); } }
+    .jn-ribbon[aria-selected="true"] { background: var(--plum); color: var(--background); height: 56px; }
     .jn-ribbon:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
     html.js-motion .jn-ribbon { transition: height .2s ease; }
     /* The notes on the Home page are buttons (30 Dec 2026). Tapping one turns the page to what it
        means. The new page grows out of the note that was tapped (--ox and --oy are set by the script). */
-    .jn-note { display: block; width: 100%; height: 100%; min-height: 88px; padding: 12px 13px 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 4px; }
+    .jn-note { display: block; width: 100%; height: 100%; min-height: 88px; padding: 12px 12px 16px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 4px; }
     .jn-note:focus-visible, .jn-back:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
     html.js-motion .jn-notes li { transition: translate .15s ease; }
     html.js-motion .jn-notes li:hover { translate: 0 -3px; }
-    .jn-hint { font-size: 15px; color: var(--muted); margin: -8px 0 16px; }
+    .jn-hint { font-size: var(--jn-small); color: var(--muted); margin: -8px 0 16px; }
     .jn-front { display: flex; flex-direction: column; flex: 1; }
-    .jn-detail { margin-top: 28px; }
+    .jn-detail { margin-top: 32px; }
     .jn-ready .jn-detail { margin-top: 0; flex: 1; display: flex; flex-direction: column; }
     .jn-ready .jn-detail[hidden], .jn-front[hidden] { display: none; }
-    .jn-back { align-self: flex-start; min-height: 44px; padding: 0 16px 0 12px; margin: -6px 0 6px -12px; border: 0; border-radius: 999px; background: none; color: var(--rose-deep); font: 500 16px var(--sans); cursor: pointer; }
+    .jn-back { align-self: flex-start; min-height: 44px; padding: 0 16px 0 12px; margin: -8px 0 8px -12px; border: 0; border-radius: 999px; background: none; color: var(--rose-deep); font: 500 var(--jn-body) var(--sans); cursor: pointer; }
     .jn-back::before { content: "\2190"; margin-right: 8px; }
     .jn-back:hover { background: var(--blush); }
-    .jn-scene { width: 100%; height: auto; margin: 4px 0 14px; display: block; }
-    .jn-points { list-style: none; margin: 0 0 20px; font-size: 17px; line-height: 1.45; color: var(--ink); }
-    .jn-points li { padding: 9px 0; border-top: 1px solid var(--line); }
+    /* The drawing is capped at 352px wide so it stays a picture beside the words on a laptop, where it used to fill the page. */
+    .jn-scene { width: 100%; max-width: 352px; height: auto; margin: 8px 0 16px; display: block; }
+    .jn-points { list-style: none; margin: 0 0 24px; font-size: var(--jn-body); line-height: 1.5; color: var(--ink); }
+    .jn-points li { padding: 8px 0; border-top: 1px solid var(--line); }
     .jn-points strong { font-weight: 500; color: var(--plum); }
     @keyframes jn-grow { from { opacity: 0; scale: .35; } }
     @keyframes jn-bob { to { translate: 0 -4px; } }
-    @keyframes jn-join { from { translate: 60px 0; opacity: 0; } }
+    @keyframes jn-join { from { translate: 16px 0; opacity: 0; } } /* was 60px, which began outside the picture and looked cut off */
     @keyframes jn-pop { from { scale: 0; opacity: 0; } }
     @keyframes jn-ring { from { stroke-dashoffset: 188.5; } }
     .jn-scene .jn-pop, .jn-scene .jn-join { transform-box: fill-box; transform-origin: center; }
@@ -1162,15 +1168,15 @@
     html.js-motion .jn-beam span { animation: jn-wink 1.6s ease-in-out infinite alternate; }
     html.js-motion .jn-beam span:nth-child(2n) { animation-delay: .5s; } html.js-motion .jn-beam span:nth-child(3n) { animation-delay: .9s; }
     html.js-motion .jn-ready:not(.jn-open-now) .jn-open { animation: jn-nudge 1.8s ease-in-out infinite; }
-    .jn-hello { font-size: 19px; letter-spacing: .02em; margin-bottom: -8px; }
+    .jn-hello { font-size: var(--jn-lead); letter-spacing: .02em; margin-bottom: -8px; }
     .jn-ready .jn-cover { cursor: pointer; }
     @media (prefers-reduced-motion: reduce) { .jn-beam::before, .jn-beam span, .jn-open { animation: none !important; } }
     /* "Made for everybody" (30 Dec 2026): a sample page people can restyle. Every colour and size it
        uses is its own (the --t- values), so the buttons can never change the rest of the website. */
     .jn-notes li.jn-wide { grid-column: 1 / -1; background: var(--paper); border: 1.5px dashed var(--rose-deep); transform: none; box-shadow: none; }
     .jn-wide .jn-note { min-height: 64px; }
-    .jn-try { --t-bg: #DFE7D6; --t-ink: #283027; --t-head: #2C4234; --t-size: 18px;
-      background: var(--t-bg); color: var(--t-ink); border: 2px solid transparent; border-radius: 12px; padding: 16px 18px; margin: 4px 0 14px; font-size: var(--t-size); line-height: 1.5; }
+    .jn-try { --t-bg: #DFE7D6; --t-ink: #283027; --t-head: #2C4234; --t-size: 17px;
+      background: var(--t-bg); color: var(--t-ink); border: 2px solid transparent; border-radius: 12px; padding: 16px; margin: 8px 0 16px; font-size: var(--t-size); line-height: 1.5; }
     .jn-try-head { font-family: var(--logo); font-weight: 600; font-size: 1.5em; color: var(--t-head); margin-bottom: 4px; }
     .jn-try[data-colour="blush"] { --t-bg: #F8E1E6; --t-ink: #3D2A2F; --t-head: #5E3240; }
     .jn-try[data-colour="night"] { --t-bg: #1F2A22; --t-ink: #F4F2EC; --t-head: #DFE7D6; }
@@ -1179,16 +1185,16 @@
     .jn-try[data-easy] .jn-try-head { font-family: var(--sans); font-weight: 500; font-size: 1.25em; }
     .jn-try[data-contrast] { --t-bg: #FFFFFF; --t-ink: #000000; --t-head: #000000; border-color: #000000; }
     .jn-try[data-contrast][data-colour="night"] { --t-bg: #000000; --t-ink: #FFFFFF; --t-head: #FFFFFF; border-color: #FFFFFF; }
-    .jn-set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .jn-set-name { flex: 0 0 100%; font-size: 15px; font-weight: 500; color: var(--plum); }
-    .jn-chip { min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 1.5px solid var(--rose-deep); background: var(--paper); color: var(--plum); font: 500 16px var(--sans); cursor: pointer; }
+    .jn-set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .jn-set-name { flex: 0 0 100%; font-size: var(--jn-small); font-weight: 500; color: var(--plum); }
+    .jn-chip { min-height: 44px; padding: 4px 16px; border-radius: 999px; border: 1.5px solid var(--rose-deep); background: var(--paper); color: var(--plum); font: 500 var(--jn-body) var(--sans); cursor: pointer; }
     .jn-chip[aria-pressed="true"] { background: var(--plum); border-color: var(--plum); color: var(--background); }
     .jn-chip[aria-pressed="true"]::before { content: "\2713" / ""; margin-right: 7px; }
     .jn-chip:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
     .jn-chip[hidden] { display: none; }
     html.high-contrast .jn-page, html.high-contrast .jn-notes li { border: 2px solid var(--ink); }
     html.high-contrast .jn-ribbon { outline: 2px solid var(--ink); outline-offset: -2px; }
-    @media (max-width: 420px) { .jn-page { padding: 28px 20px 24px 30px; } .jn-notes { gap: 10px; } .jn-note { padding: 11px 11px 13px; } }
+    @media (max-width: 420px) { .jn-page { padding: 24px 16px 24px 32px; } .jn-notes { gap: 8px; } .jn-note { padding: 12px 12px 12px; } }
     @media (prefers-reduced-motion: reduce) { .jn-ready .jn-cover { transition: none !important; } .jn-notes li { animation: none !important; } }
   </style>
   <script>
