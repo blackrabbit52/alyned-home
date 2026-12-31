@@ -46,9 +46,18 @@
   }
   </script>
   <meta name="theme-color" content="#FAF8F3">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- The fonts are served from this site (31 Dec 2026). They used to come from Google Fonts,
+       which made every visitor wait on a second website before any words could be drawn, and
+       told Google about each visit. The two the first screen needs are fetched straight away. -->
+  <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Jost"; font-weight: 300; font-display: swap; src: url(fonts/jost-latin-300-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Jost"; font-weight: 400; font-display: swap; src: url(fonts/jost-latin-400-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Jost"; font-weight: 500; font-display: swap; src: url(fonts/jost-latin-500-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-display: swap; src: url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-display: swap; src: url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); }
+  </style>
   <style>
     :root {
       --background: #FAF8F3;
@@ -1061,6 +1070,7 @@
     .jn-btn:hover { filter: brightness(1.12); }
     .jn-btn.quiet:hover { background: var(--blush); filter: none; }
     .jn-small { font-size: 15px; color: var(--muted); margin-top: 12px; }
+    .jn-small a { display: inline-block; min-height: 44px; padding: 10px 0; color: var(--plum); font-weight: 500; }
     /* The cover. It lies exactly over the page and turns on its left edge, like a real book. */
     .jn-cover { display: none; }
     .jn-ready .jn-cover { display: flex; position: absolute; inset: 0; z-index: 2; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 30px 28px 34px 40px; border-radius: 8px 22px 22px 8px; background: var(--plum); color: var(--background); box-shadow: 0 16px 40px rgba(20,30,22,.32); transform-origin: left center; backface-visibility: hidden; }
@@ -1073,24 +1083,27 @@
     .jn-skip { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-size: 16px; }
     .jn-cover :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
     .jn-open-now .jn-cover { visibility: hidden; pointer-events: none; }
-    html.js-motion .jn-ready .jn-cover { transition: transform 1.25s cubic-bezier(.6,.05,.25,1), visibility 0s linear 1.25s; }
+    /* Quicker since 31 Dec 2026: the cover took 1.25s and the last note landed at 2.45s, which felt slow. */
+    html.js-motion .jn-ready .jn-cover { transition: transform .8s cubic-bezier(.6,.05,.25,1), visibility 0s linear .8s; }
     html.js-motion .jn-open-now .jn-cover { transform: rotateY(-150deg); }
     @keyframes jn-land { from { opacity: 0; translate: 0 -14px; scale: 1.06; } }
-    html.js-motion .jn-open-now .jn-notes li { animation: jn-land .5s cubic-bezier(.2,.8,.2,1) both; }
-    html.js-motion .jn-open-now .jn-notes li:nth-child(1) { animation-delay: .75s; }
-    html.js-motion .jn-open-now .jn-notes li:nth-child(2) { animation-delay: 1.15s; }
-    html.js-motion .jn-open-now .jn-notes li:nth-child(3) { animation-delay: 1.55s; }
-    html.js-motion .jn-open-now .jn-notes li:nth-child(4) { animation-delay: 1.95s; }
+    html.js-motion .jn-open-now .jn-notes li { animation: jn-land .4s cubic-bezier(.2,.8,.2,1) both; }
+    html.js-motion .jn-open-now .jn-notes li:nth-child(1) { animation-delay: .4s; }
+    html.js-motion .jn-open-now .jn-notes li:nth-child(2) { animation-delay: .5s; }
+    html.js-motion .jn-open-now .jn-notes li:nth-child(3) { animation-delay: .6s; }
+    html.js-motion .jn-open-now .jn-notes li:nth-child(4) { animation-delay: .7s; }
     /* The ribbons: four bookmark tabs standing along the top edge of the book, so they are on screen
        the moment it opens, even on a small phone. Their space is kept while the book is closed, so
        nothing jumps when they appear. The chosen one stands taller and says so to screen readers. */
     .jn-ribbons { display: none; }
-    .jn-ready .jn-ribbons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 6px; max-width: 560px; height: 58px; margin: 0 auto; padding: 0 22px 0 30px; visibility: hidden; }
+    .jn-ready .jn-ribbons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 6px; max-width: 560px; height: 58px; margin: 0 auto; padding: 0 22px 0 30px; visibility: hidden; }
     .jn-open-now .jn-ribbons { visibility: visible; }
     .jn-ribbon { height: 46px; padding: 4px; border: 0; border-radius: 12px 12px 0 0; background: var(--blush); color: #2C4234; font: 500 17px var(--sans); cursor: pointer; }
     .jn-ribbon:nth-child(2) { background: var(--accent); }
     .jn-ribbon:nth-child(3) { background: var(--blush-deep); }
     .jn-ribbon:nth-child(4) { background: #EAD9B5; }
+    .jn-ribbon:nth-child(5) { background: #F3EEDF; }
+    @media (max-width: 420px) { .jn-ready .jn-ribbons { gap: 4px; padding: 0 12px 0 16px; } .jn-ribbon { font-size: 15px; } }
     .jn-ribbon[aria-selected="true"] { background: var(--plum); color: var(--background); height: 58px; }
     .jn-ribbon:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
     html.js-motion .jn-ribbon { transition: height .2s ease; }
@@ -1227,6 +1240,8 @@
           <button class="jn-ribbon" type="button" role="tab" id="jn-tab-clubs" aria-controls="jn-clubs" aria-selected="false" tabindex="-1">Clubs</button>
           <button class="jn-ribbon" type="button" role="tab" id="jn-tab-events" aria-controls="jn-events" aria-selected="false" tabindex="-1">Events</button>
           <button class="jn-ribbon" type="button" role="tab" id="jn-tab-shop" aria-controls="jn-shop" aria-selected="false" tabindex="-1">Shop</button>
+          <!-- Added 31 Dec 2026: the way onto the waitlist for people who run events or communities. -->
+          <button class="jn-ribbon" type="button" role="tab" id="jn-tab-host" aria-controls="jn-host" aria-selected="false" tabindex="-1">Host</button>
         </div>
         <div class="jn-book" id="jn-book">
           <!-- Light and little stars shining out from behind the closed book, to invite a tap. Decoration only. -->
@@ -1322,19 +1337,33 @@
               <p class="jn-go"><a class="jn-btn" href="https://journal.alynedclub.com/sign-in?mode=sign-up">Start a club</a></p>
               <p class="jn-small">Your own journal stays private. A club only sees what you choose to share.</p>
             </div>
+            <!-- Since 31 Dec 2026 these pages lead to the live marketplace (market.alynedclub.com).
+                 Before, they led to the sample pages kept under /market/ on this site. -->
             <div class="jn-panel" id="jn-events" role="tabpanel" aria-labelledby="jn-tab-events">
               <p class="jn-kicker">Events</p>
               <h2 class="jn-title">Wellness events, hosted by real people.</h2>
               <p class="jn-text">Book launches, Pilates, walks and workshops in the Alyned Club Marketplace, each with access details so you know before you go.</p>
-              <p class="jn-go"><a class="jn-btn" href="/market/">See how it works</a></p>
-              <p class="jn-small">It opens in 2027. For now there is a short guide to how it will work.</p>
+              <p class="jn-go"><a class="jn-btn" href="https://market.alynedclub.com/">See what's on</a></p>
+              <p class="jn-small">It's just opening, so the first events are still arriving. Run something yourself? Open the Host page.</p>
             </div>
             <div class="jn-panel" id="jn-shop" role="tabpanel" aria-labelledby="jn-tab-shop">
               <p class="jn-kicker">Shop</p>
               <h2 class="jn-title">Books, templates and more from hosts.</h2>
               <p class="jn-text">Authors, teachers and communities share what they make. You buy from them on their own site, and you can meet them at their next event.</p>
-              <p class="jn-go"><a class="jn-btn" href="/market/shop/">See the shop</a></p>
-              <p class="jn-small">It opens in 2027. For now there is an example of how an item will look.</p>
+              <p class="jn-go"><a class="jn-btn" href="https://market.alynedclub.com/shop/">See the shop</a></p>
+              <p class="jn-small">It's just opening, so the first items are still arriving.</p>
+            </div>
+            <div class="jn-panel" id="jn-host" role="tabpanel" aria-labelledby="jn-tab-host">
+              <p class="jn-kicker">Host with us</p>
+              <h2 class="jn-title">Give your space a place to shine.</h2>
+              <p class="jn-text">Run a book club, a run club, a class or a wellness community? Join the waitlist and Jaynie will set your page up with you.</p>
+              <ol class="jn-steps">
+                <li><strong>Tell us about you.</strong> A two-minute form: what you run, where, and how big it is.</li>
+                <li><strong>Get set up.</strong> Your own page for events, with places people can save.</li>
+                <li><strong>Be seen.</strong> Ask to be featured in The Alyned Edit.</li>
+              </ol>
+              <p class="jn-go"><a class="jn-btn" href="https://market.alynedclub.com/host-with-us/">Join the waitlist</a></p>
+              <p class="jn-small"><a href="https://market.alynedclub.com/the-alyned-edit/">See The Alyned Edit</a></p>
             </div>
           </div>
           <div class="jn-cover" id="jn-cover">
