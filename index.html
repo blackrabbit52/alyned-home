@@ -2396,10 +2396,15 @@
       var say = function (text) { if (note) note.textContent = text; };
       var colours = document.getElementById("try-colours");
       if (colours && window.alynedThemes) colours.addEventListener("click", function () {
-        var t = window.alynedThemes, i = t.ids.indexOf(t.current());
-        var next = t.ids[(i + 1) % t.ids.length];
+        // Three themes to try here, then back to the one the page opened in. The rest are a
+        // reason to open the app (asked for on 1 Jan 2027; it used to step through all of them).
+        var t = window.alynedThemes;
+        var taste = ["blush", "espressopink", "ocean"].filter(function (id) { return t.ids.indexOf(id) !== -1; });
+        var round = taste.concat(["sage"]);
+        var next = round[(round.indexOf(t.current()) + 1) % round.length];
         t.apply(next);
-        tell(colours, "Now showing " + t.name(next) + ". Tap again for the next of " + t.ids.length + " themes.");
+        var more = t.ids.length - taste.length;
+        tell(colours, "Now showing " + t.name(next) + ". " + taste.length + " to try here, plus " + more + " more in the app.");
       });
       // The calm, contrast and easy-read buttons can appear more than once (they did until 21 Dec:
       // top of the page and the
